@@ -154,12 +154,12 @@ export default function Header() {
     },
     {
       title: t.apartment,
-      href: "/#apartamento" as const,
+      href: "/apartamento" as const,
       active: false,
     },
     {
       title: t.nerja,
-      href: "/#nerja" as const,
+      href: "/nerja" as const,
       active: false,
     },
     {

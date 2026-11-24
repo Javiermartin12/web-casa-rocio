@@ -10,7 +10,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 
 import "../globals.css";
-import Header from "@/components/home/Header";
+import Header from "@/components/layout/Header";
 
 /* =========================================================
    TIPOGRAFÍAS

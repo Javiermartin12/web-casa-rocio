@@ -5,8 +5,8 @@ import ApartmentIntro from "@/components/home/ApartmentIntro";
 import ApartmentGallery from "@/components/home/ApartmentGallery";
 import ApartmentLocation from "@/components/home/ApartmentLocation";
 import GuestReviews from "@/components/home/GuestReviews";
-import BookingCTA from "@/components/home/BookingCTA";
-import Footer from "@/components/home/Footer";
+import BookingCTA from "@/components/layout/BookingCTA";
+import Footer from "@/components/layout/Footer";
 
 /* =========================================================
    CASA ROCÍO — HOME
