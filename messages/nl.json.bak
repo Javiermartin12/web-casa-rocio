@@ -1,0 +1,60 @@
+{
+    "Common":  {
+                   "checkAvailability":  "Bekijk beschikbaarheid",
+                   "propertyName":  "Casa Rocío"
+               },
+    "Home":  {
+
+             },
+    "Apartment":  {
+
+                  },
+    "Nerja":  {
+
+              },
+    "Availability":  {
+
+                     },
+    "Contact":  {
+
+                },
+    "Footer":  {
+
+               },
+    "Navigation":  {
+                       "home":  "Home",
+                       "apartment":  "Het appartement",
+                       "nerja":  "Ontdek Nerja",
+                       "availability":  "Beschikbaarheid",
+                       "contact":  "Contact"
+                   },
+    "Header":  {
+                   "eyebrow":  "Vakantieappartement",
+                   "topLine":  "Casa Rocío · Nerja, Málaga",
+                   "upperRight":  "Uw verblijf aan de Costa del Sol",
+                   "openMenu":  "Menu openen",
+                   "closeMenu":  "Menu sluiten",
+                   "languages":  "Kies taal",
+                   "explore":  "ONTDEK CASA ROCÍO",
+                   "menuTitle":  "Een plek om te ontdekken.",
+                   "menuDescription":  "Bekijk het appartement en ontdek wat Nerja te bieden heeft."
+               },
+    "HomeHero":  {
+                     "eyebrow":  "NERJA · COSTA DEL SOL",
+                     "titleTop":  "Jouw plek aan de",
+                     "titleAccent":  "Middellandse Zee.",
+                     "description":  "Geniet van Nerja in je eigen tempo. Ontdek Casa Rocío en plan je volgende vakantie.",
+                     "primaryAction":  "Bekijk beschikbaarheid",
+                     "secondaryAction":  "Ontdek het appartement",
+                     "imageAlt":  "Panoramisch uitzicht op Nerja, Málaga"
+                 },
+    "ApartmentIntro":  {
+                           "eyebrow":  "01 — HET APPARTEMENT",
+                           "titleFirst":  "Alles begint op",
+                           "titleSecond":  "een",
+                           "titleAccent":  "bijzondere plek.",
+                           "descriptionOne":  "Casa Rocío is een fijne plek om comfortabel en ontspannen van Nerja te genieten. Het appartement biedt plaats aan maximaal vier gasten en heeft twee slaapkamers, een privéterras en een seizoensgebonden zwembad.",
+                           "descriptionTwo":  "Een plek om tot rust te komen, samen mooie momenten te beleven en de Costa del Sol op je eigen tempo te ontdekken.",
+                           "action":  "Ontdek Casa Rocío"
+                       }
+}

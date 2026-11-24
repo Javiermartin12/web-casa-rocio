@@ -1,0 +1,60 @@
+{
+    "Common":  {
+                   "checkAvailability":  "Consultar disponibilidad",
+                   "propertyName":  "Casa Rocío"
+               },
+    "Home":  {
+
+             },
+    "Apartment":  {
+
+                  },
+    "Nerja":  {
+
+              },
+    "Availability":  {
+
+                     },
+    "Contact":  {
+
+                },
+    "Footer":  {
+
+               },
+    "Navigation":  {
+                       "home":  "Inicio",
+                       "apartment":  "El apartamento",
+                       "nerja":  "Descubre Nerja",
+                       "availability":  "Disponibilidad",
+                       "contact":  "Contacto"
+                   },
+    "Header":  {
+                   "eyebrow":  "Apartamento vacacional",
+                   "topLine":  "Casa Rocío · Nerja, Málaga",
+                   "upperRight":  "Tu estancia en la Costa del Sol",
+                   "openMenu":  "Abrir menú",
+                   "closeMenu":  "Cerrar menú",
+                   "languages":  "Seleccionar idioma",
+                   "explore":  "EXPLORA CASA ROCÍO",
+                   "menuTitle":  "Un rincón para descubrir.",
+                   "menuDescription":  "Conoce el alojamiento y disfruta de todo lo que Nerja tiene para ofrecer."
+               },
+    "HomeHero":  {
+                     "eyebrow":  "NERJA · COSTA DEL SOL",
+                     "titleTop":  "Tu rincón del",
+                     "titleAccent":  "Mediterráneo.",
+                     "description":  "Un lugar para disfrutar Nerja a tu ritmo. Descubre Casa Rocío y prepara tu próxima escapada.",
+                     "primaryAction":  "Consultar disponibilidad",
+                     "secondaryAction":  "Descubrir el apartamento",
+                     "imageAlt":  "Vista panorámica de Nerja, Málaga"
+                 },
+    "ApartmentIntro":  {
+                           "eyebrow":  "01 — EL APARTAMENTO",
+                           "titleFirst":  "Todo empieza con un",
+                           "titleSecond":  "lugar",
+                           "titleAccent":  "especial.",
+                           "descriptionOne":  "Casa Rocío es tu lugar para disfrutar de Nerja con comodidad y tranquilidad. Un apartamento para hasta cuatro huéspedes, con dos dormitorios, terraza privada y piscina de temporada.",
+                           "descriptionTwo":  "Un espacio para descansar, compartir momentos y descubrir todo lo que ofrece la Costa del Sol a tu propio ritmo.",
+                           "action":  "Descubrir Casa Rocío"
+                       }
+}

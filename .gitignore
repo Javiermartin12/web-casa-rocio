@@ -39,3 +39,33 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Dependencias
+/node_modules
+
+# Next.js
+/.next/
+/out/
+
+# Vercel
+/.vercel
+
+# Variables privadas
+.env
+.env.*
+!.env.example
+
+# Copias de seguridad
+.backup-*/
+
+# Configuración local
+.vscode/
+
+# Scripts auxiliares
+configurar-i18n.ps1
+corregir-prerender-i18n.ps1
+
+# Documentación interna
+AGENTS.md
+
+# Sistema
+.DS_Store

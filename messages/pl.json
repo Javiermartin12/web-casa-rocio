@@ -1,0 +1,72 @@
+{
+    "Common":  {
+                   "checkAvailability":  "Sprawdz dostepnosc",
+                   "propertyName":  "Casa Rocio"
+               },
+    "Home":  {
+
+             },
+    "Apartment":  {
+
+                  },
+    "Nerja":  {
+
+              },
+    "Availability":  {
+
+                     },
+    "Contact":  {
+
+                },
+    "Footer":  {
+
+               },
+    "Navigation":  {
+                       "home":  "Strona główna",
+                       "apartment":  "Apartament",
+                       "nerja":  "Odkryj Nerję",
+                       "availability":  "Dostępność",
+                       "contact":  "Kontakt"
+                   },
+    "Header":  {
+                   "eyebrow":  "Apartament wakacyjny",
+                   "topLine":  "Casa Rocío · Nerja, Málaga",
+                   "upperRight":  "Twój pobyt na Costa del Sol",
+                   "openMenu":  "Otwórz menu",
+                   "closeMenu":  "Zamknij menu",
+                   "languages":  "Wybierz język",
+                   "explore":  "ODKRYJ CASA ROCÍO",
+                   "menuTitle":  "Miejsce do odkrycia.",
+                   "menuDescription":  "Poznaj apartament i odkryj uroki Nerji."
+               },
+    "HomeHero":  {
+                     "eyebrow":  "NERJA · COSTA DEL SOL",
+                     "titleTop":  "Twój zakątek nad",
+                     "titleAccent":  "Morzem Śródziemnym.",
+                     "description":  "Odkrywaj Nerję we własnym tempie. Poznaj Casa Rocío i zaplanuj kolejny wypoczynek.",
+                     "primaryAction":  "Sprawdź dostępność",
+                     "secondaryAction":  "Odkryj apartament",
+                     "imageAlt":  "Panorama Nerji w Maladze"
+                 },
+    "ApartmentIntro":  {
+                           "eyebrow":  "01 — APARTAMENT",
+                           "titleFirst":  "Wszystko zaczyna się",
+                           "titleSecond":  "w wyjątkowym",
+                           "titleAccent":  "miejscu.",
+                           "descriptionOne":  "Casa Rocío to miejsce, w którym można cieszyć się Nerją w komfortowych i spokojnych warunkach. Apartament dla maksymalnie czterech osób oferuje dwie sypialnie, prywatny taras i sezonowy basen.",
+                           "descriptionTwo":  "Przestrzeń do odpoczynku, wspólnego spędzania czasu i odkrywania Costa del Sol we własnym tempie.",
+                           "action":  "Odkryj Casa Rocío"
+                       },
+    "ApartmentGallery":  {
+                             "eyebrow":  "02 — ZAJRZYJ DO ŚRODKA",
+                             "titleLead":  "Każdy zakątek,",
+                             "titleAccent":  "własna historia.",
+                             "viewPhotos":  "Zobacz galerię",
+                             "living":  "Salon i jadalnia",
+                             "terrace":  "Prywatny taras",
+                             "pool":  "Basen",
+                             "previous":  "Poprzednie zdjęcie",
+                             "next":  "Następne zdjęcie",
+                             "close":  "Zamknij galerię"
+                         }
+}

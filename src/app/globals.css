@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
+/* =========================================
+   PALETA MEDITERRÁNEA - CASA ROCÍO
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f4ed;
+  --foreground: #21353a;
+
+  --color-sea-base: #176a79;
+  --color-sea-dark-base: #10515d;
+
+  --color-turquoise-base: #b6d7d3;
+  --color-sand-base: #d7be9f;
+  --color-terracotta-base: #c47b59;
+
+  --color-pine-base: #263e38;
+  --color-muted-base: #687477;
+  --color-border-soft-base: #dddcd3;
 }
 
+/* =========================================
+   VARIABLES TAILWIND CSS 4
+========================================= */
+
+/* Tailwind CSS 4 directive (may be reported by generic CSS linters) */
+/* stylelint-disable-next-line at-rule-no-unknown */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-sea: var(--color-sea-base);
+  --color-sea-dark: var(--color-sea-dark-base);
+
+  --color-turquoise: var(--color-turquoise-base);
+  --color-sand: var(--color-sand-base);
+  --color-terracotta: var(--color-terracotta-base);
+
+  --color-pine: var(--color-pine-base);
+  --color-muted: var(--color-muted-base);
+  --color-border-soft: var(--color-border-soft-base);
+
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-cormorant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   ESTILOS BASE
+========================================= */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
+}
+
+::selection {
+  background: #b6d7d3;
+  color: #21353a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
