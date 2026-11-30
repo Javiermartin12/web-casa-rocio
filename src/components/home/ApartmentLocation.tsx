@@ -5,17 +5,20 @@ import { useLocale } from "next-intl";
 /**
  * CASA ROCÍO — UBICACIÓN EN LA HOME
  *
- * Ubicación confirmada: Calle Sorolla 5, Edificio Morasol,
+ * Ocho idiomas: es, en, fr, de, it, nl, pl y pt.
+ * Ubicación: Calle Sorolla 5, Edificio Morasol,
  * 6.ª planta, puerta 15, 29780 Nerja (Málaga).
  *
- * En la Home usamos un bloque editorial con el mapa como protagonista.
- * La página «Apartamento» puede conservar su bloque de acceso más detallado.
- * Google Maps localiza la dirección del edificio, no una puerta interior.
+ * La Home utiliza un bloque editorial con el mapa como protagonista.
+ * La página «Apartamento» conserva la información de acceso detallada.
+ * El mapa señala el edificio, no la puerta interior.
  */
-const MAP_QUERY = "Calle Sorolla 5, 29780 Nerja, Málaga, España";
 
+const MAP_QUERY = "Calle Sorolla 5, 29780 Nerja, Málaga, España";
 const ADDRESS_STREET = "Calle Sorolla, 5";
 const ADDRESS_BUILDING = "Edificio Morasol";
+
+type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "nl" | "pl" | "pt";
 
 interface Copy {
   eyebrow: string;
@@ -28,7 +31,8 @@ interface Copy {
   mapTitle: string;
 }
 
-const copies: Record<string, Copy> = {
+// Tipado exhaustivo: si falta uno de los ocho idiomas, TypeScript lo señalará.
+const copies: Record<SupportedLocale, Copy> = {
   es: {
     eyebrow: "03 — DÓNDE ESTAMOS",
     title: "Todo empieza en",
@@ -84,17 +88,6 @@ const copies: Record<string, Copy> = {
     action: "INDICAZIONI STRADALI",
     mapTitle: "Posizione di Casa Rocío, Calle Sorolla 5, Nerja",
   },
-  pt: {
-    eyebrow: "03 — ONDE ESTAMOS",
-    title: "Tudo começa na",
-    accent: "Casa Rocío.",
-    description:
-      "Encontre o apartamento e prepare a sua chegada. Consulte a localização no mapa e obtenha indicações para chegar diretamente à Casa Rocío.",
-    locationLabel: "MORADA DO APARTAMENTO",
-    addressDetail: "6.º andar, apartamento 15 · 29780 Nerja (Málaga)",
-    action: "COMO CHEGAR",
-    mapTitle: "Localização da Casa Rocío, Calle Sorolla 5, Nerja",
-  },
   nl: {
     eyebrow: "03 — WAAR VIND JE ONS",
     title: "Alles begint bij",
@@ -105,6 +98,28 @@ const copies: Record<string, Copy> = {
     addressDetail: "6e verdieping, appartement 15 · 29780 Nerja (Málaga)",
     action: "ROUTEBESCHRIJVING",
     mapTitle: "Locatie van Casa Rocío, Calle Sorolla 5, Nerja",
+  },
+  pl: {
+    eyebrow: "03 — GDZIE NAS ZNALEŹĆ",
+    title: "Wszystko zaczyna się w",
+    accent: "Casa Rocío.",
+    description:
+      "Znajdź apartament i zaplanuj przyjazd. Sprawdź jego położenie na mapie i wyznacz trasę bezpośrednio do Casa Rocío.",
+    locationLabel: "ADRES APARTAMENTU",
+    addressDetail: "6. piętro, apartament nr 15 · 29780 Nerja (Málaga)",
+    action: "WYZNACZ TRASĘ",
+    mapTitle: "Lokalizacja Casa Rocío przy Calle Sorolla 5 w Nerja",
+  },
+  pt: {
+    eyebrow: "03 — ONDE ESTAMOS",
+    title: "Tudo começa na",
+    accent: "Casa Rocío.",
+    description:
+      "Encontre o apartamento e prepare a sua chegada. Consulte a localização no mapa e obtenha indicações para chegar diretamente à Casa Rocío.",
+    locationLabel: "MORADA DO APARTAMENTO",
+    addressDetail: "6.º andar, apartamento 15 · 29780 Nerja (Málaga)",
+    action: "COMO CHEGAR",
+    mapTitle: "Localização da Casa Rocío, Calle Sorolla 5, Nerja",
   },
 };
 
@@ -143,7 +158,9 @@ function ArrowIcon() {
 
 export default function ApartmentLocation() {
   const locale = useLocale().split("-")[0].toLowerCase();
-  const t = copies[locale] ?? copies.es;
+  const t = Object.prototype.hasOwnProperty.call(copies, locale)
+    ? copies[locale as SupportedLocale]
+    : copies.es;
 
   const encodedQuery = encodeURIComponent(MAP_QUERY);
   const embedUrl = `https://www.google.com/maps?q=${encodedQuery}&output=embed`;

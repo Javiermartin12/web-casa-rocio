@@ -713,10 +713,17 @@ export default function AvailabilityForm({
     setError("");
     setReview(null);
 
-    const fullName = fields.fullName.trim();
-    const email = fields.email.trim();
-    const phone = fields.phone.trim();
-    const message = fields.message.trim();
+    // Leer los valores reales de los controles: algunos navegadores rellenan
+    // campos automáticamente sin sincronizar inmediatamente el estado de React.
+    const formData = new FormData(event.currentTarget);
+    const fieldValue = (name: string, fallback: string): string => {
+      const value = formData.get(name);
+      return (typeof value === "string" ? value : fallback).trim();
+    };
+    const fullName = fieldValue("fullName", fields.fullName);
+    const email = fieldValue("email", fields.email);
+    const phone = fieldValue("tel", fields.phone);
+    const message = fieldValue("message", fields.message);
 
     if (fullName.length < 2 || !email) return;
 
@@ -900,6 +907,7 @@ export default function AvailabilityForm({
       <p className="mt-3 text-sm leading-7 text-[#61706B]">{t.intro}</p>
 
       <form
+        autoComplete="on"
         className="mt-7 space-y-5"
         onSubmit={(event: FormEvent<HTMLFormElement>) =>
           void handlePreview(event)
@@ -911,6 +919,7 @@ export default function AvailabilityForm({
           </label>
           <select
             id="availability-kind"
+            name="enquiryType"
             value={fields.kind}
             onChange={(event: ChangeEvent<HTMLSelectElement>) =>
               setField("kind", event.currentTarget.value as EnquiryKind)
@@ -968,6 +977,7 @@ export default function AvailabilityForm({
               </label>
               <select
                 id="availability-guests"
+                name="guests"
                 value={fields.guests}
                 onChange={(event: ChangeEvent<HTMLSelectElement>) =>
                   setField("guests", event.currentTarget.value)
@@ -991,6 +1001,7 @@ export default function AvailabilityForm({
           </label>
           <input
             id="availability-name"
+            name="fullName"
             type="text"
             autoComplete="name"
             minLength={2}
@@ -1011,6 +1022,7 @@ export default function AvailabilityForm({
           </label>
           <input
             id="availability-email"
+            name="email"
             type="email"
             autoComplete="email"
             maxLength={254}
@@ -1030,6 +1042,7 @@ export default function AvailabilityForm({
           </label>
           <input
             id="availability-phone"
+            name="tel"
             type="tel"
             autoComplete="tel"
             maxLength={30}
@@ -1048,6 +1061,7 @@ export default function AvailabilityForm({
           </label>
           <textarea
             id="availability-message"
+            name="message"
             value={fields.message}
             onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
               setField("message", event.currentTarget.value)

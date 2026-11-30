@@ -5,470 +5,829 @@ import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * CASA ROCÍO — 03 / ESPACIOS PARA DISFRUTAR
- * Next.js + Tailwind CSS 4 + next-intl.
+ * CASA ROCÍO — GALERÍA DEL APARTAMENTO
  *
- * Galería 2 × 2 en escritorio y una columna en móvil.
- * Cada fotografía abre un visor nativo (<dialog>) con navegación por
- * botones, teclado (flechas y Escape) y contador.
+ * - Filtro por zonas, sin carruseles independientes.
+ * - Las categorías sin fotografías se ocultan automáticamente.
+ * - En «Todas» se muestran 6 inicialmente; se pueden mostrar más.
+ * - Visor a pantalla completa con teclado y gesto de deslizamiento.
+ * - Las imágenes se cargan de forma diferida mediante next/image.
+ * - Interfaz y leyendas en los ocho idiomas de la web.
  *
- * NOTA SOBRE LA PRIMERA FOTO: No se ha proporcionado la ruta de la foto
- * panorámica que aparece en el boceto. Por seguridad, se usa la foto de
- * la terraza ya existente. Para sustituirla, pasa la prop `viewImageSrc`.
+ * CÓMO AÑADIR FOTOGRAFÍAS:
+ * 1. Las fotos seleccionadas ya están enlazadas en GALLERY_PHOTOS.
+ * 2. Revisa la selección visual para sustituir fotos repetidas si las hubiera.
+ * 3. Puedes cambiar una foto modificando únicamente su src.
+ *
+ * No añadas rutas de imágenes que todavía no existen: Next.js devolvería 404.
  */
 
-type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl";
+type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
+type Category =
+  | "salon"
+  | "dormitorios"
+  | "cocina"
+  | "bano"
+  | "terraza"
+  | "comunes"
+  | "parking";
 
-type GalleryText = {
+type Caption =
+  | "salon"
+  | "comedor"
+  | "dormitorioPrincipal"
+  | "segundoDormitorio"
+  | "cocina"
+  | "bano"
+  | "terraza"
+  | "vistas"
+  | "piscina"
+  | "exteriores"
+  | "parking";
+
+export type ApartmentGalleryPhoto = {
+  id: string;
+  src: string; // Ruta pública, por ejemplo /images/apartment/Cocina/Cocina.jpg
+  category: Category;
+  caption: Caption;
+  position?: string; // Por ejemplo: "center 35%" (object-position)
+};
+
+/**
+ * Selección editorial de fotografías del alojamiento (20 en total).
+ * Las rutas respetan literalmente los nombres y carpetas locales aportados.
+ * Evitamos fotos turísticas de Exteriores y la imagen generada de Piscina.
+ * Las fotos no visibles se cargan de forma diferida por next/image.
+ * Para sustituir una imagen, cambia solo su `src`.
+ */
+const GALLERY_PHOTOS: ApartmentGalleryPhoto[] = [
+  // Selección inicial de "Todas": variedad de espacios desde el primer vistazo.
+  {
+    id: "salon-01",
+    src: "/images/apartment/Salon/Salon comedor.jpg",
+    category: "salon",
+    caption: "salon",
+  },
+  {
+    id: "principal-01",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal.png",
+    category: "dormitorios",
+    caption: "dormitorioPrincipal",
+  },
+  {
+    id: "terraza-01",
+    src: "/images/apartment/Terraza/Terraza.jpg",
+    category: "terraza",
+    caption: "terraza",
+  },
+  {
+    id: "piscina-01",
+    src: "/images/apartment/Piscina/piscina.jpg",
+    category: "comunes",
+    caption: "piscina",
+  },
+  {
+    id: "cocina-01",
+    src: "/images/apartment/Cocina/Cocina.jpg",
+    category: "cocina",
+    caption: "cocina",
+  },
+  {
+    id: "bano-01",
+    src: "/images/apartment/Baño/Cuarto de baño.png",
+    category: "bano",
+    caption: "bano",
+  },
+  // Resto de la selección: se muestra al elegir una zona o al pulsar "Mostrar más".
+  {
+    id: "segundo-01",
+    src: "/images/apartment/Dormitorio pequeño/Dormitorio pequeño.jpg",
+    category: "dormitorios",
+    caption: "segundoDormitorio",
+  },
+  {
+    id: "parking-01",
+    src: "/images/apartment/Parking/Parking.png",
+    category: "parking",
+    caption: "parking",
+  },
+  {
+    id: "salon-02",
+    src: "/images/apartment/Salon/Salon 2.png",
+    category: "salon",
+    caption: "salon",
+  },
+  {
+    id: "salon-03",
+    src: "/images/apartment/Salon/Salon comedor 4.jpg",
+    category: "salon",
+    caption: "comedor",
+  },
+  {
+    id: "principal-02",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal 2.png",
+    category: "dormitorios",
+    caption: "dormitorioPrincipal",
+  },
+  {
+    id: "principal-03",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal 3.png",
+    category: "dormitorios",
+    caption: "dormitorioPrincipal",
+  },
+  {
+    id: "segundo-02",
+    src: "/images/apartment/Dormitorio pequeño/Dormitorio pequeño 2.jpg",
+    category: "dormitorios",
+    caption: "segundoDormitorio",
+  },
+  {
+    id: "segundo-03",
+    src: "/images/apartment/Dormitorio pequeño/Dormitorio pequeño 3.png",
+    category: "dormitorios",
+    caption: "segundoDormitorio",
+  },
+  {
+    id: "cocina-02",
+    src: "/images/apartment/Cocina/Cocina 2.jpg",
+    category: "cocina",
+    caption: "cocina",
+  },
+  {
+    id: "bano-02",
+    src: "/images/apartment/Baño/Baño 2.png",
+    category: "bano",
+    caption: "bano",
+  },
+  {
+    id: "terraza-02",
+    src: "/images/apartment/Terraza/Vistas desde terraza.jpg",
+    category: "terraza",
+    caption: "vistas",
+  },
+  {
+    id: "terraza-03",
+    src: "/images/apartment/Terraza/Vistas desde terraza 2.jpg",
+    category: "terraza",
+    caption: "vistas",
+  },
+  {
+    id: "piscina-02",
+    src: "/images/apartment/Piscina/IMG_20240519_124249.jpg",
+    category: "comunes",
+    caption: "piscina",
+  },
+  {
+    id: "piscina-03",
+    src: "/images/apartment/Piscina/IMG_20240519_124301.jpg",
+    category: "comunes",
+    caption: "piscina",
+  },
+];
+
+const CATEGORY_ORDER: Category[] = [
+  "salon",
+  "dormitorios",
+  "cocina",
+  "bano",
+  "terraza",
+  "comunes",
+  "parking",
+];
+
+type GalleryCopy = {
   eyebrow: string;
-  headingLead: string;
-  headingAccent: string;
-  introduction: string;
-  viewTag: string;
-  viewTitle: string;
-  viewAlt: string;
-  livingTag: string;
-  livingTitle: string;
-  livingAlt: string;
-  terraceTag: string;
-  terraceTitle: string;
-  terraceAlt: string;
-  poolTag: string;
-  poolTitle: string;
-  poolAlt: string;
-  openPhoto: string;
+  title: string;
+  accent: string;
+  intro: string;
+  all: string;
+  categories: Record<Category, string>;
+  captions: Record<Caption, string>;
+  open: string;
   close: string;
   previous: string;
   next: string;
-  viewerLabel: string;
+  showMore: string;
+  countOne: string;
+  countMany: string;
+  viewer: string;
 };
 
-const translations: Record<SupportedLocale, GalleryText> = {
+const TEXT: Record<Locale, GalleryCopy> = {
   es: {
     eyebrow: "03 — UNA MIRADA AL APARTAMENTO",
-    headingLead: "Espacios para",
-    headingAccent: "disfrutar.",
-    introduction:
-      "Terraza, interiores, piscina y vistas. Pulsa sobre cualquier fotografía para verla ampliada.",
-    viewTag: "01 / EL PAISAJE",
-    viewTitle: "Vistas desde la terraza",
-    viewAlt: "Vistas hacia Nerja desde la terraza de Casa Rocío",
-    livingTag: "02 / EL INTERIOR",
-    livingTitle: "Salón-comedor",
-    livingAlt: "Salón y comedor de Casa Rocío con acceso a la terraza",
-    terraceTag: "03 / AL AIRE LIBRE",
-    terraceTitle: "La terraza",
-    terraceAlt: "Terraza privada de Casa Rocío",
-    poolTag: "04 / PARA DESCANSAR",
-    poolTitle: "La piscina",
-    poolAlt: "Piscina de la urbanización de Casa Rocío",
-    openPhoto: "Ampliar fotografía",
+    title: "Espacios para",
+    accent: "disfrutar.",
+    intro:
+      "Descubre las estancias y las zonas comunes de Casa Rocío. Elige una zona y amplía las fotografías que más te interesen.",
+    all: "Todas",
+    categories: {
+      salon: "Salón",
+      dormitorios: "Dormitorios",
+      cocina: "Cocina",
+      bano: "Baño",
+      terraza: "Terraza",
+      comunes: "Piscina y zonas comunes",
+      parking: "Aparcamiento",
+    },
+    captions: {
+      salon: "Salón y comedor",
+      comedor: "Zona de comedor",
+      dormitorioPrincipal: "Dormitorio principal",
+      segundoDormitorio: "Segundo dormitorio",
+      cocina: "Cocina equipada",
+      bano: "Baño",
+      terraza: "Terraza privada",
+      vistas: "Vistas desde la terraza",
+      piscina: "Piscina comunitaria",
+      exteriores: "Zonas exteriores",
+      parking: "Aparcamiento",
+    },
+    open: "Ampliar fotografía",
     close: "Cerrar galería",
     previous: "Fotografía anterior",
     next: "Fotografía siguiente",
-    viewerLabel: "Visor de fotografías de Casa Rocío",
+    showMore: "Mostrar más fotografías",
+    countOne: "fotografía",
+    countMany: "fotografías",
+    viewer: "Galería ampliada de Casa Rocío",
   },
   en: {
-    eyebrow: "03 — A LOOK INSIDE THE APARTMENT",
-    headingLead: "Spaces to",
-    headingAccent: "enjoy.",
-    introduction:
-      "Terrace, interiors, pool and views. Select any photo to see it enlarged.",
-    viewTag: "01 / THE VIEW",
-    viewTitle: "Views from the terrace",
-    viewAlt: "View towards Nerja from Casa Rocío's terrace",
-    livingTag: "02 / INSIDE",
-    livingTitle: "Living and dining area",
-    livingAlt: "Casa Rocío's living and dining area opening onto the terrace",
-    terraceTag: "03 / OUTDOORS",
-    terraceTitle: "The terrace",
-    terraceAlt: "Private terrace at Casa Rocío",
-    poolTag: "04 / RELAX",
-    poolTitle: "The pool",
-    poolAlt: "Swimming pool at the Casa Rocío residential complex",
-    openPhoto: "Enlarge photo",
+    eyebrow: "03 — EXPLORE THE APARTMENT",
+    title: "Spaces to",
+    accent: "enjoy.",
+    intro:
+      "Explore Casa Rocío’s rooms and shared facilities. Choose an area and open any photograph for a closer look.",
+    all: "All",
+    categories: {
+      salon: "Living room",
+      dormitorios: "Bedrooms",
+      cocina: "Kitchen",
+      bano: "Bathroom",
+      terraza: "Terrace",
+      comunes: "Pool & shared areas",
+      parking: "Parking",
+    },
+    captions: {
+      salon: "Living and dining room",
+      comedor: "Dining area",
+      dormitorioPrincipal: "Main bedroom",
+      segundoDormitorio: "Second bedroom",
+      cocina: "Equipped kitchen",
+      bano: "Bathroom",
+      terraza: "Private terrace",
+      vistas: "Views from the terrace",
+      piscina: "Shared swimming pool",
+      exteriores: "Outdoor areas",
+      parking: "Parking",
+    },
+    open: "Enlarge photo",
     close: "Close gallery",
     previous: "Previous photo",
     next: "Next photo",
-    viewerLabel: "Casa Rocío photo viewer",
+    showMore: "Show more photographs",
+    countOne: "photo",
+    countMany: "photos",
+    viewer: "Casa Rocío full-screen gallery",
   },
   fr: {
     eyebrow: "03 — DÉCOUVREZ L’APPARTEMENT",
-    headingLead: "Des espaces pour",
-    headingAccent: "profiter.",
-    introduction:
-      "Terrasse, intérieur, piscine et vues. Sélectionnez une photo pour l’agrandir.",
-    viewTag: "01 / LA VUE",
-    viewTitle: "Vue depuis la terrasse",
-    viewAlt: "Vue sur Nerja depuis la terrasse de Casa Rocío",
-    livingTag: "02 / L’INTÉRIEUR",
-    livingTitle: "Salon et salle à manger",
-    livingAlt: "Salon et salle à manger de Casa Rocío donnant sur la terrasse",
-    terraceTag: "03 / À L’EXTÉRIEUR",
-    terraceTitle: "La terrasse",
-    terraceAlt: "Terrasse privée de Casa Rocío",
-    poolTag: "04 / SE DÉTENDRE",
-    poolTitle: "La piscine",
-    poolAlt: "Piscine de la résidence de Casa Rocío",
-    openPhoto: "Agrandir la photo",
+    title: "Des espaces pour",
+    accent: "profiter.",
+    intro:
+      "Découvrez les pièces et les espaces communs de Casa Rocío. Choisissez une catégorie et agrandissez les photos.",
+    all: "Toutes",
+    categories: {
+      salon: "Salon",
+      dormitorios: "Chambres",
+      cocina: "Cuisine",
+      bano: "Salle de bains",
+      terraza: "Terrasse",
+      comunes: "Piscine et espaces communs",
+      parking: "Parking",
+    },
+    captions: {
+      salon: "Salon et salle à manger",
+      comedor: "Coin repas",
+      dormitorioPrincipal: "Chambre principale",
+      segundoDormitorio: "Deuxième chambre",
+      cocina: "Cuisine équipée",
+      bano: "Salle de bains",
+      terraza: "Terrasse privée",
+      vistas: "Vue depuis la terrasse",
+      piscina: "Piscine commune",
+      exteriores: "Espaces extérieurs",
+      parking: "Parking",
+    },
+    open: "Agrandir la photo",
     close: "Fermer la galerie",
     previous: "Photo précédente",
     next: "Photo suivante",
-    viewerLabel: "Galerie de photos de Casa Rocío",
+    showMore: "Voir plus de photos",
+    countOne: "photo",
+    countMany: "photos",
+    viewer: "Galerie photos de Casa Rocío",
   },
   de: {
-    eyebrow: "03 — EIN BLICK IN DAS APARTMENT",
-    headingLead: "Räume zum",
-    headingAccent: "Genießen.",
-    introduction:
-      "Terrasse, Innenräume, Pool und Aussicht. Klicke auf ein Foto, um es zu vergrößern.",
-    viewTag: "01 / DER AUSBLICK",
-    viewTitle: "Blick von der Terrasse",
-    viewAlt: "Blick auf Nerja von der Terrasse des Casa Rocío",
-    livingTag: "02 / INNENBEREICH",
-    livingTitle: "Wohn- und Essbereich",
-    livingAlt: "Wohn- und Essbereich des Casa Rocío mit Terrassenzugang",
-    terraceTag: "03 / IM FREIEN",
-    terraceTitle: "Die Terrasse",
-    terraceAlt: "Private Terrasse des Casa Rocío",
-    poolTag: "04 / ENTSPANNEN",
-    poolTitle: "Der Pool",
-    poolAlt: "Pool in der Wohnanlage des Casa Rocío",
-    openPhoto: "Foto vergrößern",
+    eyebrow: "03 — EIN BLICK IN DIE FERIENWOHNUNG",
+    title: "Räume zum",
+    accent: "Genießen.",
+    intro:
+      "Entdecke die Zimmer und Gemeinschaftsbereiche von Casa Rocío. Wähle einen Bereich und sieh dir die Fotos in groß an.",
+    all: "Alle",
+    categories: {
+      salon: "Wohnbereich",
+      dormitorios: "Schlafzimmer",
+      cocina: "Küche",
+      bano: "Bad",
+      terraza: "Terrasse",
+      comunes: "Pool und Gemeinschaftsbereiche",
+      parking: "Parkplatz",
+    },
+    captions: {
+      salon: "Wohn- und Essbereich",
+      comedor: "Essbereich",
+      dormitorioPrincipal: "Hauptschlafzimmer",
+      segundoDormitorio: "Zweites Schlafzimmer",
+      cocina: "Ausgestattete Küche",
+      bano: "Badezimmer",
+      terraza: "Private Terrasse",
+      vistas: "Blick von der Terrasse",
+      piscina: "Gemeinschaftspool",
+      exteriores: "Außenbereiche",
+      parking: "Parkplatz",
+    },
+    open: "Foto vergrößern",
     close: "Galerie schließen",
     previous: "Vorheriges Foto",
     next: "Nächstes Foto",
-    viewerLabel: "Casa Rocío Fotogalerie",
+    showMore: "Mehr Fotos anzeigen",
+    countOne: "Foto",
+    countMany: "Fotos",
+    viewer: "Casa Rocío Fotogalerie",
   },
   it: {
-    eyebrow: "03 — UNO SGUARDO ALL’APPARTAMENTO",
-    headingLead: "Spazi da",
-    headingAccent: "vivere.",
-    introduction:
-      "Terrazza, interni, piscina e panorama. Seleziona una foto per ingrandirla.",
-    viewTag: "01 / IL PANORAMA",
-    viewTitle: "Vista dalla terrazza",
-    viewAlt: "Vista su Nerja dalla terrazza di Casa Rocío",
-    livingTag: "02 / GLI INTERNI",
-    livingTitle: "Soggiorno e zona pranzo",
-    livingAlt:
-      "Soggiorno e zona pranzo di Casa Rocío con accesso alla terrazza",
-    terraceTag: "03 / ALL’APERTO",
-    terraceTitle: "La terrazza",
-    terraceAlt: "Terrazza privata di Casa Rocío",
-    poolTag: "04 / RELAX",
-    poolTitle: "La piscina",
-    poolAlt: "Piscina del complesso residenziale di Casa Rocío",
-    openPhoto: "Ingrandisci foto",
+    eyebrow: "03 — ALLA SCOPERTA DELL’APPARTAMENTO",
+    title: "Spazi da",
+    accent: "vivere.",
+    intro:
+      "Scopri gli ambienti e le aree comuni di Casa Rocío. Scegli una categoria e ingrandisci le fotografie.",
+    all: "Tutte",
+    categories: {
+      salon: "Soggiorno",
+      dormitorios: "Camere",
+      cocina: "Cucina",
+      bano: "Bagno",
+      terraza: "Terrazza",
+      comunes: "Piscina e aree comuni",
+      parking: "Parcheggio",
+    },
+    captions: {
+      salon: "Soggiorno e zona pranzo",
+      comedor: "Zona pranzo",
+      dormitorioPrincipal: "Camera principale",
+      segundoDormitorio: "Seconda camera",
+      cocina: "Cucina attrezzata",
+      bano: "Bagno",
+      terraza: "Terrazza privata",
+      vistas: "Vista dalla terrazza",
+      piscina: "Piscina condominiale",
+      exteriores: "Spazi esterni",
+      parking: "Parcheggio",
+    },
+    open: "Ingrandisci foto",
     close: "Chiudi galleria",
     previous: "Foto precedente",
     next: "Foto successiva",
-    viewerLabel: "Galleria fotografica di Casa Rocío",
+    showMore: "Mostra altre foto",
+    countOne: "foto",
+    countMany: "foto",
+    viewer: "Galleria fotografica di Casa Rocío",
   },
   pt: {
-    eyebrow: "03 — UM OLHAR SOBRE O APARTAMENTO",
-    headingLead: "Espaços para",
-    headingAccent: "desfrutar.",
-    introduction:
-      "Terraço, interiores, piscina e vistas. Selecione uma fotografia para a ampliar.",
-    viewTag: "01 / A PAISAGEM",
-    viewTitle: "Vistas do terraço",
-    viewAlt: "Vista para Nerja a partir do terraço da Casa Rocío",
-    livingTag: "02 / O INTERIOR",
-    livingTitle: "Sala de estar e jantar",
-    livingAlt: "Sala de estar e jantar da Casa Rocío com acesso ao terraço",
-    terraceTag: "03 / AO AR LIVRE",
-    terraceTitle: "O terraço",
-    terraceAlt: "Terraço privado da Casa Rocío",
-    poolTag: "04 / PARA RELAXAR",
-    poolTitle: "A piscina",
-    poolAlt: "Piscina do condomínio da Casa Rocío",
-    openPhoto: "Ampliar fotografia",
+    eyebrow: "03 — CONHEÇA O APARTAMENTO",
+    title: "Espaços para",
+    accent: "desfrutar.",
+    intro:
+      "Descubra as divisões e as áreas comuns da Casa Rocío. Escolha uma categoria e amplie as fotografias.",
+    all: "Todas",
+    categories: {
+      salon: "Sala",
+      dormitorios: "Quartos",
+      cocina: "Cozinha",
+      bano: "Casa de banho",
+      terraza: "Terraço",
+      comunes: "Piscina e áreas comuns",
+      parking: "Estacionamento",
+    },
+    captions: {
+      salon: "Sala de estar e jantar",
+      comedor: "Zona de refeições",
+      dormitorioPrincipal: "Quarto principal",
+      segundoDormitorio: "Segundo quarto",
+      cocina: "Cozinha equipada",
+      bano: "Casa de banho",
+      terraza: "Terraço privado",
+      vistas: "Vistas do terraço",
+      piscina: "Piscina partilhada",
+      exteriores: "Áreas exteriores",
+      parking: "Estacionamento",
+    },
+    open: "Ampliar fotografia",
     close: "Fechar galeria",
     previous: "Fotografia anterior",
     next: "Fotografia seguinte",
-    viewerLabel: "Galeria de fotografias da Casa Rocío",
+    showMore: "Mostrar mais fotografias",
+    countOne: "fotografia",
+    countMany: "fotografias",
+    viewer: "Galeria de fotografias da Casa Rocío",
   },
   nl: {
-    eyebrow: "03 — EEN KIJKJE IN HET APPARTEMENT",
-    headingLead: "Ruimte om te",
-    headingAccent: "genieten.",
-    introduction:
-      "Terras, interieur, zwembad en uitzicht. Klik op een foto om deze te vergroten.",
-    viewTag: "01 / HET UITZICHT",
-    viewTitle: "Uitzicht vanaf het terras",
-    viewAlt: "Uitzicht op Nerja vanaf het terras van Casa Rocío",
-    livingTag: "02 / BINNEN",
-    livingTitle: "Woon- en eetkamer",
-    livingAlt: "Woon- en eetkamer van Casa Rocío met toegang tot het terras",
-    terraceTag: "03 / BUITEN",
-    terraceTitle: "Het terras",
-    terraceAlt: "Privéterras van Casa Rocío",
-    poolTag: "04 / ONTSPANNEN",
-    poolTitle: "Het zwembad",
-    poolAlt: "Zwembad van het wooncomplex van Casa Rocío",
-    openPhoto: "Foto vergroten",
+    eyebrow: "03 — BEKIJK HET APPARTEMENT",
+    title: "Ruimte om te",
+    accent: "genieten.",
+    intro:
+      "Bekijk de kamers en gemeenschappelijke voorzieningen van Casa Rocío. Kies een categorie en vergroot de foto’s.",
+    all: "Alles",
+    categories: {
+      salon: "Woonkamer",
+      dormitorios: "Slaapkamers",
+      cocina: "Keuken",
+      bano: "Badkamer",
+      terraza: "Terras",
+      comunes: "Zwembad en gedeelde ruimtes",
+      parking: "Parkeren",
+    },
+    captions: {
+      salon: "Woon- en eetkamer",
+      comedor: "Eethoek",
+      dormitorioPrincipal: "Hoofdslaapkamer",
+      segundoDormitorio: "Tweede slaapkamer",
+      cocina: "Uitgeruste keuken",
+      bano: "Badkamer",
+      terraza: "Privéterras",
+      vistas: "Uitzicht vanaf het terras",
+      piscina: "Gemeenschappelijk zwembad",
+      exteriores: "Buitenruimtes",
+      parking: "Parkeren",
+    },
+    open: "Foto vergroten",
     close: "Galerij sluiten",
     previous: "Vorige foto",
     next: "Volgende foto",
-    viewerLabel: "Fotogalerij van Casa Rocío",
+    showMore: "Meer foto’s tonen",
+    countOne: "foto",
+    countMany: "foto’s",
+    viewer: "Fotogalerij van Casa Rocío",
+  },
+  pl: {
+    eyebrow: "03 — ODKRYJ APARTAMENT",
+    title: "Przestrzeń do",
+    accent: "odpoczynku.",
+    intro:
+      "Poznaj wnętrza i części wspólne Casa Rocío. Wybierz kategorię i powiększ interesujące Cię zdjęcia.",
+    all: "Wszystkie",
+    categories: {
+      salon: "Salon",
+      dormitorios: "Sypialnie",
+      cocina: "Kuchnia",
+      bano: "Łazienka",
+      terraza: "Taras",
+      comunes: "Basen i części wspólne",
+      parking: "Parking",
+    },
+    captions: {
+      salon: "Salon i jadalnia",
+      comedor: "Jadalnia",
+      dormitorioPrincipal: "Sypialnia główna",
+      segundoDormitorio: "Druga sypialnia",
+      cocina: "Wyposażona kuchnia",
+      bano: "Łazienka",
+      terraza: "Prywatny taras",
+      vistas: "Widok z tarasu",
+      piscina: "Wspólny basen",
+      exteriores: "Tereny zewnętrzne",
+      parking: "Parking",
+    },
+    open: "Powiększ zdjęcie",
+    close: "Zamknij galerię",
+    previous: "Poprzednie zdjęcie",
+    next: "Następne zdjęcie",
+    showMore: "Pokaż więcej zdjęć",
+    countOne: "zdjęcie",
+    countMany: "zdjęć",
+    viewer: "Galeria zdjęć Casa Rocío",
   },
 };
 
-type GalleryItem = {
-  src: string;
-  tag: string;
-  title: string;
-  alt: string;
-  position: string;
-};
+const INITIAL_ALL_COUNT = 6;
 
-interface ApartmentPhotoGalleryProps {
-  /** Panorámica de Nerja. Si no se indica, usa la foto de terraza existente. */
+type Props = {
+  /** Opcional: permite pasar una lista propia; si se omite, usa GALLERY_PHOTOS. */
+  photos?: ApartmentGalleryPhoto[];
+  /** Compatibilidad con las propiedades del componente anterior. */
   viewImageSrc?: string;
   livingImageSrc?: string;
   terraceImageSrc?: string;
   poolImageSrc?: string;
-}
+};
 
-function ArrowIcon({ direction = "right" }: { direction?: "left" | "right" }) {
+function ArrowIcon({ left = false }: { left?: boolean }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      width="22"
-      height="22"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={direction === "left" ? "rotate-180" : ""}
+      className={`size-5 ${left ? "rotate-180" : ""}`}
     >
       <path d="M4 12h16m-7-7 7 7-7 7" />
     </svg>
   );
 }
 
-function ExpandIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M7 17 17 7M8 7h9v9" />
-    </svg>
-  );
-}
-
 export default function ApartmentPhotoGallery({
-  viewImageSrc = "/images/home/terraza-mobile.webp",
-  livingImageSrc = "/images/home/salon.webp",
-  terraceImageSrc = "/images/home/terraza-mobile.webp",
-  poolImageSrc = "/images/home/piscina.webp",
-}: ApartmentPhotoGalleryProps) {
-  const currentLocale = useLocale();
-  const language = currentLocale.split("-")[0] as SupportedLocale;
-  const t = translations[language] ?? translations.es;
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  photos: customPhotos,
+  viewImageSrc,
+  livingImageSrc,
+  terraceImageSrc,
+  poolImageSrc,
+}: Props) {
+  // Se respetan los overrides del componente anterior, si la página los usa.
+  const photos =
+    customPhotos ??
+    GALLERY_PHOTOS.map((photo) => {
+      if (photo.id === "salon-01" && livingImageSrc)
+        return { ...photo, src: livingImageSrc };
+      if (photo.id === "terraza-01" && terraceImageSrc)
+        return { ...photo, src: terraceImageSrc };
+      if (photo.id === "vistas-01" && viewImageSrc)
+        return { ...photo, src: viewImageSrc };
+      if (photo.id === "piscina-01" && poolImageSrc)
+        return { ...photo, src: poolImageSrc };
+      return photo;
+    });
+  const rawLocale = useLocale().split("-")[0].toLowerCase();
+  const locale: Locale = rawLocale in TEXT ? (rawLocale as Locale) : "es";
+  const t = TEXT[locale];
+  const [category, setCategory] = useState<Category | "all">("all");
+  const [shownCount, setShownCount] = useState(INITIAL_ALL_COUNT);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const swipeStartX = useRef<number | null>(null);
 
-  const photos: GalleryItem[] = [
-    {
-      src: viewImageSrc,
-      tag: t.viewTag,
-      title: t.viewTitle,
-      alt: t.viewAlt,
-      position: "object-[center_18%]",
-    },
-    {
-      src: livingImageSrc,
-      tag: t.livingTag,
-      title: t.livingTitle,
-      alt: t.livingAlt,
-      position: "object-center",
-    },
-    {
-      src: terraceImageSrc,
-      tag: t.terraceTag,
-      title: t.terraceTitle,
-      alt: t.terraceAlt,
-      position: "object-[center_80%]",
-    },
-    {
-      src: poolImageSrc,
-      tag: t.poolTag,
-      title: t.poolTitle,
-      alt: t.poolAlt,
-      position: "object-center",
-    },
-  ];
+  // Se ocultan categorías vacías para no mostrar bloques sin fotografías.
+  const availableCategories = CATEGORY_ORDER.filter((key) =>
+    photos.some((photo) => photo.category === key),
+  );
+  const filteredPhotos =
+    category === "all"
+      ? photos
+      : photos.filter((photo) => photo.category === category);
+  const visiblePhotos =
+    category === "all" ? filteredPhotos.slice(0, shownCount) : filteredPhotos;
+  const activePhoto =
+    selectedIndex === null ? null : (filteredPhotos[selectedIndex] ?? null);
+
+  function changeCategory(next: Category | "all") {
+    setCategory(next);
+    setShownCount(INITIAL_ALL_COUNT);
+    setSelectedIndex(null);
+  }
+
+  function navigate(direction: number) {
+    setSelectedIndex((current) =>
+      current === null
+        ? null
+        : (current + direction + filteredPhotos.length) % filteredPhotos.length,
+    );
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-
-    if (selectedIndex !== null && !dialog.open) {
-      dialog.showModal();
-    } else if (selectedIndex === null && dialog.open) {
-      dialog.close();
-    }
+    if (selectedIndex !== null && !dialog.open) dialog.showModal();
+    if (selectedIndex === null && dialog.open) dialog.close();
   }, [selectedIndex]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
-
-    function handleKeyDown(event: KeyboardEvent) {
+    const handleKey = (event: KeyboardEvent) => {
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         event.preventDefault();
         const direction = event.key === "ArrowRight" ? 1 : -1;
         setSelectedIndex((current) =>
           current === null
             ? null
-            : (current + direction + photos.length) % photos.length,
+            : (current + direction + filteredPhotos.length) %
+              filteredPhotos.length,
         );
       }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedIndex, photos.length]);
-
-  function navigate(direction: number) {
-    setSelectedIndex((current) =>
-      current === null
-        ? null
-        : (current + direction + photos.length) % photos.length,
-    );
-  }
-
-  const activePhoto = selectedIndex === null ? null : photos[selectedIndex];
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [selectedIndex, filteredPhotos.length]);
 
   return (
     <section
       id="galeria"
       aria-labelledby="apartment-gallery-title"
-      className="relative overflow-hidden bg-[#ECE7DF] py-16 sm:py-20 lg:py-[clamp(76px,8svh,112px)]"
+      className="scroll-mt-20 bg-[#ECE7DF] py-12 sm:py-16 lg:py-18"
     >
-      <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-9 lg:px-[clamp(52px,5vw,92px)]">
+      <div className="mx-auto w-full max-w-440 px-5 sm:px-9 lg:px-12">
         {/* Cabecera editorial */}
-        <div className="mb-8 grid gap-6 sm:mb-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end lg:gap-12">
+        <div className="mb-7 grid gap-5 lg:mb-9 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#AD7659] sm:text-[11px]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.23em] text-[#AD7659] sm:text-[11px]">
               {t.eyebrow}
             </p>
             <h2
               id="apartment-gallery-title"
-              className="mt-5 font-serif text-[clamp(2.75rem,4.65vw,4.5rem)] leading-[1.05] font-normal tracking-tighter text-[#253B33]"
+              className="mt-4 font-serif text-[clamp(2.5rem,4.5vw,4.6rem)] leading-[1.06] font-normal tracking-tight text-[#253B33]"
             >
-              {t.headingLead}{" "}
-              <em className="font-normal text-[#B77B61]">{t.headingAccent}</em>
+              {t.title}{" "}
+              <em className="font-normal text-[#B77B61]">{t.accent}</em>
             </h2>
           </div>
-          <p className="max-w-95 text-[14px] leading-[1.85] text-[#66716C] sm:text-[15px] lg:justify-self-end lg:pb-1">
-            {t.introduction}
+          <p className="max-w-135 text-sm leading-7 text-[#61706B] sm:text-base lg:justify-self-end">
+            {t.intro}
           </p>
         </div>
 
-        {/* Dos columnas en escritorio, una en móvil */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-          {photos.map((photo, index) => (
+        {/* Selector de zonas: una sola fila desplazable en móvil. */}
+        <div
+          aria-label={t.intro}
+          className="-mx-5 mb-5 flex gap-2 overflow-x-auto px-5 pb-3 whitespace-nowrap sm:mx-0 sm:mb-7 sm:flex-wrap sm:gap-2.5 sm:px-0"
+        >
+          <button
+            type="button"
+            aria-pressed={category === "all"}
+            onClick={() => changeCategory("all")}
+            className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B77B61] ${category === "all" ? "border-[#29443B] bg-[#29443B] text-white" : "border-[#CFC6B9] bg-[#FBF9F5] text-[#29443B] hover:border-[#29443B]"}`}
+          >
+            {t.all}
+          </button>
+          {availableCategories.map((key) => (
             <button
-              key={index}
+              key={key}
               type="button"
-              onClick={() => setSelectedIndex(index)}
-              aria-label={`${t.openPhoto}: ${photo.title}`}
-              className="group relative block aspect-[1.35] w-full cursor-zoom-in overflow-hidden bg-[#D3CCC2] text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#B77B61] sm:aspect-[1.32] md:aspect-[1.7] lg:aspect-[2.25] xl:aspect-[2.55]"
+              aria-pressed={category === key}
+              onClick={() => changeCategory(key)}
+              className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B77B61] ${category === key ? "border-[#29443B] bg-[#29443B] text-white" : "border-[#CFC6B9] bg-[#FBF9F5] text-[#29443B] hover:border-[#29443B]"}`}
             >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(max-width: 639px) 94vw, (max-width: 1023px) 48vw, 46vw"
-                className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045] motion-reduce:transition-none ${photo.position}`}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-transparent transition-opacity duration-500 group-hover:opacity-90"
-              />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-5 pb-5 pt-16 sm:px-6 sm:pb-6 xl:px-7 xl:pb-7">
-                <div className="min-w-0">
-                  <p className="mb-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/85 sm:text-[10px]">
-                    {photo.tag}
-                  </p>
-                  <h3 className="font-serif text-[clamp(1.6rem,2.35vw,2.15rem)] leading-[1.14] font-normal tracking-tight text-white">
-                    {photo.title}
-                  </h3>
-                </div>
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/40 text-white transition-colors duration-300 group-hover:bg-white group-hover:text-[#253B33] sm:size-10">
-                  <ExpandIcon />
-                </span>
-              </div>
+              {t.categories[key]}
             </button>
           ))}
         </div>
+
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <span
+            className="text-xs font-medium text-[#756D63]"
+            aria-live="polite"
+          >
+            {filteredPhotos.length}{" "}
+            {filteredPhotos.length === 1 ? t.countOne : t.countMany}
+          </span>
+          {category !== "all" && (
+            <button
+              type="button"
+              onClick={() => changeCategory("all")}
+              className="border-b border-[#B77B61] pb-1 text-xs font-semibold text-[#29443B] hover:text-[#B77B61]"
+            >
+              {t.all}
+            </button>
+          )}
+        </div>
+
+        {/* Fotos: 2 columnas en móvil, 3 en escritorio. */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          {visiblePhotos.map((photo, index) => (
+            <button
+              type="button"
+              key={photo.id}
+              onClick={() => setSelectedIndex(index)}
+              aria-label={`${t.open}: ${t.captions[photo.caption]} (${index + 1})`}
+              className="group min-w-0 overflow-hidden rounded-lg border border-[#D7D0C5] bg-[#FBF9F5] text-left transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B77B61]"
+            >
+              <span className="relative block aspect-4/3 overflow-hidden bg-[#D7D0C5] sm:aspect-3/2">
+                <Image
+                  src={photo.src}
+                  alt={`${t.captions[photo.caption]} · Casa Rocío`}
+                  fill
+                  sizes="(max-width: 639px) 48vw, (max-width: 1023px) 46vw, 31vw"
+                  style={{ objectPosition: photo.position ?? "center" }}
+                  className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute right-3 bottom-3 flex size-8 items-center justify-center rounded-full border border-white/75 bg-black/35 text-white opacity-80 transition-opacity group-hover:opacity-100"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    className="size-4"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </span>
+              </span>
+              <span className="block px-3 py-3 sm:px-4 sm:py-4">
+                <span className="block font-serif text-lg leading-tight text-[#253B33] sm:text-xl">
+                  {t.captions[photo.caption]}
+                </span>
+                <span className="mt-1 block text-[10px] font-medium uppercase tracking-wider text-[#9E745E]">
+                  {t.categories[photo.category]}
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {category === "all" && shownCount < filteredPhotos.length && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() =>
+                setShownCount((current) => current + INITIAL_ALL_COUNT)
+              }
+              className="min-h-12 border border-[#29443B] px-6 py-3 text-sm font-semibold text-[#29443B] transition-colors hover:bg-[#29443B] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B77B61]"
+            >
+              {t.showMore}
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Visor ampliado accesible */}
+      {/* Visor: fotografía a tamaño completo, teclado y gesto táctil. */}
       <dialog
         ref={dialogRef}
+        aria-label={t.viewer}
         onClose={() => setSelectedIndex(null)}
-        aria-label={t.viewerLabel}
-        className="fixed inset-0 m-auto h-dvh max-h-none w-screen max-w-none border-0 bg-[#10251D] p-0 text-[#F7F4EE] backdrop:bg-black/85"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setSelectedIndex(null);
+        }}
+        className="m-auto h-dvh max-h-none w-screen max-w-none border-0 bg-[#12261E] p-0 text-white backdrop:bg-black/85"
       >
         {activePhoto && selectedIndex !== null && (
-          <div className="relative flex h-full min-h-0 w-full flex-col px-4 pb-5 pt-18 sm:px-8 sm:pb-7 sm:pt-20">
+          <div
+            className="relative flex h-full w-full flex-col px-3 pb-4 pt-16 sm:px-8 sm:pb-6 sm:pt-18"
+            onTouchStart={(event) => {
+              swipeStartX.current = event.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(event) => {
+              if (swipeStartX.current === null) return;
+              const endX =
+                event.changedTouches[0]?.clientX ?? swipeStartX.current;
+              const delta = endX - swipeStartX.current;
+              swipeStartX.current = null;
+              if (Math.abs(delta) > 55) navigate(delta < 0 ? 1 : -1);
+            }}
+          >
             <button
               type="button"
               onClick={() => setSelectedIndex(null)}
               aria-label={t.close}
-              className="absolute top-4 right-4 z-20 flex size-11 items-center justify-center rounded-full border border-white/30 text-2xl leading-none text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:top-6 sm:right-8"
+              className="absolute right-4 top-3 z-10 flex size-11 items-center justify-center rounded-full border border-white/40 text-2xl hover:bg-white/15 sm:right-8 sm:top-5"
             >
               ×
             </button>
-
             <div className="relative min-h-0 w-full flex-1">
               <Image
                 src={activePhoto.src}
-                alt={activePhoto.alt}
+                alt={`${t.captions[activePhoto.caption]} · Casa Rocío`}
                 fill
                 sizes="100vw"
                 className="object-contain"
               />
             </div>
-
-            <div className="mx-auto mt-5 flex w-full max-w-225 items-center justify-between gap-4 sm:mt-6">
+            <div className="mx-auto mt-4 flex w-full max-w-200 items-center justify-between gap-4">
               <button
                 type="button"
                 onClick={() => navigate(-1)}
                 aria-label={t.previous}
-                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/35 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:size-12"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/35 hover:bg-white/15"
               >
-                <ArrowIcon direction="left" />
+                <ArrowIcon left />
               </button>
-
               <div className="min-w-0 text-center" aria-live="polite">
-                <p className="truncate font-serif text-[20px] sm:text-[24px]">
-                  {activePhoto.title}
+                <p className="truncate font-serif text-lg sm:text-xl">
+                  {t.captions[activePhoto.caption]}
                 </p>
-                <p className="mt-1 text-[11px] tracking-[0.17em] text-white/65">
+                <p className="mt-1 text-xs tracking-widest text-white/70">
                   {String(selectedIndex + 1).padStart(2, "0")} /{" "}
-                  {String(photos.length).padStart(2, "0")}
+                  {String(filteredPhotos.length).padStart(2, "0")}
                 </p>
               </div>
-
               <button
                 type="button"
                 onClick={() => navigate(1)}
                 aria-label={t.next}
-                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/35 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:size-12"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/35 hover:bg-white/15"
               >
                 <ArrowIcon />
               </button>

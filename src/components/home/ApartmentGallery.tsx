@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 /*
@@ -126,6 +127,7 @@ function GalleryCard({
 
 export default function ApartmentGallery() {
   const t = useTranslations("ApartmentGallery");
+  const locale = useLocale();
   const carouselRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -249,9 +251,8 @@ export default function ApartmentGallery() {
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setSelectedPhoto(0)}
+            <Link
+              href={`/${locale}/apartamento#galeria`}
               className="group inline-flex w-fit shrink-0 items-center gap-3 border-b border-[#A86F52]/60 pb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#254239] transition-colors duration-300 hover:border-[#254239] hover:text-[#A86F52] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A86F52] sm:text-xs"
             >
               {t("viewPhotos")}
@@ -261,7 +262,7 @@ export default function ApartmentGallery() {
               >
                 ↗
               </span>
-            </button>
+            </Link>
           </div>
         </div>
 

@@ -5,17 +5,19 @@ import { useLocale } from "next-intl";
 import { useId, useState } from "react";
 
 /**
- * CASA ROCÍO — 05 INFORMACIÓN ÚTIL
+ * CASA ROCÍO — 04 INFORMACIÓN ÚTIL
  *
  * Next.js App Router + Tailwind CSS 4.
- * Los siete idiomas se incluyen sin modificar messages/*.json.
+ * Los ocho idiomas se incluyen sin modificar messages/*.json.
  * Las condiciones susceptibles de cambiar se expresan como pendientes
  * de confirmación, no como servicios garantizados.
  */
 
+type RequiredLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
+
 const translations = {
   es: {
-    eyebrow: "05 — INFORMACIÓN ÚTIL",
+    eyebrow: "04 — INFORMACIÓN ÚTIL",
     titleLead: "Antes de venir,",
     titleAccent: "queremos ayudarte.",
     introduction:
@@ -72,7 +74,7 @@ const translations = {
     ],
   },
   en: {
-    eyebrow: "05 — USEFUL INFORMATION",
+    eyebrow: "04 — USEFUL INFORMATION",
     titleLead: "Before you arrive,",
     titleAccent: "we're here to help.",
     introduction:
@@ -129,7 +131,7 @@ const translations = {
     ],
   },
   fr: {
-    eyebrow: "05 — INFORMATIONS UTILES",
+    eyebrow: "04 — INFORMATIONS UTILES",
     titleLead: "Avant votre arrivée,",
     titleAccent: "nous sommes là pour vous.",
     introduction:
@@ -186,7 +188,7 @@ const translations = {
     ],
   },
   de: {
-    eyebrow: "05 — WISSENSWERTES",
+    eyebrow: "04 — WISSENSWERTES",
     titleLead: "Vor deiner Anreise",
     titleAccent: "helfen wir dir gern.",
     introduction:
@@ -243,7 +245,7 @@ const translations = {
     ],
   },
   it: {
-    eyebrow: "05 — INFORMAZIONI UTILI",
+    eyebrow: "04 — INFORMAZIONI UTILI",
     titleLead: "Prima di arrivare,",
     titleAccent: "siamo qui per aiutarti.",
     introduction:
@@ -300,7 +302,7 @@ const translations = {
     ],
   },
   pt: {
-    eyebrow: "05 — INFORMAÇÕES ÚTEIS",
+    eyebrow: "04 — INFORMAÇÕES ÚTEIS",
     titleLead: "Antes de chegar,",
     titleAccent: "estamos aqui para ajudar.",
     introduction:
@@ -357,7 +359,7 @@ const translations = {
     ],
   },
   nl: {
-    eyebrow: "05 — PRAKTISCHE INFORMATIE",
+    eyebrow: "04 — PRAKTISCHE INFORMATIE",
     titleLead: "Voordat je komt,",
     titleAccent: "helpen we je graag.",
     introduction:
@@ -413,7 +415,80 @@ const translations = {
       },
     ],
   },
-} as const;
+  pl: {
+    eyebrow: "04 — PRZYDATNE INFORMACJE",
+    titleLead: "Przed przyjazdem",
+    titleAccent: "chętnie Ci pomożemy.",
+    introduction:
+      "Chcemy, aby przygotowanie pobytu przebiegło spokojnie i bez niespodzianek. Tutaj znajdziesz odpowiedzi na najczęstsze pytania dotyczące przyjazdu, apartamentu i rezerwacji.",
+    helpEyebrow: "MASZ JESZCZE PYTANIA?",
+    helpTitle: "Zapytaj nas przed rezerwacją.",
+    helpDescription:
+      "Masz szczególne potrzeby lub pytania dotyczące terminu pobytu? Napisz do nas. Przekażemy Ci dostępne informacje, zanim potwierdzisz rezerwację.",
+    helpCta: "Wyślij zapytanie",
+    listEyebrow: "NAJCZĘŚCIEJ ZADAWANE PYTANIA",
+    listIntro: "Praktyczne informacje, które pomogą Ci zaplanować pobyt",
+    availabilityCta: "Sprawdź dostępność",
+    faqs: [
+      {
+        question: "Jak wygląda zameldowanie w apartamencie?",
+        answer:
+          "Planowane jest samodzielne zameldowanie za pomocą inteligentnego zamka. Po potwierdzeniu pobytu gospodarz przekaże wskazówki dojazdu do budynku oraz instrukcje wejścia do apartamentu. Jeśli masz szczególne potrzeby związane z przyjazdem, poinformuj nas o nich wcześniej.",
+      },
+      {
+        question: "W jakich godzinach można się zameldować i wymeldować?",
+        answer:
+          "Godziny zameldowania i wymeldowania zostaną podane przy potwierdzeniu rezerwacji. Jeśli planujesz przyjazd o konkretnej porze lub potrzebujesz zmiany godzin, zapytaj o taką możliwość przed rezerwacją. Zależy ona od organizacji pracy i dostępności apartamentu.",
+      },
+      {
+        question: "Czy dostępny jest parking?",
+        answer:
+          "W opisie apartamentu wspomniano o bezpłatnym parkingu, jednak jego dostępność wymaga potwierdzenia. Jeśli podróżujesz samochodem, skontaktuj się z nami przed rezerwacją, aby ustalić możliwości parkowania podczas Twojego pobytu.",
+      },
+      {
+        question: "Kiedy można korzystać z basenu?",
+        answer:
+          "Basen jest sezonowy. Orientacyjny okres otwarcia trwa od 1 czerwca do 30 września, ale dokładne daty i zasady korzystania wymagają potwierdzenia. Jeśli zależy Ci na basenie, zapytaj nas o dostępność w wybranym terminie.",
+      },
+      {
+        question: "Jakie pomieszczenia i udogodnienia oferuje Casa Rocío?",
+        answer:
+          "Apartament jest przeznaczony dla maksymalnie czterech gości. Ma sypialnię z łóżkiem dwuosobowym, drugą sypialnię z dwoma łóżkami pojedynczymi, salon z jadalnią, łazienkę i prywatny taras. Wśród opisanych udogodnień są wyposażona kuchnia, Wi-Fi, klimatyzacja w salonie i pralka. Szczegóły znajdziesz na tej stronie.",
+      },
+      {
+        question: "Czy możemy przyjechać z małymi dziećmi?",
+        answer:
+          "W wyposażeniu rodzinnym Casa Rocío wymieniono krzesełko do karmienia i barierkę ochronną do łóżka. Łóżeczko turystyczne można zamówić na życzenie, po potwierdzeniu dostępności. Zgłoś swoje potrzeby przed rezerwacją, abyśmy mogli sprawdzić wyposażenie na wybrany termin.",
+      },
+      {
+        question: "Czy można zapytać o dłuższy pobyt?",
+        answer:
+          "Tak. Podaj orientacyjne daty, liczbę gości i ewentualne szczególne potrzeby. Poinformujemy Cię o dostępności i warunkach dla wybranego okresu. Samo zapytanie nie zobowiązuje do dokonania rezerwacji.",
+      },
+      {
+        question: "Czy mogę wysłać pytanie bez wybierania dat?",
+        answer:
+          "Tak. Na stronie Dostępność wybierz opcję ogólnego zapytania, aby wysłać wiadomość bez wskazywania konkretnych dat. Możesz w ten sposób zapytać o dostęp do apartamentu, udogodnienia lub inne szczegóły przed zaplanowaniem pobytu.",
+      },
+    ],
+  },
+} as const satisfies Record<
+  RequiredLocale,
+  {
+    eyebrow: string;
+    titleLead: string;
+    titleAccent: string;
+    introduction: string;
+    helpEyebrow: string;
+    helpTitle: string;
+    helpDescription: string;
+    helpCta: string;
+    listEyebrow: string;
+    listIntro: string;
+    availabilityCta: string;
+    faqs: ReadonlyArray<{ question: string; answer: string }>;
+  }
+>;
 
 type SupportedLocale = keyof typeof translations;
 
@@ -467,14 +542,20 @@ export default function ApartmentUsefulInfo({
   enquiryHref,
 }: ApartmentUsefulInfoProps) {
   const currentLocale = useLocale();
-  const language = currentLocale.split("-")[0] as SupportedLocale;
-  const t = translations[language] ?? translations.es;
+  const requestedLanguage = currentLocale.split("-")[0];
+  const language: SupportedLocale =
+    requestedLanguage in translations
+      ? (requestedLanguage as SupportedLocale)
+      : "es";
+  const t = translations[language];
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const id = useId();
 
   // Las rutas pueden ajustarse desde la página si son diferentes en tu proyecto.
-  const availabilityUrl = availabilityHref ?? `/${currentLocale}/availability`;
-  const enquiryUrl = enquiryHref ?? `/${currentLocale}/contact`;
+  const availabilityUrl =
+    availabilityHref ?? `/${currentLocale}/disponibilidad`;
+  const enquiryUrl =
+    enquiryHref ?? `/${currentLocale}/disponibilidad#formulario-disponibilidad`;
 
   return (
     <section
@@ -539,7 +620,10 @@ export default function ApartmentUsefulInfo({
                 {t.listIntro}
               </p>
             </div>
-            <span className="font-serif text-3xl italic text-[#B77B61]" aria-hidden="true">
+            <span
+              className="font-serif text-3xl italic text-[#B77B61]"
+              aria-hidden="true"
+            >
               08
             </span>
           </div>

@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 
 /**
- * CASA ROCÍO — 06 / UBICACIÓN Y ACCESO
+ * CASA ROCÍO — 05 / UBICACIÓN Y ACCESO
  * Página «Apartamento» · Next.js + Tailwind CSS 4 + next-intl.
  *
  * Presentación detallada: dirección, contacto y mapa a todo el ancho.
@@ -12,13 +12,14 @@ import { useLocale } from "next-intl";
  * Antes de publicar, confirma el número de teléfono y WhatsApp con el propietario.
  */
 
-const ADDRESS_FOR_MAP = "Calle Sorolla 5, Edificio Morasol, 29780 Nerja, Málaga, España";
+const ADDRESS_FOR_MAP =
+  "Calle Sorolla 5, Edificio Morasol, 29780 Nerja, Málaga, España";
 const PHONE_NUMBER = "+34658501189";
 const PHONE_DISPLAY = "+34 658 50 11 89";
 
 const translations = {
   es: {
-    eyebrow: "06 — UBICACIÓN Y ACCESO",
+    eyebrow: "05 — UBICACIÓN Y ACCESO",
     heading: "Cómo",
     headingAccent: "llegar.",
     addressTitle: "Casa Rocío en Nerja",
@@ -31,7 +32,7 @@ const translations = {
     openMaps: "Abrir en Google Maps",
   },
   en: {
-    eyebrow: "06 — LOCATION & DIRECTIONS",
+    eyebrow: "05 — LOCATION & DIRECTIONS",
     heading: "How to",
     headingAccent: "get here.",
     addressTitle: "Casa Rocío in Nerja",
@@ -44,7 +45,7 @@ const translations = {
     openMaps: "Open in Google Maps",
   },
   fr: {
-    eyebrow: "06 — LOCALISATION ET ACCÈS",
+    eyebrow: "05 — LOCALISATION ET ACCÈS",
     heading: "Comment",
     headingAccent: "venir.",
     addressTitle: "Casa Rocío à Nerja",
@@ -57,7 +58,7 @@ const translations = {
     openMaps: "Ouvrir dans Google Maps",
   },
   de: {
-    eyebrow: "06 — LAGE UND ANREISE",
+    eyebrow: "05 — LAGE UND ANREISE",
     heading: "So finden",
     headingAccent: "Sie uns.",
     addressTitle: "Casa Rocío in Nerja",
@@ -70,7 +71,7 @@ const translations = {
     openMaps: "In Google Maps öffnen",
   },
   it: {
-    eyebrow: "06 — POSIZIONE E COME ARRIVARE",
+    eyebrow: "05 — POSIZIONE E COME ARRIVARE",
     heading: "Come",
     headingAccent: "arrivare.",
     addressTitle: "Casa Rocío a Nerja",
@@ -83,7 +84,7 @@ const translations = {
     openMaps: "Apri in Google Maps",
   },
   pt: {
-    eyebrow: "06 — LOCALIZAÇÃO E ACESSO",
+    eyebrow: "05 — LOCALIZAÇÃO E ACESSO",
     heading: "Como",
     headingAccent: "chegar.",
     addressTitle: "Casa Rocío em Nerja",
@@ -96,7 +97,7 @@ const translations = {
     openMaps: "Abrir no Google Maps",
   },
   nl: {
-    eyebrow: "06 — LOCATIE EN ROUTE",
+    eyebrow: "05 — LOCATIE EN ROUTE",
     heading: "Zo kom",
     headingAccent: "je er.",
     addressTitle: "Casa Rocío in Nerja",

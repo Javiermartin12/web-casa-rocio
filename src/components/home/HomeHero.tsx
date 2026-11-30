@@ -1,5 +1,5 @@
 import { getImageProps } from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
 /* =========================================================
@@ -64,11 +64,130 @@ function ArrowUpRight({
 }
 
 /* =========================================================
+   TRADUCCIONES DE RESPALDO — LOS 8 IDIOMAS DE CASA ROCÍO
+
+   Se priorizan los mensajes existentes de next-intl.
+   Solo se usa este diccionario si falta alguna clave de HomeHero
+   en messages/[idioma].json. De ese modo no se cambian los textos
+   ya revisados del proyecto.
+========================================================= */
+
+type HeroLocale = "es" | "en" | "fr" | "de" | "it" | "nl" | "pl" | "pt";
+
+type HeroCopy = {
+  eyebrow: string;
+  titleTop: string;
+  titleAccent: string;
+  description: string;
+  primaryAction: string;
+  secondaryAction: string;
+  imageAlt: string;
+};
+
+const heroFallbacks: Record<HeroLocale, HeroCopy> = {
+  es: {
+    eyebrow: "NERJA · COSTA DEL SOL",
+    titleTop: "Tu refugio en",
+    titleAccent: "Nerja.",
+    description:
+      "Descubre Casa Rocío, un apartamento para hasta cuatro huéspedes, con dos dormitorios, terraza privada y piscina de temporada. Un lugar para disfrutar de Nerja a tu ritmo.",
+    primaryAction: "Consultar disponibilidad",
+    secondaryAction: "Conocer el apartamento",
+    imageAlt: "Vistas desde la terraza de Casa Rocío en Nerja",
+  },
+  en: {
+    eyebrow: "NERJA · SUNSHINE COAST",
+    titleTop: "Your retreat in",
+    titleAccent: "Nerja.",
+    description:
+      "Discover Casa Rocío, an apartment for up to four guests with two bedrooms, a private terrace and a seasonal swimming pool. A place to enjoy Nerja at your own pace.",
+    primaryAction: "Check availability",
+    secondaryAction: "Explore the apartment",
+    imageAlt: "View from Casa Rocío's terrace in Nerja",
+  },
+  fr: {
+    eyebrow: "NERJA · CÔTE DU SOLEIL",
+    titleTop: "Votre refuge à",
+    titleAccent: "Nerja.",
+    description:
+      "Découvrez Casa Rocío, un appartement pouvant accueillir jusqu’à quatre personnes, avec deux chambres, une terrasse privée et une piscine ouverte en saison. Profitez de Nerja à votre rythme.",
+    primaryAction: "Voir les disponibilités",
+    secondaryAction: "Découvrir l’appartement",
+    imageAlt: "Vue depuis la terrasse de Casa Rocío à Nerja",
+  },
+  de: {
+    eyebrow: "NERJA · SONNENKÜSTE",
+    titleTop: "Deine Auszeit in",
+    titleAccent: "Nerja.",
+    description:
+      "Entdecke Casa Rocío: ein Apartment für bis zu vier Gäste mit zwei Schlafzimmern, privater Terrasse und saisonal geöffnetem Pool. Genieße Nerja in deinem eigenen Tempo.",
+    primaryAction: "Verfügbarkeit prüfen",
+    secondaryAction: "Apartment entdecken",
+    imageAlt: "Blick von der Terrasse der Casa Rocío in Nerja",
+  },
+  it: {
+    eyebrow: "NERJA · COSTA DEL SOLE",
+    titleTop: "Il tuo rifugio a",
+    titleAccent: "Nerja.",
+    description:
+      "Scopri Casa Rocío, un appartamento per un massimo di quattro ospiti con due camere da letto, terrazza privata e piscina stagionale. Vivi Nerja secondo i tuoi ritmi.",
+    primaryAction: "Verifica la disponibilità",
+    secondaryAction: "Scopri l’appartamento",
+    imageAlt: "Vista dalla terrazza di Casa Rocío a Nerja",
+  },
+  nl: {
+    eyebrow: "NERJA · ZONNEKUST",
+    titleTop: "Jouw plek in",
+    titleAccent: "Nerja.",
+    description:
+      "Ontdek Casa Rocío, een appartement voor maximaal vier gasten met twee slaapkamers, een privéterras en een seizoensgebonden zwembad. Geniet van Nerja in je eigen tempo.",
+    primaryAction: "Beschikbaarheid bekijken",
+    secondaryAction: "Bekijk het appartement",
+    imageAlt: "Uitzicht vanaf het terras van Casa Rocío in Nerja",
+  },
+  pl: {
+    eyebrow: "NERJA · SŁONECZNE WYBRZEŻE",
+    titleTop: "Twój azyl w",
+    titleAccent: "Nerja.",
+    description:
+      "Odkryj Casa Rocío — apartament dla maksymalnie czterech osób, z dwiema sypialniami, prywatnym tarasem i sezonowym basenem. Poznaj Nerję we własnym tempie.",
+    primaryAction: "Sprawdź dostępność",
+    secondaryAction: "Poznaj apartament",
+    imageAlt: "Widok z tarasu Casa Rocío w Nerja",
+  },
+  pt: {
+    eyebrow: "NERJA · COSTA DO SOL",
+    titleTop: "O seu refúgio em",
+    titleAccent: "Nerja.",
+    description:
+      "Descubra a Casa Rocío, um apartamento para até quatro hóspedes, com dois quartos, terraço privado e piscina sazonal. Aproveite Nerja ao seu ritmo.",
+    primaryAction: "Consultar disponibilidade",
+    secondaryAction: "Conhecer o apartamento",
+    imageAlt: "Vista a partir do terraço da Casa Rocío em Nerja",
+  },
+};
+
+/* =========================================================
    HOME HERO
 ========================================================= */
 
 export default async function HomeHero() {
-  const t = await getTranslations("HomeHero");
+  const [rawLocale, t] = await Promise.all([
+    getLocale(),
+    getTranslations("HomeHero"),
+  ]);
+  const shortLocale = rawLocale.split("-")[0];
+  const locale: HeroLocale =
+    shortLocale in heroFallbacks ? (shortLocale as HeroLocale) : "es";
+  const fallback = heroFallbacks[locale];
+
+  // El encabezado geográfico se traduce aquí en los ocho idiomas,
+  // incluso si messages/*.json conserva la antigua versión en español.
+  // Los demás textos siguen usando las traducciones existentes.
+  const translate = (key: keyof HeroCopy): string => {
+    if (key === "eyebrow") return fallback.eyebrow;
+    return t.has(key) ? t(key) : fallback[key];
+  };
 
   /* =======================================================
      FOTOGRAFÍAS RESPONSIVE
@@ -84,7 +203,7 @@ export default async function HomeHero() {
     props: { srcSet: desktopSrcSet },
   } = getImageProps({
     src: "/images/home/vistas-desde-terraza.webp",
-    alt: t("imageAlt"),
+    alt: translate("imageAlt"),
     width: 1920,
     height: 1080,
     sizes: "100vw",
@@ -92,7 +211,7 @@ export default async function HomeHero() {
 
   const { props: mobileImageProps } = getImageProps({
     src: "/images/home/terraza-mobile.webp",
-    alt: t("imageAlt"),
+    alt: translate("imageAlt"),
     width: 900,
     height: 1200,
     sizes: "100vw",
@@ -130,7 +249,7 @@ export default async function HomeHero() {
 
           <img
             {...mobileImageProps}
-            alt={t("imageAlt")}
+            alt={translate("imageAlt")}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -218,7 +337,7 @@ export default async function HomeHero() {
               lg:tracking-[0.3em]
             "
           >
-            {t("eyebrow")}
+            {translate("eyebrow")}
           </p>
 
           {/* =================================================
@@ -242,7 +361,7 @@ export default async function HomeHero() {
                 text-[clamp(3.2rem,7.5vw,8.6rem)]
               "
             >
-              {t("titleTop")}
+              {translate("titleTop")}
             </span>
 
             <span
@@ -253,7 +372,7 @@ export default async function HomeHero() {
                 sm:mt-3
               "
             >
-              {t("titleAccent")}
+              {translate("titleAccent")}
             </span>
           </h1>
 
@@ -271,7 +390,7 @@ export default async function HomeHero() {
               lg:mt-12 lg:text-[18px]
             "
           >
-            {t("description")}
+            {translate("description")}
           </p>
 
           {/* =================================================
@@ -310,7 +429,7 @@ export default async function HomeHero() {
                 motion-reduce:transform-none
               "
             >
-              <span>{t("primaryAction")}</span>
+              <span>{translate("primaryAction")}</span>
 
               <ArrowUpRight
                 size={19}
@@ -341,7 +460,7 @@ export default async function HomeHero() {
                 sm:text-[15px]
               "
             >
-              {t("secondaryAction")}
+              {translate("secondaryAction")}
 
               <ArrowRight
                 size={17}

@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 import { useRef, useState } from "react";
 
-type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl";
+type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 
 type Review = {
   id: string;
@@ -17,13 +17,14 @@ type Review = {
 /**
  * CASA ROCÍO — OPINIONES REALES (SELECCIÓN EDITORIAL)
  *
- * Estas 20 entradas son resúmenes fieles de opiniones individuales publicadas
+ * Estas 20 entradas son resúmenes editoriales de opiniones individuales publicadas
  * sobre «Casa Rocío en Nerja» en Booking.com. No son citas literales.
  * La fuente permite consultar autor, puntuación y fecha de cada reseña:
  * https://www.booking.com/hotel/es/casa-rocio-en-nerja.es.html
  * Consulta ampliada de reseñas antiguas (republicadas desde Booking.com):
  * https://es.planetofhotels.com/espana/nerja/casa-rocio-en-nerja
  *
+ * Los resúmenes editoriales se traducen a los ocho idiomas de la web.
  * Las opiniones individuales de Airbnb NO están incluidas: la ficha pública
  * consultada muestra la puntuación agregada, pero no el texto de cada opinión.
  * Cuando se disponga de reseñas individuales verificadas, incorporarlas
@@ -194,6 +195,190 @@ const bookingReviews: Review[] = [
   },
 ];
 
+/**
+ * Localized editorial summaries in the same order as bookingReviews.
+ * These are translated paraphrases, never verbatim guest quotations.
+ * Keep all eight arrays aligned when adding or reordering reviews.
+ */
+const localizedSummaries: Record<Locale, readonly string[]> = {
+  es: [
+    "Estancia cómoda, trato atento y facilidades con los horarios.",
+    "Buena ubicación, tranquilidad y todo lo necesario.",
+    "Buena ubicación, aparcamiento accesible y proximidad a Burriana.",
+    "Apartamento acogedor y limpio, con playa cercana.",
+    "Destaca limpieza, equipamiento y amabilidad del propietario.",
+    "Agradece las facilidades de llegada y la atención rápida.",
+    "Valoró la ubicación y contar con lo imprescindible.",
+    "Cómodo para su familia, con todo bien preparado.",
+    "Cocina bien equipada y buena ubicación para sus planes.",
+    "Resalta luminosidad, vistas, tranquilidad y ayuda del anfitrión.",
+    "Buenas vistas, alojamiento completo y atención de Alberto.",
+    "Le gustaron el balcón, la ubicación y el aparcamiento.",
+    "Zona tranquila, supermercados cerca y agradable paseo al centro.",
+    "Llegada cómoda, buen equipamiento y buena orientación solar.",
+    "Tranquilidad, cercanía a pie y dueño muy atento.",
+    "Apartamento completo, vistas bonitas y piscina amplia.",
+    "Valora la piscina, el equipamiento y la llegada autónoma.",
+    "Buena ubicación y propietario muy amable.",
+    "Camas cómodas, equipamiento completo y trato muy amable.",
+    "Vistas a la montaña, cocina equipada y anfitrión servicial.",
+  ],
+  en: [
+    "Comfortable stay, attentive host and flexible arrival times.",
+    "Good location, peaceful surroundings and everything needed.",
+    "Convenient location, easy parking and close to Burriana Beach.",
+    "Cosy, clean apartment with the beach nearby.",
+    "Highlights cleanliness, facilities and the owner’s kindness.",
+    "Appreciated the easy arrival and quick responses.",
+    "Liked the location and having all the essentials.",
+    "Comfortable for the family, with everything ready.",
+    "Well-equipped kitchen and a good location for their plans.",
+    "Highlighted the light, views, peace and host’s help.",
+    "Great views, well-equipped accommodation and Alberto’s help.",
+    "Enjoyed the balcony, location and parking.",
+    "Quiet area, shops nearby and a pleasant walk into town.",
+    "Easy arrival, good facilities and plenty of sunshine.",
+    "Peaceful stay, places within walking distance and attentive owner.",
+    "Fully equipped apartment, lovely views and spacious pool.",
+    "Liked the pool, facilities and self check-in.",
+    "Good location and a very friendly owner.",
+    "Comfortable beds, everything needed and a warm welcome.",
+    "Enjoyed the mountain views, kitchen facilities and helpful host.",
+  ],
+  fr: [
+    "Séjour confortable, accueil attentionné et souplesse sur les horaires.",
+    "Bon emplacement, calme et tout le nécessaire.",
+    "Emplacement pratique, stationnement facile et plage de Burriana proche.",
+    "Appartement accueillant et propre, proche de la plage.",
+    "Souligne la propreté, les équipements et la gentillesse du propriétaire.",
+    "Arrivée facilitée et réponses rapides.",
+    "Apprécie l’emplacement et la présence de l’essentiel.",
+    "Confortable en famille, tout était prêt.",
+    "Cuisine bien équipée et emplacement pratique pour les visites.",
+    "Met en avant la luminosité, les vues, le calme et l’aide de l’hôte.",
+    "Belle vue, hébergement bien équipé et disponibilité d’Alberto.",
+    "Apprécie le balcon, l’emplacement et le stationnement.",
+    "Quartier calme, commerces proches et promenade agréable vers le centre.",
+    "Arrivée facile, bons équipements et exposition ensoleillée.",
+    "Calme, lieux accessibles à pied et propriétaire attentionné.",
+    "Appartement complet, jolie vue et grande piscine.",
+    "Apprécie la piscine, les équipements et l’arrivée autonome.",
+    "Bon emplacement et propriétaire très aimable.",
+    "Lits confortables, équipement complet et accueil chaleureux.",
+    "Vue sur les montagnes, cuisine équipée et hôte serviable.",
+  ],
+  de: [
+    "Angenehmer Aufenthalt, aufmerksame Betreuung und flexible Ankunftszeiten.",
+    "Gute Lage, ruhige Umgebung und alles Notwendige vorhanden.",
+    "Gute Lage, einfache Parkmöglichkeiten und Nähe zum Burriana-Strand.",
+    "Gemütliches, sauberes Apartment in Strandnähe.",
+    "Hebt Sauberkeit, Ausstattung und Freundlichkeit des Vermieters hervor.",
+    "Unkomplizierte Anreise und schnelle Rückmeldungen.",
+    "Gute Lage und alles Wichtige vorhanden.",
+    "Komfortabel für die Familie, alles war gut vorbereitet.",
+    "Gut ausgestattete Küche und günstige Lage für Ausflüge.",
+    "Lobt die Helligkeit, Aussicht, Ruhe und Hilfe des Gastgebers.",
+    "Schöne Aussicht, gute Ausstattung und Unterstützung durch Alberto.",
+    "Gefallen haben Balkon, Lage und Parkmöglichkeiten.",
+    "Ruhige Gegend, Supermärkte in der Nähe und schöner Weg ins Zentrum.",
+    "Einfacher Check-in, gute Ausstattung und sonnige Lage.",
+    "Ruhige Umgebung, vieles zu Fuß erreichbar und aufmerksamer Vermieter.",
+    "Voll ausgestattetes Apartment, schöne Aussicht und großer Pool.",
+    "Lobt Pool, Ausstattung und eigenständigen Check-in.",
+    "Gute Lage und sehr freundlicher Vermieter.",
+    "Bequeme Betten, vollständige Ausstattung und herzlicher Empfang.",
+    "Bergblick, gut ausgestattete Küche und hilfsbereiter Gastgeber.",
+  ],
+  it: [
+    "Soggiorno confortevole, attenzione premurosa e flessibilità negli orari.",
+    "Buona posizione, tranquillità e tutto il necessario.",
+    "Posizione comoda, parcheggio facile e vicinanza a Burriana.",
+    "Appartamento accogliente e pulito, vicino alla spiaggia.",
+    "Sottolinea pulizia, dotazioni e gentilezza del proprietario.",
+    "Arrivo agevole e risposte rapide.",
+    "Ha apprezzato la posizione e la presenza dell’essenziale.",
+    "Comodo per la famiglia, con tutto ben preparato.",
+    "Cucina ben attrezzata e posizione ideale per i propri programmi.",
+    "Evidenzia luminosità, vista, tranquillità e aiuto dell’host.",
+    "Bella vista, alloggio completo e disponibilità di Alberto.",
+    "Ha apprezzato il balcone, la posizione e il parcheggio.",
+    "Zona tranquilla, supermercati vicini e piacevole passeggiata in centro.",
+    "Arrivo semplice, buone dotazioni ed esposizione soleggiata.",
+    "Tranquillità, servizi raggiungibili a piedi e proprietario attento.",
+    "Appartamento ben attrezzato, bella vista e piscina spaziosa.",
+    "Apprezza la piscina, le dotazioni e il check-in autonomo.",
+    "Buona posizione e proprietario molto gentile.",
+    "Letti comodi, dotazioni complete e accoglienza calorosa.",
+    "Vista sulle montagne, cucina attrezzata e host disponibile.",
+  ],
+  pt: [
+    "Estadia confortável, atendimento atencioso e flexibilidade de horários.",
+    "Boa localização, tranquilidade e tudo o que é necessário.",
+    "Boa localização, estacionamento fácil e proximidade de Burriana.",
+    "Apartamento acolhedor e limpo, perto da praia.",
+    "Destaca a limpeza, o equipamento e a simpatia do proprietário.",
+    "Chegada simples e respostas rápidas.",
+    "Gostou da localização e de ter tudo o que é essencial.",
+    "Confortável para a família, com tudo bem preparado.",
+    "Cozinha bem equipada e boa localização para os passeios.",
+    "Destaca a luminosidade, as vistas, a calma e a ajuda do anfitrião.",
+    "Boas vistas, alojamento completo e apoio de Alberto.",
+    "Gostou da varanda, da localização e do estacionamento.",
+    "Zona tranquila, supermercados perto e passeio agradável até ao centro.",
+    "Chegada fácil, bom equipamento e boa exposição solar.",
+    "Tranquilidade, locais a pé e proprietário muito atencioso.",
+    "Apartamento completo, vistas bonitas e piscina espaçosa.",
+    "Valoriza a piscina, o equipamento e a entrada autónoma.",
+    "Boa localização e proprietário muito simpático.",
+    "Camas confortáveis, equipamento completo e receção calorosa.",
+    "Vistas para a serra, cozinha equipada e anfitrião prestável.",
+  ],
+  nl: [
+    "Comfortabel verblijf, attente ontvangst en flexibele aankomsttijden.",
+    "Goede ligging, rustige omgeving en alles wat nodig is.",
+    "Gunstige ligging, makkelijk parkeren en dicht bij Burriana.",
+    "Gezellig, schoon appartement dicht bij het strand.",
+    "Benadrukt de netheid, voorzieningen en vriendelijkheid van de eigenaar.",
+    "Vlotte aankomst en snelle reacties.",
+    "Waardeerde de ligging en alle aanwezige benodigdheden.",
+    "Comfortabel voor het gezin; alles was goed voorbereid.",
+    "Goed uitgeruste keuken en gunstige ligging voor uitstapjes.",
+    "Noemt het licht, het uitzicht, de rust en de hulp van de host.",
+    "Mooi uitzicht, complete accommodatie en hulp van Alberto.",
+    "Genoot van het balkon, de ligging en de parkeermogelijkheden.",
+    "Rustige buurt, winkels dichtbij en fijne wandeling naar het centrum.",
+    "Makkelijke aankomst, goede voorzieningen en zonnige ligging.",
+    "Rust, veel op loopafstand en een attente eigenaar.",
+    "Compleet appartement, mooi uitzicht en ruim zwembad.",
+    "Waardeert het zwembad, de voorzieningen en zelf inchecken.",
+    "Goede ligging en een zeer vriendelijke eigenaar.",
+    "Comfortabele bedden, complete uitrusting en hartelijk ontvangst.",
+    "Uitzicht op de bergen, uitgeruste keuken en behulpzame host.",
+  ],
+  pl: [
+    "Komfortowy pobyt, troskliwa obsługa i elastyczne godziny przyjazdu.",
+    "Dobra lokalizacja, spokojna okolica i wszystko, co potrzebne.",
+    "Dogodna lokalizacja, łatwe parkowanie i bliskość plaży Burriana.",
+    "Przytulny, czysty apartament niedaleko plaży.",
+    "Wyróżnia czystość, wyposażenie i życzliwość właściciela.",
+    "Docenia bezproblemowy przyjazd i szybki kontakt.",
+    "Dobra lokalizacja i wszystko, co niezbędne na pobyt.",
+    "Wygodny pobyt z rodziną, wszystko dobrze przygotowane.",
+    "Dobrze wyposażona kuchnia i dogodna baza do zwiedzania.",
+    "Podkreśla jasne wnętrza, widoki, ciszę i pomoc gospodarza.",
+    "Piękne widoki, kompletne wyposażenie i pomoc Alberta.",
+    "Docenia balkon, lokalizację i możliwość parkowania.",
+    "Spokojna okolica, sklepy blisko i przyjemny spacer do centrum.",
+    "Łatwy przyjazd, dobre wyposażenie i słoneczne położenie.",
+    "Cisza, bliskość miejsc dostępnych pieszo i troskliwy właściciel.",
+    "W pełni wyposażony apartament, ładne widoki i duży basen.",
+    "Docenia basen, wyposażenie i samodzielne zameldowanie.",
+    "Dobra lokalizacja i bardzo uprzejmy właściciel.",
+    "Wygodne łóżka, pełne wyposażenie i serdeczne przyjęcie.",
+    "Widoki na góry, dobrze wyposażona kuchnia i pomocny gospodarz.",
+  ],
+};
+
 const BOOKING_URL =
   "https://www.booking.com/hotel/es/casa-rocio-en-nerja.es.html";
 const AIRBNB_URL = "https://www.airbnb.es/rooms/12106270";
@@ -341,6 +526,23 @@ const ui: Record<
     airbnbLink: "Bekijk op Airbnb",
     snapshot: "Scores zijn een momentopname en kunnen veranderen.",
   },
+  pl: {
+    eyebrow: "04 — PRAWDZIWE WRAŻENIA GOŚCI",
+    titleLead: "Nasi goście opowiadają",
+    titleAccent: "o tym najlepiej.",
+    intro: "Wybrane doświadczenia osób, które zatrzymały się w Casa Rocío.",
+    summaryNote:
+      "Przetłumaczone streszczenie prawdziwej opinii. Pełną recenzję można przeczytać w Booking.com.",
+    source: "Opinia w Booking.com",
+    previous: "Poprzednia opinia",
+    next: "Następna opinia",
+    of: "z",
+    bookingReviews: "85 opinii",
+    airbnbReviews: "118 opinii",
+    bookingLink: "Zobacz w Booking.com",
+    airbnbLink: "Zobacz w Airbnb",
+    snapshot: "Oceny pochodzą z określonego momentu i mogą się zmieniać.",
+  },
 };
 
 function ArrowIcon({ left = false }: { left?: boolean }) {
@@ -382,7 +584,8 @@ function Stars({ score }: { score: number }) {
 
 export default function GuestReviews() {
   const rawLocale = useLocale();
-  const locale: Locale = rawLocale in ui ? (rawLocale as Locale) : "es";
+  const language = rawLocale.split("-")[0].toLowerCase();
+  const locale: Locale = language in ui ? (language as Locale) : "es";
   const t = ui[locale];
   const trackRef = useRef<HTMLDivElement>(null);
   const [firstVisible, setFirstVisible] = useState(0);
@@ -482,7 +685,7 @@ export default function GuestReviews() {
           aria-label={t.titleLead}
           tabIndex={0}
         >
-          {bookingReviews.map((review) => (
+          {bookingReviews.map((review, index) => (
             <article
               key={review.id}
               data-review
@@ -495,7 +698,7 @@ export default function GuestReviews() {
                 </span>
               </div>
               <p className="mt-7 flex-1 font-serif text-[clamp(1.2rem,1.6vw,1.6rem)] leading-[1.45] text-[#264039]">
-                {review.summary}
+                {localizedSummaries[locale][index] ?? review.summary}
               </p>
               <div className="mt-8 border-t border-[#EBE5DC] pt-5">
                 <div className="flex items-center gap-3">

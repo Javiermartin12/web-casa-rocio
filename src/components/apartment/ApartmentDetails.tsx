@@ -8,7 +8,7 @@ import { useLocale } from "next-intl";
  *
  * Sección de distribución, comodidades y estancia larga.
  * Next.js + Tailwind CSS 4 + next-intl.
- * Mantiene los siete idiomas sin requerir nuevas claves en messages/*.json.
+ * Incluye los ocho idiomas sin modificar messages/*.json.
  *
  * Las condiciones de piscina, aparcamiento y llegada se muestran
  * con las reservas de confirmación recogidas en el boceto.
@@ -37,7 +37,7 @@ type Content = {
   longStayLink: string;
 };
 
-type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl";
+type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 
 const translations: Record<SupportedLocale, Content> = {
   es: {
@@ -47,8 +47,14 @@ const translations: Record<SupportedLocale, Content> = {
     introduction:
       "Un espacio para disfrutar de Nerja a tu ritmo. Dos dormitorios, salón-comedor y terraza privada, con equipamiento pensado para la estancia. Aquí encontrarás los detalles de cada ambiente y sus servicios.",
     spaces: [
-      { title: "Dormitorio principal", description: "Cama de matrimonio grande y armario." },
-      { title: "Segundo dormitorio", description: "Dos camas individuales. En total, cuatro plazas." },
+      {
+        title: "Dormitorio principal",
+        description: "Cama de matrimonio grande y armario.",
+      },
+      {
+        title: "Segundo dormitorio",
+        description: "Dos camas individuales. En total, cuatro plazas.",
+      },
       {
         title: "Salón y terraza",
         description:
@@ -103,13 +109,19 @@ const translations: Record<SupportedLocale, Content> = {
       "A place to enjoy Nerja at your own pace. Two bedrooms, a living-dining room and a private terrace, with everything designed for a comfortable stay. Explore each space and its amenities.",
     spaces: [
       { title: "Main bedroom", description: "Large double bed and wardrobe." },
-      { title: "Second bedroom", description: "Two single beds. Sleeps four in total." },
+      {
+        title: "Second bedroom",
+        description: "Two single beds. Sleeps four in total.",
+      },
       {
         title: "Living room and terrace",
         description:
           "Living and dining area, television with international channels, and a terrace with mountain views.",
       },
-      { title: "Bathroom", description: "Bathroom with shower and washing machine." },
+      {
+        title: "Bathroom",
+        description: "Bathroom with shower and washing machine.",
+      },
     ],
     amenitiesTitle: "Amenities and services",
     amenitiesEyebrow: "YOUR STAY AT A GLANCE",
@@ -156,8 +168,14 @@ const translations: Record<SupportedLocale, Content> = {
     introduction:
       "Un lieu pour profiter de Nerja à votre rythme. Deux chambres, un salon-salle à manger et une terrasse privée, avec les équipements nécessaires à votre séjour. Découvrez chaque espace et ses services.",
     spaces: [
-      { title: "Chambre principale", description: "Grand lit double et armoire." },
-      { title: "Deuxième chambre", description: "Deux lits simples. Quatre couchages au total." },
+      {
+        title: "Chambre principale",
+        description: "Grand lit double et armoire.",
+      },
+      {
+        title: "Deuxième chambre",
+        description: "Deux lits simples. Quatre couchages au total.",
+      },
       {
         title: "Salon et terrasse",
         description:
@@ -211,8 +229,14 @@ const translations: Record<SupportedLocale, Content> = {
     introduction:
       "Ein Ort, um Nerja in deinem eigenen Tempo zu genießen. Zwei Schlafzimmer, ein Wohn- und Essbereich sowie eine private Terrasse mit allem, was du für deinen Aufenthalt brauchst. Hier findest du die Räume und ihre Ausstattung.",
     spaces: [
-      { title: "Hauptschlafzimmer", description: "Großes Doppelbett und Kleiderschrank." },
-      { title: "Zweites Schlafzimmer", description: "Zwei Einzelbetten. Insgesamt vier Schlafplätze." },
+      {
+        title: "Hauptschlafzimmer",
+        description: "Großes Doppelbett und Kleiderschrank.",
+      },
+      {
+        title: "Zweites Schlafzimmer",
+        description: "Zwei Einzelbetten. Insgesamt vier Schlafplätze.",
+      },
       {
         title: "Wohnzimmer und Terrasse",
         description:
@@ -266,8 +290,14 @@ const translations: Record<SupportedLocale, Content> = {
     introduction:
       "Uno spazio per vivere Nerja con i tuoi ritmi. Due camere da letto, soggiorno-pranzo e terrazza privata, con tutto il necessario per il soggiorno. Qui trovi i dettagli di ogni ambiente e dei servizi.",
     spaces: [
-      { title: "Camera principale", description: "Letto matrimoniale grande e armadio." },
-      { title: "Seconda camera", description: "Due letti singoli. Quattro posti letto in totale." },
+      {
+        title: "Camera principale",
+        description: "Letto matrimoniale grande e armadio.",
+      },
+      {
+        title: "Seconda camera",
+        description: "Due letti singoli. Quattro posti letto in totale.",
+      },
       {
         title: "Soggiorno e terrazza",
         description:
@@ -321,14 +351,23 @@ const translations: Record<SupportedLocale, Content> = {
     introduction:
       "Um espaço para desfrutar de Nerja ao seu ritmo. Dois quartos, sala de estar e jantar e terraço privado, com equipamento pensado para a sua estadia. Descubra os espaços e os serviços disponíveis.",
     spaces: [
-      { title: "Quarto principal", description: "Cama de casal grande e roupeiro." },
-      { title: "Segundo quarto", description: "Duas camas individuais. Quatro lugares no total." },
+      {
+        title: "Quarto principal",
+        description: "Cama de casal grande e roupeiro.",
+      },
+      {
+        title: "Segundo quarto",
+        description: "Duas camas individuais. Quatro lugares no total.",
+      },
       {
         title: "Sala e terraço",
         description:
           "Zona de estar e refeições, televisão com canais internacionais e terraço com vista para a serra.",
       },
-      { title: "Casa de banho", description: "Casa de banho com duche e máquina de lavar roupa." },
+      {
+        title: "Casa de banho",
+        description: "Casa de banho com duche e máquina de lavar roupa.",
+      },
     ],
     amenitiesTitle: "Comodidades e serviços",
     amenitiesEyebrow: "DETALHES DA ESTADIA",
@@ -376,8 +415,14 @@ const translations: Record<SupportedLocale, Content> = {
     introduction:
       "Een plek om Nerja op je eigen tempo te beleven. Twee slaapkamers, een woon- en eetkamer en een privéterras, met voorzieningen voor een aangenaam verblijf. Ontdek de ruimtes en alle faciliteiten.",
     spaces: [
-      { title: "Hoofdslaapkamer", description: "Groot tweepersoonsbed en kledingkast." },
-      { title: "Tweede slaapkamer", description: "Twee eenpersoonsbedden. In totaal vier slaapplaatsen." },
+      {
+        title: "Hoofdslaapkamer",
+        description: "Groot tweepersoonsbed en kledingkast.",
+      },
+      {
+        title: "Tweede slaapkamer",
+        description: "Twee eenpersoonsbedden. In totaal vier slaapplaatsen.",
+      },
       {
         title: "Woonkamer en terras",
         description:
@@ -420,16 +465,79 @@ const translations: Record<SupportedLocale, Content> = {
       },
     ],
     longStayTitle: "Wil je langer blijven?",
-    longStayDescription:
-      "Vraag naar de voorwaarden voor een langer verblijf.",
+    longStayDescription: "Vraag naar de voorwaarden voor een langer verblijf.",
     longStayLink: "Stel een vraag",
+  },
+  pl: {
+    eyebrow: "02 — WNĘTRZE APARTAMENTU",
+    headingFirst: "Poznaj",
+    headingAccent: "Casa Rocío.",
+    introduction:
+      "Miejsce, w którym możesz odkrywać Nerję we własnym tempie. Dwie sypialnie, salon z jadalnią i prywatny taras, a także wyposażenie przygotowane z myślą o wygodnym pobycie. Poznaj poszczególne pomieszczenia i dostępne udogodnienia.",
+    spaces: [
+      {
+        title: "Sypialnia główna",
+        description: "Duże łóżko dwuosobowe i szafa.",
+      },
+      {
+        title: "Druga sypialnia",
+        description: "Dwa łóżka pojedyncze. Łącznie cztery miejsca do spania.",
+      },
+      {
+        title: "Salon i taras",
+        description:
+          "Część wypoczynkowa i jadalnia, telewizor z kanałami międzynarodowymi oraz taras z widokiem na góry.",
+      },
+      {
+        title: "Łazienka",
+        description: "Łazienka z prysznicem i pralką.",
+      },
+    ],
+    amenitiesTitle: "Wyposażenie i udogodnienia",
+    amenitiesEyebrow: "SZCZEGÓŁY POBYTU",
+    amenities: [
+      {
+        title: "Wyposażona kuchnia",
+        description:
+          "Lodówka, płyta indukcyjna, piekarnik, kuchenka mikrofalowa, zmywarka, ekspres kapsułkowy i przybory kuchenne.",
+      },
+      {
+        title: "Wi-Fi i klimatyzacja",
+        description:
+          "Wi-Fi, miejsce do pracy oraz klimatyzacja z funkcją ogrzewania w salonie.",
+      },
+      {
+        title: "Basen sezonowy",
+        description:
+          "Przewidywany okres otwarcia: od 1 czerwca do 30 września; wymaga potwierdzenia.",
+      },
+      {
+        title: "Parking",
+        description:
+          "Według informacji o obiekcie dostępne jest bezpłatne parkowanie; zależy od dostępności i wymaga potwierdzenia.",
+      },
+      {
+        title: "Samodzielne zameldowanie",
+        description:
+          "Wejście za pomocą inteligentnego zamka. Instrukcje są przekazywane po potwierdzeniu pobytu.",
+      },
+      {
+        title: "Dla rodzin",
+        description:
+          "Krzesełko do karmienia i barierka ochronna do łóżka; łóżeczko turystyczne na życzenie.",
+      },
+    ],
+    longStayTitle: "Chcesz zostać na dłużej?",
+    longStayDescription: "Możesz również zapytać o warunki dłuższych pobytów.",
+    longStayLink: "Wyślij zapytanie",
   },
 };
 
 interface ApartmentDetailsProps {
-  /** Por defecto enlaza a /[locale]/contact. */
+  /** URL personalizada para consultas. */
+  enquiryHref?: string;
+  /** Compatibilidad con versiones anteriores del componente. */
   contactHref?: string;
-  /** Permite cambiar el identificador de sección si la página lo necesita. */
   id?: string;
 }
 
@@ -437,12 +545,12 @@ function ArrowUpRight() {
   return (
     <svg
       aria-hidden="true"
-      width="15"
-      height="15"
       viewBox="0 0 24 24"
+      width="18"
+      height="18"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -451,85 +559,162 @@ function ArrowUpRight() {
   );
 }
 
+function AmenityIcon({ index }: { index: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width="25"
+      height="25"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.45"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {index === 0 && (
+        <>
+          <path d="M4 3h16v18H4zM4 9h16M10 9v12M14 5h3M6 5h2" />
+          <path d="M13 13h4M13 17h4" />
+        </>
+      )}
+      {index === 1 && (
+        <>
+          <path d="M3 9a15 15 0 0 1 18 0M6 12a10 10 0 0 1 12 0M9 15a5 5 0 0 1 6 0" />
+          <circle cx="12" cy="19" r="1" fill="currentColor" stroke="none" />
+        </>
+      )}
+      {index === 2 && (
+        <>
+          <path d="M2 15c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 19c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0" />
+          <path d="M4 11V5a2 2 0 0 1 4 0v1M8 8h7" />
+        </>
+      )}
+      {index === 3 && (
+        <>
+          <path d="M5 21V10l7-6 7 6v11M3 10l9-8 9 8M8 21v-8h8v8" />
+          <path d="M12 16v2" />
+        </>
+      )}
+      {index === 4 && (
+        <>
+          <rect x="5" y="3" width="14" height="18" rx="2" />
+          <circle cx="12" cy="13" r="2" />
+          <path d="M9 7h6M12 16v2" />
+        </>
+      )}
+      {index === 5 && (
+        <>
+          <circle cx="9" cy="7" r="3" />
+          <circle cx="17" cy="9" r="2" />
+          <path d="M3 21v-4a6 6 0 0 1 12 0v4M15 15a4 4 0 0 1 6 4v2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export default function ApartmentDetails({
+  enquiryHref,
   contactHref,
   id = "detalles-apartamento",
 }: ApartmentDetailsProps) {
   const currentLocale = useLocale();
-  const locale = currentLocale.split("-")[0] as SupportedLocale;
-  const t = translations[locale] ?? translations.es;
-  const enquiryUrl = contactHref ?? `/${currentLocale}/contact`;
+  const language = currentLocale.split("-")[0].toLowerCase();
+  const locale: SupportedLocale =
+    language in translations ? (language as SupportedLocale) : "es";
+  const t = translations[locale];
+  const enquiryUrl = enquiryHref ?? contactHref ?? `/${locale}/disponibilidad`;
 
   return (
     <section
       id={id}
       aria-labelledby="apartment-details-title"
-      className="relative isolate bg-[#FBF9F5]"
+      className="relative isolate bg-[#FBF9F5] text-[#253B33]"
     >
-      <div className="mx-auto w-full max-w-[1780px] px-6 py-16 sm:px-9 sm:py-20 lg:px-[clamp(52px,5vw,96px)] lg:py-[clamp(84px,9vw,132px)]">
-        {/* ENCABEZADO EDITORIAL */}
-        <div className="grid items-end gap-7 lg:grid-cols-2 lg:gap-x-[clamp(40px,5vw,92px)]">
-          <div>
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.27em] text-[#AD7659] sm:text-[11px]">
-              {t.eyebrow}
-            </p>
+      <div className="mx-auto w-full max-w-440 px-5 py-14 sm:px-9 sm:py-18 lg:px-16 lg:py-20 2xl:px-20">
+        {/* Introducción: dos columnas en pantallas grandes */}
+        <div className="grid items-end gap-6 border-b border-[#DED6CB] pb-9 sm:pb-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.86fr)] lg:gap-16">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-px w-8 shrink-0 bg-[#B77B61]"
+              />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.21em] text-[#A26C50] sm:text-xs">
+                {t.eyebrow}
+              </p>
+            </div>
             <h2
               id="apartment-details-title"
-              className="font-serif text-[clamp(2.8rem,5vw,4.8rem)] leading-[1.06] font-normal tracking-[-0.045em] text-[#253B33]"
+              className="mt-5 font-serif text-[clamp(2.8rem,5vw,4.7rem)] leading-[1.06] font-normal tracking-tight"
             >
               {t.headingFirst}{" "}
               <em className="font-normal text-[#B77B61]">{t.headingAccent}</em>
             </h2>
           </div>
-          <p className="max-w-190 text-[15px] leading-[1.9] text-[#61706B] sm:text-[17px] lg:justify-self-end lg:text-[clamp(16px,1.05vw,19px)]">
+          <p className="max-w-2xl text-[15px] leading-7 text-[#61706B] sm:text-[17px] sm:leading-8 lg:justify-self-end">
             {t.introduction}
           </p>
         </div>
 
-        {/* DISTRIBUCIÓN DEL APARTAMENTO */}
-        <div className="mt-12 grid grid-cols-1 gap-x-12 sm:grid-cols-2 lg:mt-14 lg:gap-x-[clamp(40px,3vw,56px)]">
+        {/* Las cuatro zonas del apartamento */}
+        <div className="mt-3 grid gap-x-12 sm:grid-cols-2 lg:gap-x-16">
           {t.spaces.map((space, index) => (
-            <div
+            <article
               key={index}
-              className="grid min-h-31.5 grid-cols-[42px_minmax(0,1fr)] gap-x-4 border-t border-[#D8D1C7] py-6 sm:min-h-32.5 lg:gap-x-5 lg:py-7"
+              className="group grid grid-cols-[52px_minmax(0,1fr)] gap-4 border-b border-[#DED6CB] py-6 sm:py-8"
             >
-              <span className="font-serif text-[19px] tracking-[-0.02em] text-[#B77B61] sm:text-[21px]">
+              <span
+                aria-hidden="true"
+                className="flex size-11 items-center justify-center rounded-full border border-[#D5C9BA] bg-[#F3ECE2] font-serif text-xl text-[#AD7659] transition-colors duration-300 group-hover:border-[#B77B61] group-hover:bg-[#EDE0D1]"
+              >
                 {String(index + 1).padStart(2, "0")}
-                <span className="ml-1 text-[#B77B61]">/</span>
               </span>
-              <div>
-                <h3 className="text-[16px] leading-6 font-semibold text-[#253B33] sm:text-[17px]">
+              <div className="min-w-0 pt-0.5">
+                <h3 className="text-[16px] font-semibold leading-6 sm:text-[17px]">
                   {space.title}
                 </h3>
-                <p className="mt-2 max-w-170 text-[14px] leading-[1.75] text-[#61706B] sm:text-[15px]">
+                <p className="mt-2 max-w-xl text-sm leading-7 text-[#61706B] sm:text-[15px]">
                   {space.description}
                 </p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* EQUIPAMIENTO */}
-        <div className="mt-6 border-t border-[#D8D1C7] pt-9 sm:mt-9 sm:pt-10 lg:mt-11">
-          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8 lg:mb-7">
-            <h3 className="font-serif text-[clamp(2.1rem,3.2vw,3.1rem)] leading-[1.12] tracking-[-0.035em] text-[#253B33]">
+        {/* Comodidades: tarjetas más ligeras con iconografía discreta */}
+        <div className="mt-13 sm:mt-16">
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+            <h3 className="font-serif text-[clamp(2rem,3.2vw,3.1rem)] leading-tight tracking-tight">
               {t.amenitiesTitle}
             </h3>
-            <p className="text-[10px] font-medium uppercase tracking-[0.19em] text-[#AD7659] sm:pb-1 sm:text-[11px]">
+            <p className="pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#AD7659] sm:text-[11px]">
               {t.amenitiesEyebrow}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {t.amenities.map((amenity, index) => (
               <article
                 key={index}
-                className="min-h-38 border border-[#DDD5CA] border-t-2 border-t-[#B77B61] bg-[#F7F4EE] px-6 py-6 transition-colors duration-300 hover:bg-[#F2ECE2] sm:min-h-43 sm:px-6 sm:py-7 lg:px-7"
+                className="group relative flex h-full flex-col border border-[#E1D8CC] bg-[#F7F3EC] px-5 py-5 transition-colors duration-300 hover:border-[#C8AA93] hover:bg-[#F2ECE2] sm:px-6 sm:py-6"
               >
-                <h4 className="text-[15px] leading-6 font-semibold text-[#253B33] sm:text-[16px]">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-[#EAE2D7] text-[#496359] transition-colors group-hover:bg-[#E2D6C6]">
+                    <AmenityIcon index={index} />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-[10px] font-semibold tracking-[0.2em] text-[#BE9B84]"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h4 className="text-[15px] font-semibold leading-6 sm:text-[16px]">
                   {amenity.title}
                 </h4>
-                <p className="mt-2 text-[13px] leading-[1.8] text-[#61706B] sm:text-[14px]">
+                <p className="mt-2 text-[13px] leading-6 text-[#61706B] sm:text-[14px]">
                   {amenity.description}
                 </p>
               </article>
@@ -537,19 +722,19 @@ export default function ApartmentDetails({
           </div>
         </div>
 
-        {/* CTA PARA ESTANCIAS LARGAS */}
-        <div className="mt-4 flex flex-col gap-6 border border-[#DDD5CA] bg-[#EEE7DB] px-6 py-7 sm:mt-5 sm:px-8 sm:py-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-9">
+        {/* Consulta para estancias largas: conduce al formulario real */}
+        <div className="mt-5 flex flex-col gap-5 border-l-4 border-[#B77B61] bg-[#EDE6DA] px-6 py-6 sm:px-8 sm:py-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div className="min-w-0">
-            <h3 className="font-serif text-[clamp(1.7rem,2.2vw,2.3rem)] leading-[1.15] tracking-[-0.02em] text-[#253B33]">
+            <h3 className="font-serif text-[clamp(1.65rem,2.3vw,2.2rem)] leading-tight">
               {t.longStayTitle}
             </h3>
-            <p className="mt-2 text-[13px] leading-[1.75] text-[#61706B] sm:text-[14px]">
+            <p className="mt-2 text-sm leading-6 text-[#61706B]">
               {t.longStayDescription}
             </p>
           </div>
           <Link
             href={enquiryUrl}
-            className="group inline-flex min-h-10 w-fit shrink-0 items-center gap-2 border-b border-[#B77B61] text-[13px] font-semibold text-[#253B33] transition-colors duration-300 hover:border-[#253B33] hover:text-[#B77B61] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B77B61]"
+            className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-3 border-b border-[#A9765C] pb-1 text-sm font-semibold text-[#29443B] transition-colors hover:border-[#29443B] hover:text-[#AD7659] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B77B61]"
           >
             <span>{t.longStayLink}</span>
             <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none">

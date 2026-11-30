@@ -2,19 +2,13 @@
 
 import Link from "next/link";
 import { useLocale } from "next-intl";
+import LegalFooterLinks from "@/components/legal/LegalFooterLinks";
 
 /**
  * CASA ROCÍO — FOOTER
  *
- * Pie de página para toda la web.
- * - Misma línea visual que la Home: crema, verde pino y detalles discretos.
- * - Responsive y traducido a los 7 idiomas del proyecto.
- * - Utiliza la locale activa mediante next-intl.
- * - Rutas sobreescribibles si la estructura del proyecto es diferente.
- *
- * Uso básico: <Footer />
- * Uso con rutas personalizadas:
- *   <Footer apartmentHref={`/${locale}/apartamento`} />
+ * Rutas reales del proyecto: /[locale], /apartamento, /nerja y /disponibilidad.
+ * Incluye los ocho idiomas y conserva los enlaces legales existentes.
  */
 
 type FooterCopy = {
@@ -22,13 +16,13 @@ type FooterCopy = {
   navigationLabel: string;
   home: string;
   apartment: string;
+  nerja: string;
   availability: string;
-  contact: string;
   location: string;
   credit: string;
 };
 
-type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl";
+type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 
 const copies: Record<SupportedLocale, FooterCopy> = {
   es: {
@@ -36,8 +30,8 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     navigationLabel: "Navegación del pie de página",
     home: "Inicio",
     apartment: "El apartamento",
+    nerja: "Descubre Nerja",
     availability: "Disponibilidad",
-    contact: "Contacto",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
     credit: "DISEÑO Y DESARROLLO · NOVASCODE",
   },
@@ -46,8 +40,8 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     navigationLabel: "Footer navigation",
     home: "Home",
     apartment: "The apartment",
+    nerja: "Discover Nerja",
     availability: "Availability",
-    contact: "Contact",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
     credit: "DESIGN & DEVELOPMENT · NOVASCODE",
   },
@@ -56,8 +50,8 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     navigationLabel: "Navigation du pied de page",
     home: "Accueil",
     apartment: "L’appartement",
+    nerja: "Découvrir Nerja",
     availability: "Disponibilités",
-    contact: "Contact",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
     credit: "CONCEPTION ET DÉVELOPPEMENT · NOVASCODE",
   },
@@ -65,19 +59,19 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     subtitle: "FERIENWOHNUNG · NERJA",
     navigationLabel: "Footernavigation",
     home: "Startseite",
-    apartment: "Die Wohnung",
+    apartment: "Die Ferienwohnung",
+    nerja: "Nerja entdecken",
     availability: "Verfügbarkeit",
-    contact: "Kontakt",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
     credit: "DESIGN UND ENTWICKLUNG · NOVASCODE",
   },
   it: {
     subtitle: "APPARTAMENTO VACANZE · NERJA",
-    navigationLabel: "Navigazione a piè di pagina",
+    navigationLabel: "Navigazione del piè di pagina",
     home: "Home",
     apartment: "L’appartamento",
+    nerja: "Scopri Nerja",
     availability: "Disponibilità",
-    contact: "Contatti",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
     credit: "DESIGN E SVILUPPO · NOVASCODE",
   },
@@ -86,8 +80,8 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     navigationLabel: "Navegação do rodapé",
     home: "Início",
     apartment: "O apartamento",
+    nerja: "Descobrir Nerja",
     availability: "Disponibilidade",
-    contact: "Contacto",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
     credit: "DESIGN E DESENVOLVIMENTO · NOVASCODE",
   },
@@ -96,28 +90,36 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     navigationLabel: "Voettekstnavigatie",
     home: "Home",
     apartment: "Het appartement",
+    nerja: "Ontdek Nerja",
     availability: "Beschikbaarheid",
-    contact: "Contact",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
     credit: "ONTWERP EN ONTWIKKELING · NOVASCODE",
+  },
+  pl: {
+    subtitle: "APARTAMENT WAKACYJNY · NERJA",
+    navigationLabel: "Nawigacja w stopce",
+    home: "Strona główna",
+    apartment: "Apartament",
+    nerja: "Odkryj Nerję",
+    availability: "Dostępność",
+    location: "CASA ROCÍO · NERJA, MÁLAGA",
+    credit: "PROJEKT I REALIZACJA · NOVASCODE",
   },
 };
 
 type FooterProps = {
-  /** Si no se especifican, se utilizan /[locale] y rutas inglesas. */
   homeHref?: string;
   apartmentHref?: string;
+  nerjaHref?: string;
   availabilityHref?: string;
-  contactHref?: string;
-  /** Para sustituir el texto inferior derecho sin tocar las traducciones. */
   creditText?: string;
 };
 
 export default function Footer({
   homeHref,
   apartmentHref,
+  nerjaHref,
   availabilityHref,
-  contactHref,
   creditText,
 }: FooterProps) {
   const locale = useLocale();
@@ -127,12 +129,9 @@ export default function Footer({
 
   const links = [
     { label: t.home, href: homeHref ?? base },
-    { label: t.apartment, href: apartmentHref ?? `${base}/apartment` },
-    {
-      label: t.availability,
-      href: availabilityHref ?? `${base}/availability`,
-    },
-    { label: t.contact, href: contactHref ?? `${base}/contact` },
+    { label: t.apartment, href: apartmentHref ?? `${base}/apartamento` },
+    { label: t.nerja, href: nerjaHref ?? `${base}/nerja` },
+    { label: t.availability, href: availabilityHref ?? `${base}/disponibilidad` },
   ];
 
   return (
@@ -140,12 +139,12 @@ export default function Footer({
       className="w-full border-t border-[#DFD9D0] bg-[#F7F4EE] text-[#294239]"
       aria-label="Casa Rocío"
     >
-      <div className="mx-auto w-full max-w-[1760px] px-6 sm:px-10 lg:px-6">
-        {/* MARCA + NAVEGACIÓN */}
+      <div className="mx-auto w-full max-w-440 px-6 sm:px-10 lg:px-6">
+        {/* Marca y navegación */}
         <div className="flex flex-col gap-10 pt-12 pb-11 sm:pt-14 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:pt-16 lg:pb-14">
           <Link
             href={homeHref ?? base}
-            aria-label="Casa Rocío — Home"
+            aria-label="Casa Rocío — Inicio"
             className="group inline-flex w-fit items-center gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B4775D]"
           >
             <span
@@ -165,7 +164,7 @@ export default function Footer({
           </Link>
 
           <nav aria-label={t.navigationLabel} className="lg:shrink-0">
-            <ul className="flex flex-wrap items-center gap-x-7 gap-y-5 sm:gap-x-10 lg:gap-x-12">
+            <ul className="flex flex-wrap items-center gap-x-7 gap-y-5 sm:gap-x-10 lg:gap-x-9 xl:gap-x-12">
               {links.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -180,7 +179,11 @@ export default function Footer({
           </nav>
         </div>
 
-        {/* LÍNEA Y FIRMA INFERIOR */}
+        {/* Páginas legales: se mantiene su lógica actual de publicación. */}
+        <div className="border-t border-[#DED8CD] py-5 sm:py-6">
+          <LegalFooterLinks />
+        </div>
+
         <div className="flex flex-col gap-3 border-t border-[#DED8CD] py-6 sm:gap-4 lg:flex-row lg:items-center lg:justify-between lg:py-7">
           <p className="text-[10px] font-medium uppercase tracking-[0.17em] text-[#A29482] sm:text-[11px]">
             {t.location}

@@ -4,16 +4,13 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 
 /**
- * CASA ROCÍO — CTA FINAL DE LA HOME
- * CTA de reservas fiel al sketch original: compacto, editorial y
- * sobre un fondo blanco roto. Título actualizado a Casa Rocío.
- *
- * Uso:
- *   <BookingCTA availabilityHref={`/${locale}/availability`} />
- *
- * Si no pasas availabilityHref, por defecto enlaza a /[locale]/availability.
- * Ajusta esa ruta si tu página de disponibilidad utiliza otro slug.
+ * CASA ROCÍO — CTA FINAL
+ * - Mantiene la composición y el diseño original.
+ * - Textos completos para los ocho idiomas del proyecto.
+ * - Enlace a la ruta real /[locale]/disponibilidad.
  */
+
+type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 
 type Copy = {
   eyebrow: string;
@@ -25,7 +22,7 @@ type Copy = {
   footnote: string;
 };
 
-const copies: Record<string, Copy> = {
+const copies: Record<Locale, Copy> = {
   es: {
     eyebrow: "05 — DISPONIBILIDAD Y RESERVAS",
     title: "¿Nos vemos pronto",
@@ -61,7 +58,7 @@ const copies: Record<string, Copy> = {
     title: "Bis bald",
     accent: "in Casa Rocío?",
     description:
-      "Prüfen Sie verfügbare Termine und senden Sie eine Anfrage für Ihren nächsten Aufenthalt im Casa Rocío.",
+      "Prüfen Sie verfügbare Termine und senden Sie eine Anfrage für Ihren nächsten Aufenthalt in Casa Rocío.",
     overline: "IHRE NÄCHSTE AUSZEIT",
     button: "Verfügbarkeit prüfen",
     footnote: "CASA ROCÍO · NERJA",
@@ -96,6 +93,16 @@ const copies: Record<string, Copy> = {
     button: "Bekijk beschikbaarheid",
     footnote: "CASA ROCÍO · NERJA",
   },
+  pl: {
+    eyebrow: "05 — DOSTĘPNOŚĆ I REZERWACJE",
+    title: "Do zobaczenia wkrótce",
+    accent: "w Casa Rocío?",
+    description:
+      "Sprawdź dostępne terminy i wyślij zapytanie o kolejny pobyt w Casa Rocío.",
+    overline: "TWÓJ NASTĘPNY WYJAZD",
+    button: "Sprawdź dostępność",
+    footnote: "CASA ROCÍO · NERJA",
+  },
 };
 
 function ArrowUpRight() {
@@ -117,14 +124,14 @@ function ArrowUpRight() {
 }
 
 type BookingCTAProps = {
-  /** Ruta de la página de disponibilidad, por ejemplo /es/availability. */
+  /** Permite anular la ruta predeterminada /[locale]/disponibilidad. */
   availabilityHref?: string;
 };
 
 export default function BookingCTA({ availabilityHref }: BookingCTAProps) {
   const locale = useLocale().split("-")[0].toLowerCase();
-  const t = copies[locale] ?? copies.es;
-  const href = availabilityHref ?? `/${locale}/availability`;
+  const t = copies[locale as Locale] ?? copies.es;
+  const href = availabilityHref ?? `/${locale}/disponibilidad`;
 
   return (
     <section

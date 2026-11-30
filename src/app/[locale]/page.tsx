@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
 import HomeHero from "@/components/home/HomeHero";
@@ -10,17 +11,39 @@ import Footer from "@/components/layout/Footer";
 
 /* =========================================================
    CASA ROCÍO — HOME
+
+   El layout [locale]/layout.tsx ya define el título, la
+   descripción, Open Graph y Twitter en los siete idiomas.
+
+   Aquí añadimos únicamente la URL canónica y las versiones
+   lingüísticas de la portada, evitando duplicar metadatos.
 ========================================================= */
 
 type Props = {
-  params: Promise<{
-    locale: string;
-  }>;
+  params: Promise<{ locale: string }>;
 };
 
-/* =========================================================
-   PÁGINA PRINCIPAL
-========================================================= */
+const homeLanguages = {
+  "es-ES": "/es",
+  "en-GB": "/en",
+  "fr-FR": "/fr",
+  "de-DE": "/de",
+  "it-IT": "/it",
+  "pt-PT": "/pt",
+  "nl-NL": "/nl",
+  "x-default": "/es",
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+
+  return {
+    alternates: {
+      canonical: `/${locale}`,
+      languages: homeLanguages,
+    },
+  };
+}
 
 export default async function Home({ params }: Props) {
   const { locale } = await params;
@@ -28,25 +51,16 @@ export default async function Home({ params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* ===============================================
-          01 — PORTADA PRINCIPAL
-      =============================================== */}
-
-      <HomeHero />
-
-      {/* ===============================================
-          02 — PRESENTACIÓN DEL APARTAMENTO
-      =============================================== */}
-
-      <ApartmentIntro />
-
-      <ApartmentGallery />
-      <ApartmentLocation />
-      <GuestReviews />
-
-      <BookingCTA />
+    <>
+      <main className="min-h-screen bg-background">
+        <HomeHero />
+        <ApartmentIntro />
+        <ApartmentGallery />
+        <ApartmentLocation />
+        <GuestReviews />
+        <BookingCTA />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
