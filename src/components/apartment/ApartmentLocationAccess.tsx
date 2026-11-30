@@ -4,12 +4,13 @@ import { useLocale } from "next-intl";
 
 /**
  * CASA ROCÍO — 05 / UBICACIÓN Y ACCESO
- * Página «Apartamento» · Next.js + Tailwind CSS 4 + next-intl.
+ * Página Apartamento · Next.js + Tailwind CSS 4.
  *
- * Presentación detallada: dirección, contacto y mapa a todo el ancho.
- * La Home utiliza otro componente de ubicación, con un diseño distinto.
+ * Los ocho idiomas se incluyen en el componente sin requerir
+ * cambios en messages/*.json.
  *
- * Antes de publicar, confirma el número de teléfono y WhatsApp con el propietario.
+ * IMPORTANTE: confirmar el teléfono y su uso para WhatsApp con Manuel
+ * antes de publicar la web definitiva.
  */
 
 const ADDRESS_FOR_MAP =
@@ -17,7 +18,23 @@ const ADDRESS_FOR_MAP =
 const PHONE_NUMBER = "+34658501189";
 const PHONE_DISPLAY = "+34 658 50 11 89";
 
-const translations = {
+type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
+
+type LocationCopy = {
+  eyebrow: string;
+  heading: string;
+  headingAccent: string;
+  addressTitle: string;
+  street: string;
+  floor: string;
+  whatsapp: string;
+  call: string;
+  mapTitle: string;
+  mapNote: string;
+  openMaps: string;
+};
+
+const translations: Record<SupportedLocale, LocationCopy> = {
   es: {
     eyebrow: "05 — UBICACIÓN Y ACCESO",
     heading: "Cómo",
@@ -40,7 +57,7 @@ const translations = {
     floor: "6th floor, apartment 15 · 29780 Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Call",
-    mapTitle: "Map of Casa Rocío, Calle Sorolla 5, Nerja",
+    mapTitle: "Map showing Casa Rocío at Calle Sorolla 5, Nerja",
     mapNote: "The map shows the building’s address.",
     openMaps: "Open in Google Maps",
   },
@@ -53,7 +70,7 @@ const translations = {
     floor: "6e étage, appartement 15 · 29780 Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Appeler le",
-    mapTitle: "Plan de Casa Rocío, Calle Sorolla 5, Nerja",
+    mapTitle: "Carte de Casa Rocío, Calle Sorolla 5, Nerja",
     mapNote: "La carte indique l’adresse de l’immeuble.",
     openMaps: "Ouvrir dans Google Maps",
   },
@@ -63,7 +80,7 @@ const translations = {
     headingAccent: "Sie uns.",
     addressTitle: "Casa Rocío in Nerja",
     street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6. Etage, Wohnung 15 · 29780 Nerja (Málaga)",
+    floor: "6. Etage, Apartment 15 · 29780 Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Anrufen:",
     mapTitle: "Karte von Casa Rocío, Calle Sorolla 5, Nerja",
@@ -76,7 +93,7 @@ const translations = {
     headingAccent: "arrivare.",
     addressTitle: "Casa Rocío a Nerja",
     street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6º piano, appartamento 15 · 29780 Nerja (Málaga)",
+    floor: "6° piano, appartamento 15 · 29780 Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Chiama il",
     mapTitle: "Mappa di Casa Rocío, Calle Sorolla 5, Nerja",
@@ -109,9 +126,20 @@ const translations = {
     mapNote: "De kaart toont het adres van het gebouw.",
     openMaps: "Openen in Google Maps",
   },
-} as const;
-
-type SupportedLocale = keyof typeof translations;
+  pl: {
+    eyebrow: "05 — LOKALIZACJA I DOJAZD",
+    heading: "Jak do nas",
+    headingAccent: "dotrzeć.",
+    addressTitle: "Casa Rocío w Nerji",
+    street: "Calle Sorolla, 5 · Edificio Morasol",
+    floor: "6. piętro, apartament 15 · 29780 Nerja (Málaga)",
+    whatsapp: "WhatsApp",
+    call: "Zadzwoń:",
+    mapTitle: "Mapa lokalizacji Casa Rocío przy Calle Sorolla 5 w Nerji",
+    mapNote: "Mapa wskazuje adres budynku.",
+    openMaps: "Otwórz w Google Maps",
+  },
+};
 
 function ArrowUpRight() {
   return (
@@ -133,8 +161,10 @@ function ArrowUpRight() {
 
 export default function ApartmentLocationAccess() {
   const currentLocale = useLocale();
-  const locale = currentLocale.split("-")[0].toLowerCase() as SupportedLocale;
-  const t = translations[locale] ?? translations.es;
+  const language = currentLocale.split("-")[0].toLowerCase();
+  const locale: SupportedLocale =
+    language in translations ? (language as SupportedLocale) : "es";
+  const t = translations[locale];
 
   const encodedAddress = encodeURIComponent(ADDRESS_FOR_MAP);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
@@ -148,7 +178,6 @@ export default function ApartmentLocationAccess() {
       className="bg-[#F7F4EE] py-16 text-[#253B33] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-400 px-6 sm:px-10 lg:px-20">
-        {/* Encabezado: misma composición editorial que en el boceto. */}
         <p className="text-xs font-semibold uppercase tracking-[0.23em] text-[#AD7659]">
           {t.eyebrow}
         </p>
@@ -161,7 +190,6 @@ export default function ApartmentLocationAccess() {
           <em className="font-normal text-[#B77B61]">{t.headingAccent}</em>
         </h2>
 
-        {/* Ficha de dirección y contacto. */}
         <div className="mt-9 flex flex-col gap-7 border-l-4 border-[#B77B61] bg-[#ECE3D3] px-6 py-7 sm:px-9 sm:py-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div className="min-w-0">
             <h3 className="text-lg font-semibold text-[#253B33] sm:text-xl">
@@ -195,7 +223,6 @@ export default function ApartmentLocationAccess() {
           </div>
         </div>
 
-        {/* Mapa interactivo de la dirección del edificio. */}
         <div className="mt-4 overflow-hidden bg-[#E2E6E1]">
           <iframe
             title={t.mapTitle}

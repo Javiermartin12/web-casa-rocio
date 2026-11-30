@@ -24,7 +24,7 @@ type Copy = {
 
 const copies: Record<Locale, Copy> = {
   es: {
-    eyebrow: "05 — DISPONIBILIDAD Y RESERVAS",
+    eyebrow: "DISPONIBILIDAD Y RESERVAS",
     title: "¿Nos vemos pronto",
     accent: "en Casa Rocío?",
     description:
@@ -34,7 +34,7 @@ const copies: Record<Locale, Copy> = {
     footnote: "CASA ROCÍO · NERJA",
   },
   en: {
-    eyebrow: "05 — AVAILABILITY & BOOKINGS",
+    eyebrow: "AVAILABILITY & BOOKINGS",
     title: "See you soon",
     accent: "at Casa Rocío?",
     description:
@@ -44,7 +44,7 @@ const copies: Record<Locale, Copy> = {
     footnote: "CASA ROCÍO · NERJA",
   },
   fr: {
-    eyebrow: "05 — DISPONIBILITÉS ET RÉSERVATIONS",
+    eyebrow: "DISPONIBILITÉS ET RÉSERVATIONS",
     title: "À bientôt",
     accent: "à Casa Rocío ?",
     description:
@@ -54,7 +54,7 @@ const copies: Record<Locale, Copy> = {
     footnote: "CASA ROCÍO · NERJA",
   },
   de: {
-    eyebrow: "05 — VERFÜGBARKEIT & BUCHUNG",
+    eyebrow: "VERFÜGBARKEIT & BUCHUNG",
     title: "Bis bald",
     accent: "in Casa Rocío?",
     description:
@@ -64,7 +64,7 @@ const copies: Record<Locale, Copy> = {
     footnote: "CASA ROCÍO · NERJA",
   },
   it: {
-    eyebrow: "05 — DISPONIBILITÀ E PRENOTAZIONI",
+    eyebrow: "DISPONIBILITÀ E PRENOTAZIONI",
     title: "Ci vediamo presto",
     accent: "a Casa Rocío?",
     description:
@@ -74,7 +74,7 @@ const copies: Record<Locale, Copy> = {
     footnote: "CASA ROCÍO · NERJA",
   },
   pt: {
-    eyebrow: "05 — DISPONIBILIDADE E RESERVAS",
+    eyebrow: "DISPONIBILIDADE E RESERVAS",
     title: "Até breve",
     accent: "na Casa Rocío?",
     description:
@@ -84,7 +84,7 @@ const copies: Record<Locale, Copy> = {
     footnote: "CASA ROCÍO · NERJA",
   },
   nl: {
-    eyebrow: "05 — BESCHIKBAARHEID & RESERVEREN",
+    eyebrow: "BESCHIKBAARHEID & RESERVEREN",
     title: "Tot snel",
     accent: "bij Casa Rocío?",
     description:
@@ -94,7 +94,7 @@ const copies: Record<Locale, Copy> = {
     footnote: "CASA ROCÍO · NERJA",
   },
   pl: {
-    eyebrow: "05 — DOSTĘPNOŚĆ I REZERWACJE",
+    eyebrow: "DOSTĘPNOŚĆ I REZERWACJE",
     title: "Do zobaczenia wkrótce",
     accent: "w Casa Rocío?",
     description:
