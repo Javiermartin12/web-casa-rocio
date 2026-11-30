@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
 
 /**
@@ -28,7 +28,35 @@ export interface AvailabilityCalendarProps {
 }
 
 type LoadStatus = "loading" | "ready" | "unavailable";
-type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl";
+type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
+
+// La comprobación de TypeScript exige las mismas claves en los ocho idiomas.
+type CalendarCopy = {
+  eyebrow: string;
+  title: string;
+  previous: string;
+  next: string;
+  entry: string;
+  departure: string;
+  noDate: string;
+  clear: string;
+  retry: string;
+  refresh: string;
+  loading: string;
+  unavailableTitle: string;
+  unavailableText: string;
+  available: string;
+  occupied: string;
+  selected: string;
+  checkout: string;
+  guideStart: string;
+  guideEnd: string;
+  guideDone: string;
+  blockedRange: string;
+  provisional: string;
+  updated: string;
+  today: string;
+};
 
 const EMPTY_SELECTION: AvailabilityDateSelection = {
   checkIn: null,
@@ -47,6 +75,7 @@ const intlLocales: Record<Locale, string> = {
   it: "it-IT",
   pt: "pt-PT",
   nl: "nl-NL",
+  pl: "pl-PL",
 };
 
 const copy = {
@@ -72,7 +101,8 @@ const copy = {
     guideStart: "Selecciona primero la fecha de entrada.",
     guideEnd: "Ahora elige la fecha de salida.",
     guideDone: "Fechas elegidas. Continúa con el formulario de consulta.",
-    blockedRange: "Ese periodo incluye noches ocupadas. Prueba con otras fechas.",
+    blockedRange:
+      "Ese periodo incluye noches ocupadas. Prueba con otras fechas.",
     provisional:
       "Calendario orientativo: la disponibilidad puede cambiar. La propiedad confirmará tu solicitud.",
     updated: "Última consulta",
@@ -100,7 +130,8 @@ const copy = {
     guideStart: "Choose your check-in date first.",
     guideEnd: "Now select your check-out date.",
     guideDone: "Dates selected. Continue with the enquiry form.",
-    blockedRange: "Your chosen period includes booked nights. Please try other dates.",
+    blockedRange:
+      "Your chosen period includes booked nights. Please try other dates.",
     provisional:
       "Availability is indicative and may change. The host will confirm your enquiry.",
     updated: "Last checked",
@@ -128,7 +159,8 @@ const copy = {
     guideStart: "Choisissez d'abord votre date d'arrivée.",
     guideEnd: "Choisissez maintenant votre date de départ.",
     guideDone: "Dates choisies. Poursuivez avec le formulaire de demande.",
-    blockedRange: "Cette période comprend des nuits réservées. Choisissez d'autres dates.",
+    blockedRange:
+      "Cette période comprend des nuits réservées. Choisissez d'autres dates.",
     provisional:
       "Disponibilités indicatives et susceptibles de changer. L'hôte confirmera votre demande.",
     updated: "Dernière vérification",
@@ -156,7 +188,8 @@ const copy = {
     guideStart: "Wähle zuerst deinen Anreisetag.",
     guideEnd: "Wähle jetzt deinen Abreisetag.",
     guideDone: "Daten ausgewählt. Weiter zum Anfrageformular.",
-    blockedRange: "In diesem Zeitraum liegen belegte Nächte. Wähle andere Daten.",
+    blockedRange:
+      "In diesem Zeitraum liegen belegte Nächte. Wähle andere Daten.",
     provisional:
       "Die Verfügbarkeit ist unverbindlich und kann sich ändern. Der Gastgeber bestätigt deine Anfrage.",
     updated: "Zuletzt geprüft",
@@ -202,7 +235,8 @@ const copy = {
     retry: "Tentar novamente",
     refresh: "Atualizar",
     loading: "A verificar os calendários Airbnb e Booking…",
-    unavailableTitle: "Não é possível confirmar a disponibilidade neste momento",
+    unavailableTitle:
+      "Não é possível confirmar a disponibilidade neste momento",
     unavailableText:
       "O calendário ainda não consegue consultar todas as reservas. A seleção de datas fica desativada até à verificação.",
     available: "Noite sem bloqueio registado",
@@ -246,7 +280,35 @@ const copy = {
     updated: "Laatst gecontroleerd",
     today: "Vandaag",
   },
-} as const;
+  pl: {
+    eyebrow: "KALENDARZ DOSTĘPNOŚCI",
+    title: "Wybierz daty",
+    previous: "Poprzedni miesiąc",
+    next: "Następny miesiąc",
+    entry: "Przyjazd",
+    departure: "Wyjazd",
+    noDate: "Nie wybrano",
+    clear: "Wyczyść daty",
+    retry: "Spróbuj ponownie",
+    refresh: "Odśwież",
+    loading: "Sprawdzamy kalendarze Airbnb i Booking…",
+    unavailableTitle: "Nie możemy teraz sprawdzić dostępności",
+    unavailableText:
+      "Kalendarz nie ma jeszcze dostępu do wszystkich rezerwacji. Aby uniknąć pomyłek, wybór dat pozostaje zablokowany do czasu ich weryfikacji.",
+    available: "Noc bez zarejestrowanej blokady",
+    occupied: "Zajęta noc",
+    selected: "Wybrane daty",
+    checkout: "Możliwa data wyjazdu",
+    guideStart: "Najpierw wybierz datę przyjazdu.",
+    guideEnd: "Teraz wybierz datę wyjazdu.",
+    guideDone: "Daty zostały wybrane. Przejdź do formularza zapytania.",
+    blockedRange: "Wybrany termin obejmuje zajęte noce. Wybierz inne daty.",
+    provisional:
+      "Kalendarz ma charakter orientacyjny; dostępność może się zmienić. Gospodarz potwierdzi Twoje zapytanie.",
+    updated: "Ostatnia aktualizacja",
+    today: "Dzisiaj",
+  },
+} satisfies Record<Locale, CalendarCopy>;
 
 interface ApiAvailability {
   status: "ok";
@@ -282,8 +344,28 @@ function todayInNerja(): string {
     month: "2-digit",
     day: "2-digit",
   }).formatToParts(new Date());
-  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  const part = (type: string) =>
+    parts.find((item) => item.type === type)?.value ?? "";
   return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+/**
+ * El día actual es un dato del navegador, no del HTML estático de Next.js.
+ * useSyncExternalStore proporciona `null` al prerender/SSR y el día real tras
+ * la hidratación. Al mantener una instantánea primitiva (YYYY-MM-DD) evitamos
+ * hidratar fechas distintas y no necesitamos setState dentro de useEffect.
+ */
+function subscribeToLocalDay(onChange: () => void): () => void {
+  const interval = window.setInterval(onChange, 60_000);
+  window.addEventListener("focus", onChange);
+  return () => {
+    window.clearInterval(interval);
+    window.removeEventListener("focus", onChange);
+  };
+}
+
+function getServerLocalDay(): null {
+  return null;
 }
 
 function dateFromISO(value: string): Date {
@@ -310,7 +392,10 @@ function monthDays(firstOfMonth: string): (string | null)[] {
   const year = first.getUTCFullYear();
   const month = first.getUTCMonth();
   const count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const cells: (string | null)[] = Array.from({ length: leadingBlanks }, () => null);
+  const cells: (string | null)[] = Array.from(
+    { length: leadingBlanks },
+    () => null,
+  );
   for (let day = 1; day <= count; day += 1) {
     cells.push(isoFromDate(new Date(Date.UTC(year, month, day))));
   }
@@ -347,23 +432,66 @@ function Arrow({ left = false }: { left?: boolean }) {
   );
 }
 
-export default function AvailabilityCalendar({
+export default function AvailabilityCalendar(props: AvailabilityCalendarProps) {
+  const today = useSyncExternalStore<string | null>(
+    subscribeToLocalDay,
+    todayInNerja,
+    getServerLocalDay,
+  );
+  const currentLocale = useLocale().split("-")[0].toLowerCase();
+  const locale: Locale =
+    currentLocale in copy ? (currentLocale as Locale) : "es";
+  const t = copy[locale];
+
+  // Durante el prerender, HTML y primera hidratación coinciden.
+  // El calendario real aparece después de conocer la fecha en el navegador.
+  if (today === null) {
+    return (
+      <section
+        id="calendario-disponibilidad"
+        aria-label={t.title}
+        aria-busy="true"
+        className={`min-w-0 border border-[#E1D8CB] bg-[#FFFCF8] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 ${props.className ?? ""}`}
+      >
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#AD7659] sm:text-[11px]">
+          {t.eyebrow}
+        </p>
+        <h2 className="mt-3 font-serif text-3xl font-normal leading-tight text-[#253B33] sm:text-4xl">
+          {t.title}
+        </h2>
+        <div
+          role="status"
+          className="mt-6 bg-[#F5F1EB] px-4 py-4 text-sm text-[#61706B]"
+        >
+          {t.loading}
+        </div>
+      </section>
+    );
+  }
+
+  return <AvailabilityCalendarContent {...props} today={today} key={today} />;
+}
+
+function AvailabilityCalendarContent({
   value,
   onChange,
   className = "",
-}: AvailabilityCalendarProps) {
-  const currentLocale = useLocale().split("-")[0];
-  const locale: Locale = currentLocale in copy ? (currentLocale as Locale) : "es";
+  today,
+}: AvailabilityCalendarProps & { today: string }) {
+  const currentLocale = useLocale().split("-")[0].toLowerCase();
+  const locale: Locale =
+    currentLocale in copy ? (currentLocale as Locale) : "es";
   const t = copy[locale];
   const intlLocale = intlLocales[locale];
-
-  const [today] = useState(todayInNerja);
   const firstMonth = `${today.slice(0, 7)}-01`;
   const until = addMonths(firstMonth, MONTHS_TO_SHOW);
   const [monthIndex, setMonthIndex] = useState(0);
-  const [localSelection, setLocalSelection] = useState<AvailabilityDateSelection>(EMPTY_SELECTION);
+  const [localSelection, setLocalSelection] =
+    useState<AvailabilityDateSelection>(EMPTY_SELECTION);
   const [loadStatus, setLoadStatus] = useState<LoadStatus>("loading");
-  const [availability, setAvailability] = useState<ApiAvailability | null>(null);
+  const [availability, setAvailability] = useState<ApiAvailability | null>(
+    null,
+  );
   const [refreshKey, setRefreshKey] = useState(0);
   const [selectionError, setSelectionError] = useState(false);
   const selection = value ?? localSelection;
@@ -375,11 +503,14 @@ export default function AvailabilityCalendar({
       setAvailability(null);
       try {
         const query = new URLSearchParams({ from: firstMonth, until });
-        const response = await fetch(`/api/disponibilidad?${query.toString()}`, {
-          method: "GET",
-          cache: "no-store",
-          signal: controller.signal,
-        });
+        const response = await fetch(
+          `/api/disponibilidad?${query.toString()}`,
+          {
+            method: "GET",
+            cache: "no-store",
+            signal: controller.signal,
+          },
+        );
         if (!response.ok) throw new Error("Unavailable");
         const result: unknown = await response.json();
         if (
@@ -405,7 +536,8 @@ export default function AvailabilityCalendar({
   }, [firstMonth, until, refreshKey]);
 
   const blocked = useMemo(
-    () => new Set(loadStatus === "ready" ? availability?.blockedDates ?? [] : []),
+    () =>
+      new Set(loadStatus === "ready" ? (availability?.blockedDates ?? []) : []),
     [availability, loadStatus],
   );
 
@@ -529,7 +661,11 @@ export default function AvailabilityCalendar({
           </button>
           <button
             type="button"
-            onClick={() => setMonthIndex((current) => Math.min(MONTHS_TO_SHOW - 1, current + 1))}
+            onClick={() =>
+              setMonthIndex((current) =>
+                Math.min(MONTHS_TO_SHOW - 1, current + 1),
+              )
+            }
             disabled={monthIndex >= MONTHS_TO_SHOW - 1}
             aria-label={t.next}
             className="flex size-11 items-center justify-center rounded-full border border-[#D8D6CC] text-[#29443B] transition-colors hover:bg-[#EEE9E0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B77B61] disabled:cursor-not-allowed disabled:opacity-35"
@@ -540,7 +676,10 @@ export default function AvailabilityCalendar({
       </header>
 
       <div className="pt-6">
-        <h3 aria-live="polite" className="font-serif text-2xl text-[#253B33] sm:text-3xl">
+        <h3
+          aria-live="polite"
+          className="font-serif text-2xl text-[#253B33] sm:text-3xl"
+        >
           {monthTitle}
         </h3>
 
@@ -555,7 +694,10 @@ export default function AvailabilityCalendar({
           ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-7 gap-1.5 sm:gap-2" aria-busy={loadStatus === "loading"}>
+        <div
+          className="mt-3 grid grid-cols-7 gap-1.5 sm:gap-2"
+          aria-busy={loadStatus === "loading"}
+        >
           {cells.map((day, index) => {
             if (!day) return <div key={`blank-${index}`} aria-hidden="true" />;
 
@@ -569,7 +711,8 @@ export default function AvailabilityCalendar({
               day > selection.checkIn &&
               day < selection.checkOut;
             const checkoutAllowed = isBlocked && canUseAsCheckout(day);
-            const disabled = !isReady || isPast || (isBlocked && !checkoutAllowed);
+            const disabled =
+              !isReady || isPast || (isBlocked && !checkoutAllowed);
             const dayNumber = Number(day.slice(-2));
             const isToday = day === today;
             const ariaDate = new Intl.DateTimeFormat(intlLocale, {
@@ -620,11 +763,17 @@ export default function AvailabilityCalendar({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#63736A]">
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-[#29443B]" />
+              <span
+                aria-hidden="true"
+                className="size-2.5 rounded-full bg-[#29443B]"
+              />
               {t.selected}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-[#D4B2A0]" />
+              <span
+                aria-hidden="true"
+                className="size-2.5 rounded-full bg-[#D4B2A0]"
+              />
               {t.occupied}
             </span>
           </div>
@@ -639,9 +788,16 @@ export default function AvailabilityCalendar({
         </div>
 
         {loadStatus === "unavailable" ? (
-          <div role="alert" className="mt-6 border-l-3 border-[#AD7659] bg-[#F5EFE6] px-4 py-4">
-            <p className="text-sm font-semibold text-[#29443B]">{t.unavailableTitle}</p>
-            <p className="mt-2 text-sm leading-6 text-[#67746D]">{t.unavailableText}</p>
+          <div
+            role="alert"
+            className="mt-6 border-l-3 border-[#AD7659] bg-[#F5EFE6] px-4 py-4"
+          >
+            <p className="text-sm font-semibold text-[#29443B]">
+              {t.unavailableTitle}
+            </p>
+            <p className="mt-2 text-sm leading-6 text-[#67746D]">
+              {t.unavailableText}
+            </p>
             <button
               type="button"
               onClick={() => setRefreshKey((current) => current + 1)}
@@ -651,27 +807,45 @@ export default function AvailabilityCalendar({
             </button>
           </div>
         ) : loadStatus === "loading" ? (
-          <div role="status" className="mt-6 bg-[#F5F1EB] px-4 py-4 text-sm text-[#61706B]">
+          <div
+            role="status"
+            className="mt-6 bg-[#F5F1EB] px-4 py-4 text-sm text-[#61706B]"
+          >
             {t.loading}
           </div>
         ) : (
           <div className="mt-6">
-            <p className="text-sm font-semibold text-[#29443B]" aria-live="polite">
+            <p
+              className="text-sm font-semibold text-[#29443B]"
+              aria-live="polite"
+            >
               {selectionError ? t.blockedRange : guide}
             </p>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="border border-[#E1D8CB] bg-[#FAF7F1] px-4 py-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AC785D]">{t.entry}</p>
-                <p className="mt-1 text-sm font-medium text-[#29443B]">{formatDate(selection.checkIn)}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AC785D]">
+                  {t.entry}
+                </p>
+                <p className="mt-1 text-sm font-medium text-[#29443B]">
+                  {formatDate(selection.checkIn)}
+                </p>
               </div>
               <div className="border border-[#E1D8CB] bg-[#FAF7F1] px-4 py-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AC785D]">{t.departure}</p>
-                <p className="mt-1 text-sm font-medium text-[#29443B]">{formatDate(selection.checkOut)}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AC785D]">
+                  {t.departure}
+                </p>
+                <p className="mt-1 text-sm font-medium text-[#29443B]">
+                  {formatDate(selection.checkOut)}
+                </p>
               </div>
             </div>
-            <p className="mt-4 text-xs leading-5 text-[#6B7A71]">{t.provisional}</p>
+            <p className="mt-4 text-xs leading-5 text-[#6B7A71]">
+              {t.provisional}
+            </p>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#809087]">
-              <span>{t.updated}: {updatedLabel}</span>
+              <span>
+                {t.updated}: {updatedLabel}
+              </span>
               <button
                 type="button"
                 onClick={() => setRefreshKey((current) => current + 1)}

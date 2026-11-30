@@ -35,7 +35,10 @@ type Props = {
   onTokenChange: (token: string) => void;
 };
 
-export default function TurnstileVerification({ siteKey, onTokenChange }: Props) {
+export default function TurnstileVerification({
+  siteKey,
+  onTokenChange,
+}: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scriptReady, setScriptReady] = useState(false);
 

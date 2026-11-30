@@ -23,7 +23,7 @@ import TurnstileVerification from "./TurnstileVerification";
  * y una política de privacidad publicada antes de activar el envío.
  */
 
-type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl";
+type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 type EnquiryKind = "stay" | "general";
 
 type FormValues = {
@@ -62,6 +62,66 @@ const intlLocales: Record<Locale, string> = {
   it: "it-IT",
   pt: "pt-PT",
   nl: "nl-NL",
+  pl: "pl-PL",
+};
+
+type FormCopy = {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  kindLabel: string;
+  stay: string;
+  general: string;
+  provisional: string;
+  chosenDates: string;
+  arrival: string;
+  departure: string;
+  pendingDate: string;
+  selectDates: string;
+  guests: string;
+  guestsPlaceholder: string;
+  guest: string;
+  guestsPlural: string;
+  name: string;
+  namePlaceholder: string;
+  email: string;
+  emailPlaceholder: string;
+  phone: string;
+  phonePlaceholder: string;
+  message: string;
+  messagePlaceholderStay: string;
+  messagePlaceholderGeneral: string;
+  preview: string;
+  checking: string;
+  change: string;
+  reviewTitle: string;
+  reviewIntro: string;
+  nights: string;
+  oneNight: string;
+  noMessage: string;
+  incompleteDates: string;
+  invalidDates: string;
+  notAvailable: string;
+  booked: string;
+  emptyMessage: string;
+  reviewDisclaimer: string;
+  belowForm: string;
+  consent: string;
+  privacyLink: string;
+  privacyPending: string;
+  turnstilePending: string;
+  verify: string;
+  send: string;
+  sending: string;
+  sentTitle: string;
+  sentText: string;
+  reference: string;
+  sendError: string;
+  sendConfigError: string;
+  sendValidationError: string;
+  sendAvailabilityError: string;
+  sendBookedError: string;
+  sendVerificationError: string;
 };
 
 const copy = {
@@ -563,7 +623,78 @@ const copy = {
     sendVerificationError:
       "Verificatie mislukt. Voer de beveiligingscontrole opnieuw uit.",
   },
-} as const;
+  pl: {
+    eyebrow: "TWÓJ KOLEJNY WYJAZD · ZAPYTANIA",
+    title: "Zapytaj o pobyt.",
+    intro:
+      "Napisz nam, kiedy chcesz przyjechać. Odpowiemy, zanim jakakolwiek rezerwacja zostanie potwierdzona.",
+    kindLabel: "W czym możemy pomóc?",
+    stay: "Zapytaj o dostępność",
+    general: "Zadaj inne pytanie",
+    provisional:
+      "Terminy są orientacyjne. Wysłanie zapytania nie oznacza potwierdzenia rezerwacji.",
+    chosenDates: "WYBRANE DATY",
+    arrival: "Przyjazd",
+    departure: "Wyjazd",
+    pendingDate: "Nie wybrano",
+    selectDates: "Wybierz daty w kalendarzu",
+    guests: "Liczba gości",
+    guestsPlaceholder: "Wybierz",
+    guest: "gość",
+    guestsPlural: "goście",
+    name: "Imię i nazwisko",
+    namePlaceholder: "Twoje imię i nazwisko",
+    email: "Adres e-mail",
+    emailPlaceholder: "twoj@email.pl",
+    phone: "Telefon (opcjonalnie)",
+    phonePlaceholder: "Twój numer telefonu",
+    message: "Wiadomość",
+    messagePlaceholderStay:
+      "Czy jest coś jeszcze, o czym powinniśmy wiedzieć? (opcjonalnie)",
+    messagePlaceholderGeneral: "Napisz, w czym możemy pomóc",
+    preview: "Sprawdź podsumowanie zapytania",
+    checking: "Sprawdzamy terminy…",
+    change: "Edytuj zapytanie",
+    reviewTitle: "Podsumowanie zapytania",
+    reviewIntro: "Sprawdź dane przed kontynuowaniem.",
+    nights: "nocy",
+    oneNight: "noc",
+    noMessage: "Brak dodatkowej wiadomości",
+    incompleteDates: "Wybierz w kalendarzu datę przyjazdu i wyjazdu.",
+    invalidDates: "Wybrane daty nie tworzą prawidłowego okresu pobytu.",
+    notAvailable:
+      "Nie możemy teraz sprawdzić tych terminów. Spróbuj później lub wybierz ogólne zapytanie.",
+    booked: "Niektóre noce w tym terminie są już zajęte. Wybierz inne daty.",
+    emptyMessage: "Napisz wiadomość przed kontynuowaniem.",
+    reviewDisclaimer:
+      "To zapytanie nie zostało jeszcze wysłane. Casa Rocío potwierdzi dostępność przed przyjęciem rezerwacji.",
+    belowForm:
+      "Zapytania nie blokują terminów ani nie stanowią potwierdzonych rezerwacji.",
+    consent:
+      "Zapoznałem(-am) się z polityką prywatności i rozumiem, w jaki sposób moje dane zostaną wykorzystane do udzielenia odpowiedzi.",
+    privacyLink: "Przeczytaj politykę prywatności",
+    privacyPending:
+      "Polityka prywatności nie została jeszcze opublikowana. Wysyłanie zapytań pozostaje wyłączone.",
+    turnstilePending:
+      "Weryfikacja antyspamowa nie została jeszcze skonfigurowana. Wysyłanie zapytań pozostaje wyłączone.",
+    verify: "Weryfikacja bezpieczeństwa",
+    send: "Wyślij zapytanie",
+    sending: "Wysyłanie zapytania…",
+    sentTitle: "Zapytanie wysłane",
+    sentText:
+      "Otrzymaliśmy Twoje zapytanie. Casa Rocío musi potwierdzić dostępność przed dokonaniem rezerwacji.",
+    reference: "Numer referencyjny",
+    sendError:
+      "Nie udało się wysłać zapytania. Sprawdź połączenie i spróbuj ponownie.",
+    sendConfigError: "Wysyłanie zapytań nie zostało jeszcze skonfigurowane.",
+    sendValidationError: "Sprawdź dane zapytania i spróbuj ponownie.",
+    sendAvailabilityError:
+      "Nie możemy teraz sprawdzić wybranych terminów. Spróbuj później.",
+    sendBookedError: "Wybrane terminy nie są już dostępne. Wybierz inne daty.",
+    sendVerificationError:
+      "Weryfikacja nie powiodła się. Wykonaj ponownie kontrolę bezpieczeństwa.",
+  },
+} satisfies Record<Locale, FormCopy>;
 
 function readLocalDay(): string {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -625,7 +756,7 @@ export default function AvailabilityForm({
   className = "",
   privacyPolicyHref,
 }: AvailabilityFormProps) {
-  const detectedLocale = useLocale().split("-")[0];
+  const detectedLocale = useLocale().split("-")[0].toLowerCase();
   const locale: Locale =
     detectedLocale in copy ? (detectedLocale as Locale) : "es";
   const t = copy[locale];
