@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import AvailabilityHero from "@/components/availability/AvailabilityHero";
 import AvailabilityRequestSection from "@/components/availability/AvailabilityRequestSection";
-import BookingCTA from "@/components/layout/BookingCTA";
 import Footer from "@/components/layout/Footer";
 
 /* =========================================================
@@ -129,9 +128,6 @@ export default function AvailabilityPage() {
 
         {/* 02 — CALENDARIO Y FORMULARIO */}
         <AvailabilityRequestSection />
-
-        {/* 03 — RESERVAS Y CONTACTO */}
-        <BookingCTA />
       </main>
 
       {/* 04 — PIE DE PÁGINA */}

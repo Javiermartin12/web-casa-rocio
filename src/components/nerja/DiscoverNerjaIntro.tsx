@@ -7,7 +7,7 @@ import { useLocale } from "next-intl";
  *
  * Sección editorial situada justo debajo de DiscoverNerjaHero.
  * El enlace «Descubrir Nerja» del hero apunta a #lugares.
- * Siete idiomas integrados; no requiere cambios en messages/*.json.
+ * Ocho idiomas integrados; no requiere cambios en messages/*.json.
  * Tailwind CSS 4: clases de espaciado canónicas y valores personalizados
  * únicamente para la paleta y las proporciones tipográficas fluidas.
  */
@@ -90,14 +90,27 @@ const translations = {
       "Vanuit Casa Rocío kun je stranddagen, wandelingen, culturele uitstapjes of bezoeken aan andere plaatsen in de Axarquía plannen. Zonder vast programma: iedereen ontdekt de omgeving op zijn eigen tempo.",
     location: "NERJA · MÁLAGA · ANDALUSIË",
   },
+  pl: {
+    eyebrow: "01 — CEL PODRÓŻY",
+    titleLead: "Zakątek wybrzeża",
+    titleConnector: "pełen",
+    titleAccent: "miejsc do odkrycia.",
+    paragraphOne:
+      "Nerja łączy krajobrazy wschodniego wybrzeża prowincji Málaga z bliskością gór. Plaże, centrum miasta, Balcón de Europa i okolice Maro oferują wiele sposobów na spędzenie czasu.",
+    paragraphTwo:
+      "Z Casa Rocío możesz zaplanować dni na plaży, spacery, zwiedzanie i wycieczki do innych zakątków regionu Axarquía. Bez narzuconego planu — każdy odkrywa okolicę we własnym tempie.",
+    location: "NERJA · MÁLAGA · ANDALUZJA",
+  },
 } as const;
 
 type SupportedLocale = keyof typeof translations;
 
 export default function DiscoverNerjaIntro() {
-  const currentLocale = useLocale();
-  const locale = currentLocale.split("-")[0] as SupportedLocale;
-  const t = translations[locale] ?? translations.es;
+  const language = useLocale().split("-")[0].toLowerCase();
+  const t =
+    language in translations
+      ? translations[language as SupportedLocale]
+      : translations.es;
 
   return (
     <section
@@ -132,7 +145,10 @@ export default function DiscoverNerjaIntro() {
           </div>
 
           <div className="mt-10 flex items-center gap-4 sm:mt-12">
-            <span aria-hidden="true" className="h-px w-13 shrink-0 bg-[#B77B61]" />
+            <span
+              aria-hidden="true"
+              className="h-px w-13 shrink-0 bg-[#B77B61]"
+            />
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A66E51] sm:text-xs">
               {t.location}
             </span>

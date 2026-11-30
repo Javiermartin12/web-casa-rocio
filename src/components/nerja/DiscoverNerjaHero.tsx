@@ -1,19 +1,20 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 
 /**
  * CASA ROCÍO — HERO «DESCUBRE NERJA»
  *
- * - Imagen panorámica a pantalla completa y degradado lateral.
- * - Textos incluidos para los siete idiomas de la web.
+ * - Costa de Nerja en escritorio; columnas del Balcón de Europa en móvil y tablet.
+ * - Degradado lateral suave, sin desenfoque ni filtros de color globales.
+ * - Textos incluidos para los ocho idiomas de la web.
  * - El primer botón baja a la siguiente sección (id="lugares").
  * - El segundo botón enlaza con la página «Apartamento».
  *
- * Si la imagen panorámica tiene otro nombre dentro de /public,
- * cambia la propiedad imageSrc al utilizar el componente.
+ * Fotografías reales en /public/images/nerja/.
+ * Puedes cambiar las rutas mediante imageSrc y mobileImageSrc.
  */
 
 const translations = {
@@ -29,7 +30,7 @@ const translations = {
     location: "NERJA · MÁLAGA",
   },
   en: {
-    eyebrow: "NERJA · COSTA DEL SOL",
+    eyebrow: "NERJA · SUNSHINE COAST",
     titleTop: "Some places are",
     titleBottom: "best enjoyed",
     titleAccent: "slowly.",
@@ -40,7 +41,7 @@ const translations = {
     location: "NERJA · MÁLAGA",
   },
   fr: {
-    eyebrow: "NERJA · COSTA DEL SOL",
+    eyebrow: "NERJA · CÔTE DU SOLEIL",
     titleTop: "Il est des lieux",
     titleBottom: "à découvrir",
     titleAccent: "sans se presser.",
@@ -51,7 +52,7 @@ const translations = {
     location: "NERJA · MÁLAGA",
   },
   de: {
-    eyebrow: "NERJA · COSTA DEL SOL",
+    eyebrow: "NERJA · SONNENKÜSTE",
     titleTop: "Manche Orte",
     titleBottom: "genießt man",
     titleAccent: "in aller Ruhe.",
@@ -62,7 +63,7 @@ const translations = {
     location: "NERJA · MÁLAGA",
   },
   it: {
-    eyebrow: "NERJA · COSTA DEL SOL",
+    eyebrow: "NERJA · COSTA DEL SOLE",
     titleTop: "Ci sono luoghi",
     titleBottom: "da vivere",
     titleAccent: "senza fretta.",
@@ -73,7 +74,7 @@ const translations = {
     location: "NERJA · MÁLAGA",
   },
   pt: {
-    eyebrow: "NERJA · COSTA DEL SOL",
+    eyebrow: "NERJA · COSTA DO SOL",
     titleTop: "Há lugares",
     titleBottom: "para viver",
     titleAccent: "sem pressa.",
@@ -84,7 +85,7 @@ const translations = {
     location: "NERJA · MÁLAGA",
   },
   nl: {
-    eyebrow: "NERJA · COSTA DEL SOL",
+    eyebrow: "NERJA · ZONNEKUST",
     titleTop: "Sommige plekken",
     titleBottom: "beleef je",
     titleAccent: "zonder haast.",
@@ -94,13 +95,26 @@ const translations = {
     apartment: "Maak kennis met Casa Rocío",
     location: "NERJA · MÁLAGA",
   },
+  pl: {
+    eyebrow: "NERJA · SŁONECZNE WYBRZEŻE",
+    titleTop: "Są miejsca, które",
+    titleBottom: "najlepiej odkrywać",
+    titleAccent: "bez pośpiechu.",
+    description:
+      "Plaże otoczone klifami, uliczki zachęcające do spacerów i Morze Śródziemne, które sprawia, że chce się zostać dłużej. Odkryj okolice Casa Rocío.",
+    discover: "Odkryj Nerję",
+    apartment: "Poznaj Casa Rocío",
+    location: "NERJA · MALAGA",
+  },
 } as const;
 
 type SupportedLocale = keyof typeof translations;
 
 interface DiscoverNerjaHeroProps {
-  /** Ruta de la fotografía dentro de /public. */
+  /** Fotografía panorámica para escritorio (desde 1024 px). */
   imageSrc?: string;
+  /** Fotografía vertical para móvil y tablet (menos de 1024 px). */
+  mobileImageSrc?: string;
   /** Ancla de la siguiente sección de la página. */
   discoverHref?: string;
   /** Ruta a la página «Apartamento»; se genera con el idioma actual por defecto. */
@@ -126,13 +140,37 @@ function ArrowUpRight() {
 }
 
 export default function DiscoverNerjaHero({
-  imageSrc = "/images/home/nerja.webp",
+  imageSrc = "/images/nerja/nerja-costa.webp",
+  mobileImageSrc = "/images/nerja/columnas-valcon.webp",
   discoverHref = "#lugares",
   apartmentHref,
 }: DiscoverNerjaHeroProps) {
   const currentLocale = useLocale();
-  const locale = currentLocale.split("-")[0] as SupportedLocale;
-  const t = translations[locale] ?? translations.es;
+  const language = currentLocale.split("-")[0].toLowerCase();
+  const locale: SupportedLocale =
+    language in translations ? (language as SupportedLocale) : "es";
+  const t = translations[locale];
+
+  // <picture> permite descargar solo la imagen adecuada al dispositivo.
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    src: imageSrc,
+    alt: "",
+    width: 1920,
+    height: 1080,
+    sizes: "100vw",
+  });
+
+  const { props: mobileImageProps } = getImageProps({
+    src: mobileImageSrc,
+    alt: "",
+    width: 900,
+    height: 1200,
+    sizes: "100vw",
+    loading: "eager",
+    fetchPriority: "high",
+  });
   const apartmentUrl = apartmentHref ?? `/${currentLocale}/apartamento`;
 
   return (
@@ -141,24 +179,24 @@ export default function DiscoverNerjaHero({
       aria-labelledby="discover-nerja-title"
       className="relative isolate flex min-h-svh w-full items-center overflow-hidden bg-[#17382F]"
     >
-      {/* Fotografía de fondo a ancho completo. */}
-      <Image
-        src={imageSrc}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="z-0 object-cover object-[58%_center] lg:object-center"
-      />
+      {/* Fotos optimizadas: costa en escritorio y columnas en móvil/tablet. */}
+      <picture className="absolute inset-0 z-0 block h-full w-full overflow-hidden">
+        <source
+          media="(min-width: 1024px)"
+          srcSet={desktopSrcSet}
+          sizes="100vw"
+        />
+        <img
+          {...mobileImageProps}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-center lg:object-center"
+        />
+      </picture>
 
-      {/* Degradado oscuro a la izquierda, con la imagen visible a la derecha. */}
+      {/* Una sola capa lateral: contraste a la izquierda sin tapar la foto entera. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-linear-to-r from-[#0B2923]/95 via-[#0B2923]/75 via-45% to-[#0B2923]/10"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-[#0B2923]/30 via-transparent to-[#0B2923]/15"
+        className="pointer-events-none absolute inset-0 z-10 bg-linear-to-r from-[#0B2923]/75 via-[#0B2923]/40 to-[#0B2923]/15 lg:from-[#0B2923]/78 lg:via-[#0B2923]/24 lg:to-transparent"
       />
 
       <div className="relative z-20 mx-auto flex w-full max-w-450 flex-1 items-center px-5 py-24 sm:px-9 sm:py-28 lg:px-20 lg:py-24 2xl:px-24">
@@ -170,7 +208,7 @@ export default function DiscoverNerjaHero({
 
           <h1
             id="discover-nerja-title"
-            className="max-w-230 font-serif text-[clamp(3rem,6.4vw,7.1rem)] leading-[1.04] font-normal tracking-[-0.055em] text-[#FAF7EF]"
+            className="max-w-230 font-serif text-[clamp(3rem,6.4vw,7.1rem)] leading-[1.04] font-normal tracking-[-0.055em] text-[#FAF7EF] [text-shadow:0_2px_16px_rgba(0,0,0,0.22)]"
           >
             <span className="block">{t.titleTop}</span>
             <span className="block">
@@ -179,7 +217,7 @@ export default function DiscoverNerjaHero({
             </span>
           </h1>
 
-          <p className="mt-8 max-w-170 text-[15px] leading-[1.85] text-[#FAF7EF]/95 sm:mt-10 sm:text-lg lg:max-w-160 lg:text-[19px]">
+          <p className="mt-8 max-w-170 text-[15px] leading-[1.85] text-[#FAF7EF]/95 [text-shadow:0_1px_9px_rgba(0,0,0,0.20)] sm:mt-10 sm:text-lg lg:max-w-160 lg:text-[19px]">
             {t.description}
           </p>
 

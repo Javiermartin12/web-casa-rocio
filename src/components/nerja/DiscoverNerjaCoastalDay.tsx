@@ -9,10 +9,25 @@ import { useLocale } from "next-intl";
  * Sección editorial: texto y tres ideas a la izquierda; fotografía a la
  * derecha con un titular superpuesto.
  *
- * Tailwind CSS 4. Las clases de espaciado y tamaño usan la escala nativa;
- * los valores arbitrarios se reservan a colores y tipografía fluida.
+ * Incluye los ocho idiomas y utiliza una fotografía real de Nerja.
  * No requiere modificar los archivos messages/*.json.
  */
+
+type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
+
+type ExperienceCopy = { title: string; description: string };
+
+type CoastalDayCopy = {
+  eyebrow: string;
+  titleLead: string;
+  titleAccent: string;
+  description: string;
+  experiences: [ExperienceCopy, ExperienceCopy, ExperienceCopy];
+  imageLabel: string;
+  imageTitleLead: string;
+  imageTitleAccent: string;
+  imageAlt: string;
+};
 
 const translations = {
   es: {
@@ -24,21 +39,25 @@ const translations = {
     experiences: [
       {
         title: "Junto al mar",
-        description: "Pasear, descansar o buscar una cala en la que pasar la tarde.",
+        description:
+          "Pasear, descansar o buscar una cala en la que pasar la tarde.",
       },
       {
         title: "A la mesa",
-        description: "Probar espetos, pescaíto frito y otros sabores de la costa malagueña.",
+        description:
+          "Probar espetos, pescaíto frito y otros sabores de la costa malagueña.",
       },
       {
         title: "Sin reloj",
-        description: "Volver al centro para disfrutar del ambiente de sus calles y terrazas.",
+        description:
+          "Volver al centro para disfrutar del ambiente de sus calles y terrazas.",
       },
     ],
     imageLabel: "COSTA DEL SOL · NERJA",
     imageTitleLead: "Mar, luz y",
     imageTitleAccent: "calma.",
-    imageAlt: "Paisaje de Nerja y su entorno junto al mar Mediterráneo",
+    imageAlt:
+      "Arcos blancos del Balcón de Europa de Nerja con el mar Mediterráneo al fondo",
   },
   en: {
     eyebrow: "03 — BEACHES, WALKS & LOCAL FLAVOURS",
@@ -49,21 +68,25 @@ const translations = {
     experiences: [
       {
         title: "By the sea",
-        description: "Take a walk, unwind or find a cove to spend the afternoon.",
+        description:
+          "Take a walk, unwind or find a cove to spend the afternoon.",
       },
       {
         title: "At the table",
-        description: "Try grilled sardine skewers, fried fish and other Málaga coast specialities.",
+        description:
+          "Try grilled sardine skewers, fried fish and other Málaga coast specialities.",
       },
       {
         title: "Take your time",
-        description: "Head back into town and enjoy its streets, cafés and terraces.",
+        description:
+          "Head back into town and enjoy its streets, cafés and terraces.",
       },
     ],
-    imageLabel: "COSTA DEL SOL · NERJA",
+    imageLabel: "SUNSHINE COAST · NERJA",
     imageTitleLead: "Sea, light and",
     imageTitleAccent: "calm.",
-    imageAlt: "Coastal scenery around Nerja on the Mediterranean Sea",
+    imageAlt:
+      "White arches at Nerja’s Balcón de Europa overlooking the Mediterranean Sea",
   },
   fr: {
     eyebrow: "03 — PLAGES, BALADES ET SAVEURS",
@@ -74,21 +97,25 @@ const translations = {
     experiences: [
       {
         title: "Au bord de l’eau",
-        description: "Se promener, se détendre ou trouver une crique où passer l’après-midi.",
+        description:
+          "Se promener, se détendre ou trouver une crique où passer l’après-midi.",
       },
       {
         title: "À table",
-        description: "Goûter aux brochettes de sardines, au poisson frit et aux saveurs du littoral de Málaga.",
+        description:
+          "Goûter aux brochettes de sardines, au poisson frit et aux saveurs du littoral de Málaga.",
       },
       {
         title: "Prendre son temps",
-        description: "Revenir au centre pour profiter de ses rues et de ses terrasses.",
+        description:
+          "Revenir au centre pour profiter de ses rues et de ses terrasses.",
       },
     ],
-    imageLabel: "COSTA DEL SOL · NERJA",
+    imageLabel: "CÔTE DU SOLEIL · NERJA",
     imageTitleLead: "Mer, lumière et",
     imageTitleAccent: "sérénité.",
-    imageAlt: "Paysage côtier de Nerja au bord de la Méditerranée",
+    imageAlt:
+      "Arches blanches du Balcón de Europa de Nerja avec vue sur la Méditerranée",
   },
   de: {
     eyebrow: "03 — STRÄNDE, SPAZIERGÄNGE UND GENUSS",
@@ -99,21 +126,25 @@ const translations = {
     experiences: [
       {
         title: "Am Meer",
-        description: "Spazieren gehen, entspannen oder eine kleine Bucht für den Nachmittag finden.",
+        description:
+          "Spazieren gehen, entspannen oder eine kleine Bucht für den Nachmittag finden.",
       },
       {
         title: "Kulinarisch genießen",
-        description: "Gegrillte Sardinenspieße, frittierten Fisch und weitere Spezialitäten der Küste probieren.",
+        description:
+          "Gegrillte Sardinenspieße, frittierten Fisch und weitere Spezialitäten der Küste probieren.",
       },
       {
         title: "Ohne Zeitdruck",
-        description: "Zurück in den Ortskern gehen und das Leben in den Gassen und auf den Terrassen genießen.",
+        description:
+          "Zurück in den Ortskern gehen und das Leben in den Gassen und auf den Terrassen genießen.",
       },
     ],
-    imageLabel: "COSTA DEL SOL · NERJA",
+    imageLabel: "SONNENKÜSTE · NERJA",
     imageTitleLead: "Meer, Licht und",
     imageTitleAccent: "Ruhe.",
-    imageAlt: "Küstenlandschaft von Nerja am Mittelmeer",
+    imageAlt:
+      "Weiße Bögen am Balcón de Europa in Nerja mit Blick auf das Mittelmeer",
   },
   it: {
     eyebrow: "03 — SPIAGGE, PASSEGGIATE E SAPORI",
@@ -124,21 +155,25 @@ const translations = {
     experiences: [
       {
         title: "In riva al mare",
-        description: "Passeggiare, rilassarsi o trovare una caletta dove trascorrere il pomeriggio.",
+        description:
+          "Passeggiare, rilassarsi o trovare una caletta dove trascorrere il pomeriggio.",
       },
       {
         title: "A tavola",
-        description: "Assaggiare sardine alla griglia, pesce fritto e altre specialità della costa di Málaga.",
+        description:
+          "Assaggiare sardine alla griglia, pesce fritto e altre specialità della costa di Málaga.",
       },
       {
         title: "Senza fretta",
-        description: "Tornare in centro e godersi le strade e i tavolini all’aperto.",
+        description:
+          "Tornare in centro e godersi le strade e i tavolini all’aperto.",
       },
     ],
-    imageLabel: "COSTA DEL SOL · NERJA",
+    imageLabel: "COSTA DEL SOLE · NERJA",
     imageTitleLead: "Mare, luce e",
     imageTitleAccent: "calma.",
-    imageAlt: "Paesaggio costiero di Nerja sul Mediterraneo",
+    imageAlt:
+      "Archi bianchi del Balcón de Europa di Nerja con vista sul Mediterraneo",
   },
   pt: {
     eyebrow: "03 — PRAIAS, PASSEIOS E SABORES",
@@ -149,21 +184,25 @@ const translations = {
     experiences: [
       {
         title: "Junto ao mar",
-        description: "Passear, descansar ou encontrar uma enseada para passar a tarde.",
+        description:
+          "Passear, descansar ou encontrar uma enseada para passar a tarde.",
       },
       {
         title: "À mesa",
-        description: "Provar espetadas de sardinha, peixe frito e outros sabores da costa de Málaga.",
+        description:
+          "Provar espetadas de sardinha, peixe frito e outros sabores da costa de Málaga.",
       },
       {
         title: "Sem pressas",
-        description: "Regressar ao centro para desfrutar das ruas e esplanadas.",
+        description:
+          "Regressar ao centro para desfrutar das ruas e esplanadas.",
       },
     ],
-    imageLabel: "COSTA DEL SOL · NERJA",
+    imageLabel: "COSTA DO SOL · NERJA",
     imageTitleLead: "Mar, luz e",
     imageTitleAccent: "calma.",
-    imageAlt: "Paisagem costeira de Nerja junto ao Mediterrâneo",
+    imageAlt:
+      "Arcos brancos do Balcón de Europa de Nerja com vista para o Mediterrâneo",
   },
   nl: {
     eyebrow: "03 — STRANDEN, WANDELEN EN GENIETEN",
@@ -174,30 +213,60 @@ const translations = {
     experiences: [
       {
         title: "Aan zee",
-        description: "Wandelen, ontspannen of een baaitje zoeken om de middag door te brengen.",
+        description:
+          "Wandelen, ontspannen of een baaitje zoeken om de middag door te brengen.",
       },
       {
         title: "Aan tafel",
-        description: "Gegrilde sardines, gebakken vis en andere specialiteiten van de kust van Málaga proeven.",
+        description:
+          "Gegrilde sardines, gebakken vis en andere specialiteiten van de kust van Málaga proeven.",
       },
       {
         title: "Zonder haast",
-        description: "Terug naar het centrum om van de straatjes en terrassen te genieten.",
+        description:
+          "Terug naar het centrum om van de straatjes en terrassen te genieten.",
       },
     ],
-    imageLabel: "COSTA DEL SOL · NERJA",
+    imageLabel: "ZONNEKUST · NERJA",
     imageTitleLead: "Zee, licht en",
     imageTitleAccent: "rust.",
-    imageAlt: "Kustlandschap van Nerja aan de Middellandse Zee",
+    imageAlt:
+      "Witte bogen bij het Balcón de Europa in Nerja met uitzicht op de Middellandse Zee",
   },
-} as const;
-
-type SupportedLocale = keyof typeof translations;
+  pl: {
+    eyebrow: "03 — PLAŻE, SPACERY I SMAKI",
+    titleLead: "Dzień nad morzem smakuje",
+    titleAccent: "inaczej.",
+    description:
+      "W Nerji spacer po centrum można połączyć z wypoczynkiem na plaży otoczonej klifami. Potem warto spróbować potraw rybnych, które są częścią lokalnej tradycji kulinarnej.",
+    experiences: [
+      {
+        title: "Nad morzem",
+        description:
+          "Spaceruj, odpocznij lub znajdź zatoczkę, w której spędzisz popołudnie.",
+      },
+      {
+        title: "Przy stole",
+        description:
+          "Spróbuj sardynek z grilla, smażonych ryb i innych specjałów wybrzeża Malagi.",
+      },
+      {
+        title: "Bez pośpiechu",
+        description:
+          "Wróć do centrum, aby poczuć atmosferę jego uliczek i tarasów.",
+      },
+    ],
+    imageLabel: "SŁONECZNE WYBRZEŻE · NERJA",
+    imageTitleLead: "Morze, światło i",
+    imageTitleAccent: "spokój.",
+    imageAlt:
+      "Białe łuki na Balcón de Europa w Nerji z widokiem na Morze Śródziemne",
+  },
+} satisfies Record<SupportedLocale, CoastalDayCopy>;
 
 interface DiscoverNerjaCoastalDayProps {
   /**
-   * Ruta desde /public. Usa una fotografía de Nerja que tenga encuadre vertical.
-   * Puedes reutilizar la foto del Balcón de Europa de DiscoverNerjaPlaces.
+   * Ruta desde /public. Por defecto utiliza la foto vertical del Balcón de Europa.
    */
   imageSrc?: string;
   /** Permite describir con precisión una fotografía distinta a la predeterminada. */
@@ -205,12 +274,16 @@ interface DiscoverNerjaCoastalDayProps {
 }
 
 export default function DiscoverNerjaCoastalDay({
-  imageSrc = "/images/home/nerja.webp",
+  imageSrc = "/images/nerja/nerja-foto-02.webp",
   imageAlt,
 }: DiscoverNerjaCoastalDayProps) {
   const currentLocale = useLocale();
-  const locale = currentLocale.split("-")[0] as SupportedLocale;
-  const t = translations[locale] ?? translations.es;
+  const requestedLocale = currentLocale.split("-")[0].toLowerCase();
+  const locale: SupportedLocale =
+    requestedLocale in translations
+      ? (requestedLocale as SupportedLocale)
+      : "es";
+  const t = translations[locale];
 
   return (
     <section
@@ -261,11 +334,11 @@ export default function DiscoverNerjaCoastalDay({
             alt={imageAlt ?? t.imageAlt}
             fill
             sizes="(max-width: 1023px) 100vw, (max-width: 1600px) 43vw, 760px"
-            className="object-cover object-center"
+            className="object-cover object-[center_45%]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#142E27]/95 via-[#142E27]/30 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#142E27]/75 via-[#142E27]/15 to-transparent"
           />
 
           <div className="absolute inset-x-0 bottom-0 z-10 p-7 sm:p-10 lg:p-12">

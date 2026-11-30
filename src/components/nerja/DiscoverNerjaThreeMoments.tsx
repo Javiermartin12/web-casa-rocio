@@ -166,13 +166,35 @@ const translations = {
       },
     ],
   },
+  pl: {
+    eyebrow: "04 — PLAN BEZ POŚPIECHU",
+    titleLead: "Trzy chwile, które warto",
+    titleAccent: "zapamiętać.",
+    moments: [
+      {
+        title: "Poranny spacer",
+        description:
+          "Przespaceruj się w okolicach Balcón de Europa, odkryj uliczki centrum i zatrzymaj się przy punktach widokowych.",
+      },
+      {
+        title: "Popołudnie nad morzem",
+        description:
+          "Wybierz jedną z plaż w centrum Nerji lub odkryj malownicze wybrzeże w okolicach Maro.",
+      },
+      {
+        title: "Kolacja bez pośpiechu",
+        description:
+          "Spróbuj lokalnych specjałów, a potem wróć do apartamentu i spokojnie zakończ dzień.",
+      },
+    ],
+  },
 } as const;
 
 type SupportedLocale = keyof typeof translations;
 
 export default function DiscoverNerjaThreeMoments() {
   const currentLocale = useLocale();
-  const locale = currentLocale.split("-")[0] as SupportedLocale;
+  const locale = currentLocale.split("-")[0].toLowerCase() as SupportedLocale;
   const t = translations[locale] ?? translations.es;
 
   return (

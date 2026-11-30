@@ -10,7 +10,28 @@ import { useLocale } from "next-intl";
  * Diseñado para Tailwind CSS 4 y el estilo editorial de Casa Rocío.
  */
 
-const translations = {
+type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
+
+type ServiceText = {
+  type: string;
+  title: string;
+  description: string;
+  address: string;
+};
+
+type UsefulLinksText = {
+  eyebrow: string;
+  titleLead: string;
+  titleAccent: string;
+  introduction: string;
+  officialSite: string;
+  directions: string;
+  tourismOffice: string;
+  notice: string;
+  items: [ServiceText, ServiceText, ServiceText];
+};
+
+const translations: Record<SupportedLocale, UsefulLinksText> = {
   es: {
     eyebrow: "06 — INFORMACIÓN PRÁCTICA",
     titleLead: "Todo lo útil,",
@@ -20,7 +41,8 @@ const translations = {
     officialSite: "Web oficial",
     directions: "Cómo llegar",
     tourismOffice: "Oficina de Turismo de Nerja",
-    notice: "Los horarios, servicios y tarifas pueden cambiar. Comprueba la información en los enlaces oficiales antes de visitar cada lugar.",
+    notice:
+      "Los horarios, servicios y tarifas pueden cambiar. Comprueba la información en los enlaces oficiales antes de visitar cada lugar.",
     items: [
       {
         type: "SERVICIOS MUNICIPALES",
@@ -54,7 +76,8 @@ const translations = {
     officialSite: "Official website",
     directions: "Get directions",
     tourismOffice: "Nerja Tourist Office",
-    notice: "Opening hours, services and prices may change. Check the official websites before visiting.",
+    notice:
+      "Opening hours, services and prices may change. Check the official websites before visiting.",
     items: [
       {
         type: "LOCAL SERVICES",
@@ -88,7 +111,8 @@ const translations = {
     officialSite: "Site officiel",
     directions: "Itinéraire",
     tourismOffice: "Office de tourisme de Nerja",
-    notice: "Les horaires, services et tarifs peuvent évoluer. Consultez les sites officiels avant votre visite.",
+    notice:
+      "Les horaires, services et tarifs peuvent évoluer. Consultez les sites officiels avant votre visite.",
     items: [
       {
         type: "SERVICES MUNICIPAUX",
@@ -122,7 +146,8 @@ const translations = {
     officialSite: "Offizielle Website",
     directions: "Route anzeigen",
     tourismOffice: "Touristeninformation Nerja",
-    notice: "Öffnungszeiten, Angebote und Preise können sich ändern. Bitte informiere dich vor dem Besuch auf den offiziellen Websites.",
+    notice:
+      "Öffnungszeiten, Angebote und Preise können sich ändern. Bitte informiere dich vor dem Besuch auf den offiziellen Websites.",
     items: [
       {
         type: "STÄDTISCHE DIENSTE",
@@ -156,7 +181,8 @@ const translations = {
     officialSite: "Sito ufficiale",
     directions: "Come arrivare",
     tourismOffice: "Ufficio turistico di Nerja",
-    notice: "Orari, servizi e tariffe possono variare. Consulta i siti ufficiali prima della visita.",
+    notice:
+      "Orari, servizi e tariffe possono variare. Consulta i siti ufficiali prima della visita.",
     items: [
       {
         type: "SERVIZI COMUNALI",
@@ -190,7 +216,8 @@ const translations = {
     officialSite: "Site oficial",
     directions: "Como chegar",
     tourismOffice: "Posto de Turismo de Nerja",
-    notice: "Os horários, serviços e preços podem mudar. Consulte os sites oficiais antes da visita.",
+    notice:
+      "Os horários, serviços e preços podem mudar. Consulte os sites oficiais antes da visita.",
     items: [
       {
         type: "SERVIÇOS MUNICIPAIS",
@@ -224,7 +251,8 @@ const translations = {
     officialSite: "Officiële website",
     directions: "Route bekijken",
     tourismOffice: "Toeristenbureau Nerja",
-    notice: "Openingstijden, diensten en tarieven kunnen veranderen. Controleer voor je bezoek de officiële websites.",
+    notice:
+      "Openingstijden, diensten en tarieven kunnen veranderen. Controleer voor je bezoek de officiële websites.",
     items: [
       {
         type: "GEMEENTELIJKE DIENSTEN",
@@ -249,9 +277,42 @@ const translations = {
       },
     ],
   },
-} as const;
-
-type SupportedLocale = keyof typeof translations;
+  pl: {
+    eyebrow: "06 — INFORMACJE PRAKTYCZNE",
+    titleLead: "Przydatne informacje,",
+    titleAccent: "zawsze pod ręką.",
+    introduction:
+      "Oficjalne adresy i przydatne linki, które ułatwią zaplanowanie zwiedzania i poruszanie się po okolicy.",
+    officialSite: "Oficjalna strona",
+    directions: "Jak dojechać",
+    tourismOffice: "Informacja turystyczna w Nerji",
+    notice:
+      "Godziny otwarcia, dostępne usługi i ceny mogą się zmieniać. Przed wizytą sprawdź aktualne informacje na oficjalnych stronach.",
+    items: [
+      {
+        type: "USŁUGI MIEJSKIE",
+        title: "Urząd Miasta Nerja",
+        description:
+          "Urząd znajduje się przy Balcón de Europa. Na parterze mieści się również miejski punkt informacji turystycznej, w którym można otrzymać mapy oraz informacje o wydarzeniach i atrakcjach.",
+        address: "Calle Carmen, 1 · Nerja",
+      },
+      {
+        type: "ZWIEDZANIE I BILETY",
+        title: "Jaskinia Nerja",
+        description:
+          "Sprawdź godziny otwarcia, możliwości zwiedzania i dostępność biletów. Dzięki temu łatwiej zaplanujesz wizytę przed wyjazdem do Maro.",
+        address: "Carretera de Maro, s/n · Maro (Nerja)",
+      },
+      {
+        type: "W OKOLICY",
+        title: "Informacja turystyczna we Frigilianie",
+        description:
+          "Jeśli wybierasz się do Frigiliany, lokalny punkt informacji turystycznej pomoże Ci poznać zabytkowe centrum, trasy spacerowe i wydarzenia w miejscowości.",
+        address: "Cuesta del Apero · Frigiliana",
+      },
+    ],
+  },
+};
 
 const services = [
   {
@@ -273,7 +334,17 @@ const services = [
 
 function ArrowUpRight() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M7 17 17 7M7 7h10v10" />
     </svg>
   );
@@ -281,7 +352,17 @@ function ArrowUpRight() {
 
 function Pin() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width="19"
+      height="19"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
       <circle cx="12" cy="10" r="2.5" />
     </svg>
@@ -289,8 +370,10 @@ function Pin() {
 }
 
 export default function DiscoverNerjaUsefulLinks() {
-  const locale = useLocale().split("-")[0] as SupportedLocale;
-  const t = translations[locale] ?? translations.es;
+  const rawLocale = useLocale().split("-")[0].toLowerCase();
+  const locale: SupportedLocale =
+    rawLocale in translations ? (rawLocale as SupportedLocale) : "es";
+  const t = translations[locale];
 
   return (
     <section
@@ -330,7 +413,10 @@ export default function DiscoverNerjaUsefulLinks() {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A66E51]">
                     {item.type}
                   </p>
-                  <span className="font-serif text-2xl text-[#B77B61]" aria-hidden="true">
+                  <span
+                    className="font-serif text-2xl text-[#B77B61]"
+                    aria-hidden="true"
+                  >
                     {String(index + 1).padStart(2, "0")} /
                   </span>
                 </div>

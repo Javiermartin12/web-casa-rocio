@@ -191,7 +191,7 @@ function ArrowRight() {
 export default function ApartmentHero({
   availabilityHref,
   galleryHref = "#galeria",
-  mainImageSrc = "/images/home/salon.webp",
+  mainImageSrc = "/images/apartment/Salon/Salon.webp",
 }: ApartmentHeroProps) {
   const currentLocale = useLocale();
   const language = currentLocale.split("-")[0].toLowerCase();
@@ -206,24 +206,36 @@ export default function ApartmentHero({
       aria-labelledby="apartment-hero-title"
       className="group relative isolate flex min-h-165 w-full items-center overflow-hidden bg-[#19372F] text-[#FFF9EF] sm:min-h-180 lg:min-h-185 2xl:min-h-195"
     >
-      {/* Imagen del salón a ancho completo, sin fotografía secundaria superpuesta. */}
-      <Image
-        src={mainImageSrc}
-        alt={t.mainPhotoAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-[58%_center] sm:object-center transition-transform duration-1000 ease-out motion-reduce:transition-none lg:group-hover:scale-[1.015]"
-      />
+      {/* La imagen frontal se aleja un 5 % en móvil para mostrar algo más del salón.
+          Una copia difuminada solo rellena las estrechas franjas que deja el ajuste,
+          evitando bandas vacías sin modificar la composición del Hero. */}
+      <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
+        <Image
+          src={mainImageSrc}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="object-cover object-[58%_center] blur-sm sm:hidden"
+        />
+        <Image
+          src={mainImageSrc}
+          alt={t.mainPhotoAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[58%_center] scale-95 transition-transform duration-700 ease-out sm:scale-100 sm:object-center motion-reduce:transition-none"
+        />
+      </div>
 
-      {/* Contraste adaptado a móvil, dejando la foto más visible en escritorio. */}
+      {/* Oscurecimiento concentrado a la izquierda; sin filtro intenso en toda la foto. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#092B29]/90 via-[#123430]/75 to-[#102A26]/45 lg:from-[#092B29]/95 lg:via-[#123430]/70 lg:to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#092B29]/80 via-[#123430]/35 to-transparent lg:from-[#092B29]/75 lg:via-[#123430]/25"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-[#092B29]/80 via-transparent to-[#092B29]/15"
+        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-[#092B29]/35 via-transparent to-[#092B29]/5"
       />
 
       <div className="relative mx-auto flex w-full max-w-400 items-center px-6 py-18 sm:px-10 sm:py-20 lg:px-16 lg:py-24 2xl:px-20">

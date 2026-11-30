@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -26,6 +27,22 @@ const languages: {
   { code: "pl", name: "Polski", flag: "🇵🇱" },
   { code: "pt", name: "Português", flag: "🇵🇹" },
 ];
+
+/* =========================================================
+   UBICACIÓN — TEXTO DEL PANEL FOTOGRÁFICO DEL MENÚ
+   Nerja permanece sin traducir. El litoral se adapta al idioma.
+========================================================= */
+
+const menuCoastline: Record<Locale, string> = {
+  es: "NERJA · COSTA DEL SOL",
+  en: "NERJA · SUNSHINE COAST",
+  fr: "NERJA · CÔTE DU SOLEIL",
+  de: "NERJA · SONNENKÜSTE",
+  it: "NERJA · COSTA DEL SOLE",
+  pt: "NERJA · COSTA DO SOL",
+  nl: "NERJA · ZONNEKUST",
+  pl: "NERJA · SŁONECZNE WYBRZEŻE",
+};
 
 /* =========================================================
    CONFIGURACIÓN DEL SCROLL
@@ -131,7 +148,6 @@ export default function Header() {
     apartment: nav("apartment"),
     nerja: nav("nerja"),
     availability: nav("availability"),
-    contact: nav("contact"),
 
     eyebrow: header("eyebrow"),
     openMenu: header("openMenu"),
@@ -155,22 +171,17 @@ export default function Header() {
     {
       title: t.apartment,
       href: "/apartamento" as const,
-      active: false,
+      active: pathname === "/apartamento",
     },
     {
       title: t.nerja,
       href: "/nerja" as const,
-      active: false,
+      active: pathname === "/nerja",
     },
     {
       title: t.availability,
       href: "/disponibilidad" as const,
       active: pathname === "/disponibilidad",
-    },
-    {
-      title: t.contact,
-      href: "/contacto" as const,
-      active: pathname === "/contacto",
     },
   ];
 
@@ -442,7 +453,7 @@ export default function Header() {
             lg:flex xl:gap-2
           "
         >
-          {items.slice(0, 4).map((item) => (
+          {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -765,76 +776,42 @@ export default function Header() {
               BLOQUE INFORMATIVO TABLET
           ================================================= */}
 
-          <aside
-            className="
-              relative hidden min-h-85
-              overflow-hidden rounded-[28px]
-              bg-pine p-8 text-background
-              md:flex md:flex-col
-              md:justify-between
-            "
-          >
-            <div
-              aria-hidden="true"
-              className="
-                pointer-events-none absolute
-                -right-16 -top-16
-                size-52 rounded-full
-                border border-white/15
-              "
+          <aside className="relative hidden min-h-85 overflow-hidden rounded-[28px] bg-pine p-8 text-[#FFF9EF] md:flex md:flex-col md:justify-between">
+            {/* Fotografía real de Nerja, conservada en public/images/nerja. */}
+            <Image
+              src="/images/nerja/columnas-valcon.jpg"
+              alt=""
+              fill
+              sizes="(max-width: 1023px) 42vw, 430px"
+              loading="lazy"
+              className="object-cover object-center"
             />
 
+            {/* Contraste suficiente para los textos del panel. */}
             <div
               aria-hidden="true"
-              className="
-                pointer-events-none absolute
-                -bottom-24 -right-6
-                size-64 rounded-full
-                border border-white/15
-              "
+              className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#0B2C27]/75 via-[#10382F]/60 to-[#092820]/90"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-inset ring-white/15"
             />
 
-            <p
-              className="
-                relative text-[11px]
-                font-semibold uppercase
-                tracking-[0.19em]
-                text-[#C9D9D2]
-              "
-            >
-              NERJA · COSTA DEL SOL
+            <p className="relative z-10 text-[11px] font-semibold uppercase tracking-[0.19em] text-[#F0E7D7]">
+              {menuCoastline[currentLocale] ?? menuCoastline.es}
             </p>
 
-            <div className="relative">
-              <h3
-                className="
-                  max-w-sm font-serif
-                  text-[clamp(2.4rem,4vw,4rem)]
-                  leading-[1.04]
-                  tracking-[-0.04em]
-                "
-              >
+            <div className="relative z-10">
+              <h3 className="max-w-sm font-serif text-[clamp(2.4rem,4vw,4rem)] leading-[1.04] tracking-[-0.04em] [text-shadow:0_2px_12px_rgba(0,0,0,0.3)]">
                 {t.menuTitle}
               </h3>
 
-              <p
-                className="
-                  mt-5 max-w-sm
-                  text-[14px] leading-7
-                  text-[#D5DDD7]
-                "
-              >
+              <p className="mt-5 max-w-sm text-[14px] leading-7 text-[#F4F0E8] [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]">
                 {t.menuDescription}
               </p>
             </div>
 
-            <span
-              className="
-                relative text-xs
-                tracking-[0.12em]
-                text-[#D5DDD7]
-              "
-            >
+            <span className="relative z-10 text-xs tracking-[0.12em] text-[#F0E7D7]">
               CASA ROCÍO — NERJA
             </span>
           </aside>

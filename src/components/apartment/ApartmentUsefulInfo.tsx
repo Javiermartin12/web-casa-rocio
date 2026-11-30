@@ -554,8 +554,7 @@ export default function ApartmentUsefulInfo({
   // Las rutas pueden ajustarse desde la página si son diferentes en tu proyecto.
   const availabilityUrl =
     availabilityHref ?? `/${currentLocale}/disponibilidad`;
-  const enquiryUrl =
-    enquiryHref ?? `/${currentLocale}/disponibilidad#formulario-disponibilidad`;
+  const enquiryUrl = enquiryHref ?? `/${currentLocale}/disponibilidad`;
 
   return (
     <section

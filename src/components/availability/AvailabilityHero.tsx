@@ -8,8 +8,22 @@ import { useLocale } from "next-intl";
  * Cabecera editorial con un calendario ILUSTRATIVO (no muestra fechas reales).
  * El calendario de disponibilidad y el formulario deben ir en el siguiente bloque.
  * Tailwind CSS 4: medidas y espaciados con clases canónicas.
- * Traducciones incluidas para los siete idiomas de la web.
+ * Traducciones incluidas para los ocho idiomas de la web.
  */
+
+type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
+
+type HeroCopy = {
+  eyebrow: string;
+  titleLead: string;
+  titleAccent: string;
+  description: string;
+  sectionLabel: string;
+  calendarLabel: string;
+  stampTop: string;
+  stampMiddle: string;
+  stampBottom: string;
+};
 
 const translations = {
   es: {
@@ -96,9 +110,19 @@ const translations = {
     stampMiddle: "IN NERJA",
     stampBottom: "CASA ROCÍO",
   },
-} as const;
-
-type SupportedLocale = keyof typeof translations;
+  pl: {
+    eyebrow: "ZAPLANUJ SWÓJ POBYT",
+    titleLead: "Najlepszy plan to",
+    titleAccent: "być tutaj.",
+    description:
+      "Sprawdź orientacyjny kalendarz i napisz nam, kiedy chcesz zatrzymać się w Casa Rocío. Twój pobyt w Nerji zaczyna się od prostego zapytania.",
+    sectionLabel: "01 / DOSTĘPNOŚĆ I REZERWACJE",
+    calendarLabel: "CASA ROCÍO · REZERWACJE",
+    stampTop: "KILKA DNI",
+    stampMiddle: "W NERJI",
+    stampBottom: "CASA ROCÍO",
+  },
+} satisfies Record<SupportedLocale, HeroCopy>;
 
 /** Solo decoración: no implica disponibilidad ni fechas de reserva. */
 const calendarCells = Array.from({ length: 20 }, (_, index) => index);
@@ -156,8 +180,10 @@ function CalendarIllustration({
 
 export default function AvailabilityHero() {
   const currentLocale = useLocale();
-  const locale = currentLocale.split("-")[0] as SupportedLocale;
-  const t = translations[locale] ?? translations.es;
+  const language = currentLocale.split("-")[0].toLowerCase();
+  const locale: SupportedLocale =
+    language in translations ? (language as SupportedLocale) : "es";
+  const t = translations[locale];
 
   return (
     <section

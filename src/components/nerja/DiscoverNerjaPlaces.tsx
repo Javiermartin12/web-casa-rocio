@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useLocale } from "next-intl";
 
 /**
@@ -9,18 +8,17 @@ import { useLocale } from "next-intl";
  * Diseñado para situarse después de DiscoverNerjaIntro.
  * - Cuadrícula 2 × 2 en escritorio; una columna en móvil.
  * - Primera tarjeta fotográfica; las otras tres, editoriales.
- * - Enlaces públicos verificados de turismo y de organismos oficiales.
- * - Traducciones internas para los siete idiomas existentes.
+ * - Enlaces a páginas oficiales específicas de cada destino.
+ * - Traducciones internas completas para los ocho idiomas.
  * - Tailwind CSS 4: utilidades canónicas; valores personalizados solo
  *   para colores de marca y tipografía adaptable.
  *
- * Foto inicial reutilizada de la web:
- *   /public/images/home/nerja.webp
- * Para utilizar una foto específica del Balcón de Europa, colócala en
- * /public/images/nerja/balcon-europa.webp y pasa la prop featuredImageSrc.
+ * Fotografía del Balcón de Europa:
+ *   /public/images/nerja/columnas-valcon.webp
+ * Puedes sustituirla mediante la prop featuredImageSrc.
  */
 
-type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl";
+type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 type PlaceId = "balcon" | "cueva" | "playas" | "maro";
 
 type PlaceCopy = {
@@ -47,7 +45,7 @@ const translations: Record<SupportedLocale, SectionCopy> = {
     titleAccent: "a tu ritmo.",
     summary:
       "Una selección de lugares para conocer Nerja y sus paisajes, sin horarios ni itinerarios cerrados.",
-    imageAlt: "Panorámica de la costa de Nerja",
+    imageAlt: "Arcos del Balcón de Europa con vistas al mar, Nerja",
     newTab: "Se abre en una pestaña nueva",
     places: {
       balcon: {
@@ -86,7 +84,7 @@ const translations: Record<SupportedLocale, SectionCopy> = {
     titleAccent: "at your own pace.",
     summary:
       "A selection of places to discover Nerja and its landscapes, without a fixed schedule or itinerary.",
-    imageAlt: "Panoramic view of the Nerja coastline",
+    imageAlt: "Arches of Balcón de Europa overlooking the sea, Nerja",
     newTab: "Opens in a new tab",
     places: {
       balcon: {
@@ -125,7 +123,7 @@ const translations: Record<SupportedLocale, SectionCopy> = {
     titleAccent: "à votre rythme.",
     summary:
       "Quelques lieux à découvrir pour apprécier Nerja et ses paysages, sans horaires ni itinéraire imposés.",
-    imageAlt: "Vue panoramique du littoral de Nerja",
+    imageAlt: "Arcades du Balcón de Europa avec vue sur la mer, Nerja",
     newTab: "S’ouvre dans un nouvel onglet",
     places: {
       balcon: {
@@ -164,7 +162,7 @@ const translations: Record<SupportedLocale, SectionCopy> = {
     titleAccent: "in deinem Tempo.",
     summary:
       "Ausgewählte Orte, um Nerja und seine Landschaften zu entdecken – ganz ohne festen Zeitplan.",
-    imageAlt: "Panoramablick auf die Küste von Nerja",
+    imageAlt: "Bögen des Balcón de Europa mit Meerblick, Nerja",
     newTab: "Öffnet sich in einem neuen Tab",
     places: {
       balcon: {
@@ -203,7 +201,7 @@ const translations: Record<SupportedLocale, SectionCopy> = {
     titleAccent: "con i tuoi tempi.",
     summary:
       "Una selezione di luoghi per conoscere Nerja e i suoi paesaggi, senza orari né itinerari prestabiliti.",
-    imageAlt: "Panorama della costa di Nerja",
+    imageAlt: "Archi del Balcón de Europa con vista sul mare, Nerja",
     newTab: "Si apre in una nuova scheda",
     places: {
       balcon: {
@@ -242,7 +240,7 @@ const translations: Record<SupportedLocale, SectionCopy> = {
     titleAccent: "ao seu ritmo.",
     summary:
       "Uma seleção de lugares para descobrir Nerja e as suas paisagens, sem horários nem itinerários rígidos.",
-    imageAlt: "Vista panorâmica da costa de Nerja",
+    imageAlt: "Arcos do Balcón de Europa com vista para o mar, Nerja",
     newTab: "Abre num novo separador",
     places: {
       balcon: {
@@ -281,7 +279,7 @@ const translations: Record<SupportedLocale, SectionCopy> = {
     titleAccent: "op je eigen tempo.",
     summary:
       "Een selectie van plekken om Nerja en het landschap te ontdekken, zonder vast tijdschema of uitgestippelde route.",
-    imageAlt: "Panoramisch uitzicht op de kust van Nerja",
+    imageAlt: "Bogen van het Balcón de Europa met uitzicht op zee, Nerja",
     newTab: "Opent in een nieuw tabblad",
     places: {
       balcon: {
@@ -314,13 +312,52 @@ const translations: Record<SupportedLocale, SectionCopy> = {
       },
     },
   },
+  pl: {
+    eyebrow: "02 — MIEJSCA WARTE ODWIEDZENIA",
+    titleLead: "Najpiękniejsze zakątki Nerji,",
+    titleAccent: "we własnym tempie.",
+    summary:
+      "Odkryj najciekawsze miejsca Nerji i jej okolic — bez sztywnego planu i pośpiechu.",
+    imageAlt: "Kolumny i widok na morze przy Balkonie Europy w Nerji",
+    newTab: "Otwiera się w nowej karcie",
+    places: {
+      balcon: {
+        category: "PUNKT WIDOKOWY I PROMENADA",
+        name: "Balcón de Europa",
+        description:
+          "Jedno z najbardziej charakterystycznych miejsc Nerji: nadmorska promenada z widokiem na Morze Śródziemne, wybrzeże i pobliskie plaże.",
+        action: "Poznaj to miejsce",
+      },
+      cueva: {
+        category: "DZIEDZICTWO PRZYRODNICZE",
+        name: "Jaskinia Nerja",
+        description:
+          "Niezwykła jaskinia w pobliżu Maro, ceniona za walory geologiczne i historyczne. Przed wizytą sprawdź bilety oraz godziny otwarcia na oficjalnej stronie.",
+        action: "Oficjalna strona jaskini",
+      },
+      playas: {
+        category: "MORZE I WYPOCZYNEK",
+        name: "Calahonda i Burriana",
+        description:
+          "Dwie plaże o odmiennym charakterze: Calahonda tuż obok Balkonu Europy oraz Burriana z promenadą i zapleczem plażowym.",
+        action: "Odkryj plaże",
+      },
+      maro: {
+        category: "CHRONIONY KRAJOBRAZ",
+        name: "Maro i jego klify",
+        description:
+          "Na wschód od Nerji wybrzeże Maro i chroniony obszar Maro–Cerro Gordo odsłaniają bardziej dziką, skalistą stronę regionu.",
+        action: "Odkryj okolicę",
+      },
+    },
+  },
 };
 
 const officialUrls: Record<PlaceId, string> = {
   balcon: "https://visitanerja.es/atracciones/balcon-de-europa/",
   cueva: "https://cuevadenerja.es/",
   // El portal turístico incluye las fichas de Calahonda y Burriana.
-  playas: "https://visitanerja.es/",
+  playas: "https://visitanerja.es/playas/",
   maro: "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/legislacion-autonomica-nacional/parajes-naturales/paraje-natural-acantilados-maro-cerro-gordo",
 };
 
@@ -400,7 +437,9 @@ function EditorialCard({
       }`}
     >
       <div className="flex items-start justify-between gap-4">
-        <span className="font-serif text-2xl text-[#B77B61] sm:text-3xl">{number} /</span>
+        <span className="font-serif text-2xl text-[#B77B61] sm:text-3xl">
+          {number} /
+        </span>
         <span className="max-w-1/2 text-right text-[10px] font-semibold uppercase tracking-widest text-[#A5765E] sm:text-xs">
           {place.category}
         </span>
@@ -418,12 +457,17 @@ function EditorialCard({
 }
 
 export default function DiscoverNerjaPlaces({
-  featuredImageSrc = "/images/home/nerja.webp",
   hrefs,
 }: DiscoverNerjaPlacesProps) {
   const currentLocale = useLocale();
-  const locale = currentLocale.split("-")[0] as SupportedLocale;
-  const t = translations[locale] ?? translations.es;
+  const language = currentLocale.split("-")[0].toLowerCase();
+  const locale: SupportedLocale = Object.prototype.hasOwnProperty.call(
+    translations,
+    language,
+  )
+    ? (language as SupportedLocale)
+    : "es";
+  const t = translations[locale];
 
   const getHref = (id: PlaceId) => hrefs?.[id] ?? officialUrls[id];
 
@@ -456,19 +500,14 @@ export default function DiscoverNerjaPlaces({
         {/* Cuatro lugares. La primera tarjeta usa una fotografía; las demás son editoriales. */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
           <article className="group relative isolate flex min-h-88 min-w-0 flex-col overflow-hidden bg-[#17382F] p-7 text-[#FAF8F3] sm:p-9 xl:p-11">
-            <Image
-              src={featuredImageSrc}
-              alt={t.imageAlt}
-              fill
-              sizes="(max-width: 1023px) 95vw, (max-width: 1800px) 46vw, 780px"
-              className="z-0 object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
-            />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-[#0D2B25]/95 via-[#0D2B25]/65 to-[#0D2B25]/40"
+              className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-[#0D2B25]/85 via-[#0D2B25]/55 to-[#0D2B25]/20"
             />
             <div className="relative z-20 flex items-start justify-between gap-4">
-              <span className="font-serif text-2xl text-[#E6B59F] sm:text-3xl">01 /</span>
+              <span className="font-serif text-2xl text-[#E6B59F] sm:text-3xl">
+                01 /
+              </span>
               <span className="max-w-1/2 text-right text-[10px] font-semibold uppercase tracking-widest text-[#F1C8AF] sm:text-xs">
                 {t.places.balcon.category}
               </span>

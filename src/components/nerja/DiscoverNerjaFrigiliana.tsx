@@ -7,8 +7,8 @@ import { useLocale } from "next-intl";
  * CASA ROCÍO — DESCUBRE NERJA / 05 FRIGILIANA
  *
  * Sección panorámica de dos columnas, siguiendo el boceto original.
- * En escritorio, la franja verde mide aproximadamente 806 px en pantallas
- * amplias; la fotografía conserva una proporción de 3:2 (~540 px de alto).
+ * Mantiene la composición de dos columnas. Foto más alta para recortar menos
+ * el encuadre y contraste concentrado detrás del texto superpuesto.
  * En pantallas pequeñas, la altura se adapta al contenido.
  *
  * Las traducciones están integradas en el componente.
@@ -26,7 +26,8 @@ const translations = {
     imageEyebrow: "LA AXARQUÍA · MÁLAGA",
     imageTitle: "Frigiliana.",
     imageSubtitle: "Calles con historia.",
-    imageAlt: "Calle del casco histórico de Frigiliana, con casas encaladas y plantas",
+    imageAlt:
+      "Calle del casco histórico de Frigiliana, con casas encaladas y plantas",
   },
   en: {
     eyebrow: "05 — BEYOND NERJA",
@@ -39,7 +40,8 @@ const translations = {
     imageEyebrow: "LA AXARQUÍA · MÁLAGA",
     imageTitle: "Frigiliana.",
     imageSubtitle: "Streets full of history.",
-    imageAlt: "A street in Frigiliana's historic centre, with whitewashed houses and plants",
+    imageAlt:
+      "A street in Frigiliana's historic centre, with whitewashed houses and plants",
   },
   fr: {
     eyebrow: "05 — AUX ALENTOURS",
@@ -52,7 +54,8 @@ const translations = {
     imageEyebrow: "L’AXARQUÍA · MÁLAGA",
     imageTitle: "Frigiliana.",
     imageSubtitle: "Des ruelles chargées d’histoire.",
-    imageAlt: "Ruelle du centre historique de Frigiliana, avec maisons blanches et plantes",
+    imageAlt:
+      "Ruelle du centre historique de Frigiliana, avec maisons blanches et plantes",
   },
   de: {
     eyebrow: "05 — AUCH IN DER UMGEBUNG",
@@ -65,7 +68,8 @@ const translations = {
     imageEyebrow: "LA AXARQUÍA · MÁLAGA",
     imageTitle: "Frigiliana.",
     imageSubtitle: "Gassen voller Geschichte.",
-    imageAlt: "Gasse in der Altstadt von Frigiliana mit weißen Häusern und Pflanzen",
+    imageAlt:
+      "Gasse in der Altstadt von Frigiliana mit weißen Häusern und Pflanzen",
   },
   it: {
     eyebrow: "05 — NEI DINTORNI",
@@ -78,7 +82,8 @@ const translations = {
     imageEyebrow: "L’AXARQUÍA · MÁLAGA",
     imageTitle: "Frigiliana.",
     imageSubtitle: "Vicoli ricchi di storia.",
-    imageAlt: "Vicolo nel centro storico di Frigiliana con case bianche e piante",
+    imageAlt:
+      "Vicolo nel centro storico di Frigiliana con case bianche e piante",
   },
   pt: {
     eyebrow: "05 — TAMBÉM NAS REDONDEZAS",
@@ -91,7 +96,8 @@ const translations = {
     imageEyebrow: "AXARQUÍA · MÁLAGA",
     imageTitle: "Frigiliana.",
     imageSubtitle: "Ruas com história.",
-    imageAlt: "Rua do centro histórico de Frigiliana com casas brancas e plantas",
+    imageAlt:
+      "Rua do centro histórico de Frigiliana com casas brancas e plantas",
   },
   nl: {
     eyebrow: "05 — OOK IN DE OMGEVING",
@@ -104,7 +110,22 @@ const translations = {
     imageEyebrow: "LA AXARQUÍA · MÁLAGA",
     imageTitle: "Frigiliana.",
     imageSubtitle: "Straatjes vol geschiedenis.",
-    imageAlt: "Straatje in het historische centrum van Frigiliana, met witte huizen en planten",
+    imageAlt:
+      "Straatje in het historische centrum van Frigiliana, met witte huizen en planten",
+  },
+  pl: {
+    eyebrow: "05 — TAKŻE W OKOLICY",
+    titleLineOne: "Frigiliana, inne spojrzenie",
+    titleLineTwo: "na",
+    titleAccent: "region Axarquía.",
+    description:
+      "Niedaleko Nerji leży Frigiliana, znana z wąskich uliczek, bielonych domów i mauretańskiego dziedzictwa. To ciekawy pomysł na wycieczkę dla osób, które chcą połączyć wypoczynek nad morzem ze zwiedzaniem andaluzyjskiego miasteczka.",
+    linkLabel: "Odwiedź stronę turystyczną Frigiliany",
+    imageEyebrow: "AXARQUÍA · MÁLAGA",
+    imageTitle: "Frigiliana.",
+    imageSubtitle: "Uliczki pełne historii.",
+    imageAlt:
+      "Uliczka w historycznym centrum Frigiliany, z bielonymi domami i roślinami",
   },
 } as const;
 
@@ -122,8 +143,10 @@ export default function DiscoverNerjaFrigiliana({
   tourismHref = "https://www.turismofrigiliana.es/es/",
 }: DiscoverNerjaFrigilianaProps) {
   const currentLocale = useLocale();
-  const locale = currentLocale.split("-")[0] as SupportedLocale;
-  const t = translations[locale] ?? translations.es;
+  const language = currentLocale.split("-")[0].toLowerCase();
+  const locale: SupportedLocale =
+    language in translations ? (language as SupportedLocale) : "es";
+  const t = translations[locale];
 
   return (
     <section
@@ -131,7 +154,7 @@ export default function DiscoverNerjaFrigiliana({
       aria-labelledby="frigiliana-heading"
       className="relative isolate w-full bg-[#2D433B] text-[#FAF7F0] lg:min-h-160 xl:min-h-176 2xl:min-h-201.5"
     >
-      <div className="mx-auto grid w-full max-w-432 grid-cols-1 items-center gap-12 px-6 py-16 sm:px-10 sm:py-20 lg:min-h-160 lg:grid-cols-2 lg:gap-14 lg:px-12 lg:py-16 xl:min-h-176 xl:gap-20 xl:px-16 2xl:min-h-201.5 2xl:gap-26 2xl:px-0">
+      <div className="mx-auto grid w-full max-w-432 grid-cols-1 items-center gap-12 px-6 py-16 sm:px-10 sm:py-20 lg:min-h-160 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-14 lg:px-12 lg:py-16 xl:min-h-176 xl:gap-20 xl:px-16 2xl:min-h-201.5 2xl:gap-26 2xl:px-0">
         {/* Texto editorial, columna izquierda */}
         <div className="min-w-0 lg:pr-1">
           <p className="mb-7 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E6B39B] sm:text-xs lg:mb-8">
@@ -160,28 +183,41 @@ export default function DiscoverNerjaFrigiliana({
             className="group mt-8 inline-flex min-h-10 items-center gap-2 border-b border-[#E6B39B] pb-1 text-[13px] font-semibold text-[#FAF7F0] transition-colors duration-300 hover:text-[#E6B39B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6B39B] lg:mt-9"
           >
             <span>{t.linkLabel}</span>
-            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+            >
               ↗
             </span>
           </a>
         </div>
 
-        {/* Imagen editorial: 3:2 en escritorio (~540px en 1920px) */}
+        {/* Foto más alta (5:4) para mostrar más calle sin ampliar ni deformar. */}
         <div className="relative min-w-0 overflow-hidden border border-white/15 bg-[#20362F]">
-          <div className="relative aspect-5/4 w-full sm:aspect-3/2">
+          <div className="relative aspect-4/5 w-full sm:aspect-5/4">
             <Image
               src={imageSrc}
               alt={t.imageAlt}
               fill
               sizes="(max-width: 639px) 90vw, (max-width: 1023px) 85vw, (max-width: 1535px) 45vw, 820px"
-              className="object-cover object-center"
+              className="object-cover object-[center_45%]"
             />
 
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#112A24]/25" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0D271F]/85 via-[#173D31]/35 to-transparent" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-4 border border-white/15 sm:inset-5" />
+            {/* Sombras suaves y localizadas: se conserva el color de la foto. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0D271F]/45 via-transparent to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(10,31,26,0.46)_0%,rgba(10,31,26,0.12)_46%,transparent_80%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-4 border border-white/25 sm:inset-5"
+            />
 
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center [text-shadow:0_3px_14px_rgba(0,0,0,0.70)]">
               <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F8F1E7] sm:text-xs">
                 {t.imageEyebrow}
               </p>
