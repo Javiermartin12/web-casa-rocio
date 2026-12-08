@@ -30,7 +30,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 /* =========================================================
-   SEO GENERAL — SIETE IDIOMAS
+   SEO GENERAL — OCHO IDIOMAS
 
    Los metadatos específicos de Apartamento, Nerja y
    Disponibilidad se definirán en sus propias page.tsx.
@@ -79,18 +79,16 @@ const seo = {
       "Ontdek Casa Rocío, een vakantieappartement in Nerja voor maximaal vier gasten, met twee slaapkamers, een privéterras en een seizoensgebonden zwembad.",
     ogLocale: "nl_NL",
   },
+  pl: {
+    title: "Casa Rocío | Apartament wakacyjny w Nerji",
+    description:
+      "Odkryj Casa Rocío, apartament wakacyjny w Nerji dla maksymalnie czterech osób, z dwiema sypialniami, prywatnym tarasem i sezonowym basenem.",
+    ogLocale: "pl_PL",
+  },
 } as const;
 
 function siteUrl(): URL {
-  // En producción se puede fijar SITE_URL al dominio definitivo.
-  // Hasta entonces, Vercel facilita la URL de producción del proyecto.
-  const explicit = process.env.SITE_URL;
-  if (explicit) return new URL(explicit);
-
-  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercelDomain) return new URL(`https://${vercelDomain}`);
-
-  return new URL("http://localhost:3000");
+  return new URL("https://casarociodenerja.com");
 }
 
 /* =========================================================

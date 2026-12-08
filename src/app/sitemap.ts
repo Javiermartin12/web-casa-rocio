@@ -20,6 +20,7 @@ const languageTags: Record<string, string> = {
   it: "it-IT",
   pt: "pt-PT",
   nl: "nl-NL",
+  pl: "pl-PL",
 };
 
 const publicPages = [
@@ -30,19 +31,7 @@ const publicPages = [
 ] as const;
 
 function getSiteOrigin(): string {
-  const explicit = process.env.SITE_URL?.trim();
-  if (explicit) {
-    // Igual que metadataBase en src/app/[locale]/layout.tsx.
-    return new URL(explicit).origin;
-  }
-
-  const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (productionDomain) {
-    return new URL(`https://${productionDomain}`).origin;
-  }
-
-  // Solo para las pruebas locales antes de configurar el dominio.
-  return "http://localhost:3000";
+  return "https://casarociodenerja.com";
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -53,14 +42,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages: Record<string, string> = Object.fromEntries(
       locales.map((locale) => [
         languageTags[locale] ?? locale,
-        `${origin}/${locale}${pathname}`,
+        `${origin}${locale === routing.defaultLocale ? "" : `/${locale}`}${pathname || (locale === routing.defaultLocale ? "/" : "")}`,
       ]),
     );
 
-    languages["x-default"] = `${origin}/es${pathname}`;
+    languages["x-default"] = `${origin}${pathname || "/"}`;
 
     return locales.map((locale) => ({
-      url: `${origin}/${locale}${pathname}`,
+      url: `${origin}${locale === routing.defaultLocale ? "" : `/${locale}`}${pathname || (locale === routing.defaultLocale ? "/" : "")}`,
       priority,
       alternates: { languages },
     }));

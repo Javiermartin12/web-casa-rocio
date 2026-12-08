@@ -51,20 +51,25 @@ const seo = {
     description:
       "Ontdek Nerja: Balcón de Europa, grotten, stranden, Maro en Frigiliana. Tips voor uitstapjes tijdens je verblijf bij Casa Rocío.",
   },
+  pl: {
+    title: "Co zobaczyć i co robić w Nerji | Casa Rocío",
+    description: "Odkryj Nerję: Balcón de Europa, jaskinie, plaże, Maro i Frigiliana. Zaplanuj pobyt w Casa Rocío.",
+  },
 } as const;
 
 type Locale = keyof typeof seo;
 type PageProps = { params: Promise<{ locale: string }> };
 
 const alternateLanguages = {
-  "es-ES": "/es/nerja",
+  "es-ES": "/nerja",
   "en-GB": "/en/nerja",
   "fr-FR": "/fr/nerja",
   "de-DE": "/de/nerja",
   "it-IT": "/it/nerja",
   "pt-PT": "/pt/nerja",
   "nl-NL": "/nl/nerja",
-  "x-default": "/es/nerja",
+  "pl-PL": "/pl/nerja",
+  "x-default": "/nerja",
 };
 
 const openGraphLocales: Record<Locale, string> = {
@@ -75,6 +80,7 @@ const openGraphLocales: Record<Locale, string> = {
   it: "it_IT",
   pt: "pt_PT",
   nl: "nl_NL",
+  pl: "pl_PL",
 };
 
 export async function generateMetadata({
@@ -83,7 +89,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const language: Locale = locale in seo ? (locale as Locale) : "es";
   const { title, description } = seo[language];
-  const pathname = `/${language}/nerja`;
+  const pathname = language === "es" ? "/nerja" : `/${language}/nerja`;
 
   return {
     // Evita duplicar «Casa Rocío» si el layout usa una plantilla de título.
@@ -100,6 +106,8 @@ export async function generateMetadata({
       description,
       url: pathname,
       locale: openGraphLocales[language],
+      alternateLocale: Object.values(openGraphLocales)
+        .filter((value) => value !== openGraphLocales[language]),
       images: [
         {
           url: "/opengraph-image.jpg",

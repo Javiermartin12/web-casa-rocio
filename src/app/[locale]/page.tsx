@@ -13,7 +13,7 @@ import Footer from "@/components/layout/Footer";
    CASA ROCÍO — HOME
 
    El layout [locale]/layout.tsx ya define el título, la
-   descripción, Open Graph y Twitter en los siete idiomas.
+   descripción, Open Graph y Twitter en los ocho idiomas.
 
    Aquí añadimos únicamente la URL canónica y las versiones
    lingüísticas de la portada, evitando duplicar metadatos.
@@ -24,14 +24,15 @@ type Props = {
 };
 
 const homeLanguages = {
-  "es-ES": "/es",
+  "es-ES": "/",
   "en-GB": "/en",
   "fr-FR": "/fr",
   "de-DE": "/de",
   "it-IT": "/it",
   "pt-PT": "/pt",
   "nl-NL": "/nl",
-  "x-default": "/es",
+  "pl-PL": "/pl",
+  "x-default": "/",
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     alternates: {
-      canonical: `/${locale}`,
+      canonical: locale === "es" ? "/" : `/${locale}`,
       languages: homeLanguages,
     },
   };

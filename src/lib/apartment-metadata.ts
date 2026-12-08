@@ -4,7 +4,7 @@ import type { Metadata } from "next";
  * Casa Rocío — Metadatos SEO de la página Apartamento.
  *
  * Se utiliza desde src/app/[locale]/apartamento/page.tsx.
- * No incluye URL canónica: se añadirá al confirmar el dominio público.
+ * Incluye canonical, hreflang y Open Graph.
  */
 const translations = {
   es: {
@@ -49,21 +49,52 @@ const translations = {
       "Ontdek Casa Rocío, een vakantieappartement in Nerja voor maximaal vier gasten, met twee slaapkamers, een privéterras en een seizoensgebonden zwembad.",
     ogLocale: "nl_NL",
   },
+  pl: {
+    title: "Apartament wakacyjny w Nerji",
+    description:
+      "Poznaj Casa Rocío, apartament wakacyjny w Nerji dla maksymalnie czterech gości, z dwiema sypialniami, prywatnym tarasem i sezonowym basenem.",
+    ogLocale: "pl_PL",
+  },
 } as const;
 
+const alternateLanguages = {
+  "es-ES": "/apartamento",
+  "en-GB": "/en/apartamento",
+  "fr-FR": "/fr/apartamento",
+  "de-DE": "/de/apartamento",
+  "it-IT": "/it/apartamento",
+  "pt-PT": "/pt/apartamento",
+  "nl-NL": "/nl/apartamento",
+  "pl-PL": "/pl/apartamento",
+  "x-default": "/apartamento",
+};
+
 export function getApartmentMetadata(locale: string): Metadata {
-  const key = locale.split("-")[0] as keyof typeof translations;
-  const selected = translations[key] ?? translations.es;
+  const language = locale.split("-")[0].toLowerCase();
+  const key = Object.prototype.hasOwnProperty.call(translations, language)
+    ? (language as keyof typeof translations)
+    : "es";
+  const selected = translations[key];
+  const pathname =
+    key === "es" ? "/apartamento" : `/${key}/apartamento`;
 
   return {
     // El layout añade automáticamente « | Casa Rocío».
     title: selected.title,
     description: selected.description,
+    alternates: {
+      canonical: pathname,
+      languages: alternateLanguages,
+    },
     openGraph: {
       title: `${selected.title} | Casa Rocío`,
       description: selected.description,
       siteName: "Casa Rocío",
       locale: selected.ogLocale,
+      url: pathname,
+      alternateLocale: Object.values(translations)
+        .map((item) => item.ogLocale)
+        .filter((value) => value !== selected.ogLocale),
       type: "website",
       images: [
         {

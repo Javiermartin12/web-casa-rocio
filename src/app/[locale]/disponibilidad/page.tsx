@@ -55,20 +55,26 @@ const seo = {
       "Vraag een verblijf aan bij Casa Rocío, een vakantieappartement in Nerja. Selecteer je reisdata en stuur een aanvraag; boekingen worden eerst bevestigd.",
     ogLocale: "nl_NL",
   },
+  pl: {
+    title: "Zarezerwuj pobyt w Nerji | Casa Rocío",
+    description: "Sprawdź dostępność apartamentu Casa Rocío w Nerji i wyślij zapytanie bezpośrednio do właściciela. Rezerwacja wymaga potwierdzenia.",
+    ogLocale: "pl_PL",
+  },
 } as const;
 
 type Locale = keyof typeof seo;
 type PageProps = { params: Promise<{ locale: string }> };
 
 const alternateLanguages = {
-  "es-ES": "/es/disponibilidad",
+  "es-ES": "/disponibilidad",
   "en-GB": "/en/disponibilidad",
   "fr-FR": "/fr/disponibilidad",
   "de-DE": "/de/disponibilidad",
   "it-IT": "/it/disponibilidad",
   "pt-PT": "/pt/disponibilidad",
   "nl-NL": "/nl/disponibilidad",
-  "x-default": "/es/disponibilidad",
+  "pl-PL": "/pl/disponibilidad",
+  "x-default": "/disponibilidad",
 };
 
 export async function generateMetadata({
@@ -77,7 +83,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const language: Locale = locale in seo ? (locale as Locale) : "es";
   const { title, description, ogLocale } = seo[language];
-  const pathname = `/${language}/disponibilidad`;
+  const pathname = language === "es" ? "/disponibilidad" : `/${language}/disponibilidad`;
 
   return {
     // El título completo evita duplicar «Casa Rocío» con el template del layout.

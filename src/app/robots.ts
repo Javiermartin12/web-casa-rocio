@@ -8,13 +8,7 @@ import type { MetadataRoute } from "next";
  * que compitan en buscadores con la web de producción.
  */
 function getSiteOrigin(): string {
-  const explicit = process.env.SITE_URL?.trim();
-  if (explicit) return new URL(explicit).origin;
-
-  const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (productionDomain) return new URL(`https://${productionDomain}`).origin;
-
-  return "http://localhost:3000";
+  return "https://casarociodenerja.com";
 }
 
 export default function robots(): MetadataRoute.Robots {
