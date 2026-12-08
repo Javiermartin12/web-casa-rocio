@@ -19,10 +19,13 @@ type FooterCopy = {
   nerja: string;
   availability: string;
   location: string;
+  licenseLabel: string;
   credit: string;
 };
 
 type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
+
+const TOURIST_LICENSE = "VUT/MA/03996";
 
 const copies: Record<SupportedLocale, FooterCopy> = {
   es: {
@@ -33,6 +36,7 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     nerja: "Descubre Nerja",
     availability: "Disponibilidad",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
+    licenseLabel: "REGISTRO TURÍSTICO",
     credit: "DISEÑO Y DESARROLLO · NOVASCODE",
   },
   en: {
@@ -43,6 +47,7 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     nerja: "Discover Nerja",
     availability: "Availability",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
+    licenseLabel: "TOURIST REGISTRATION",
     credit: "DESIGN & DEVELOPMENT · NOVASCODE",
   },
   fr: {
@@ -53,6 +58,7 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     nerja: "Découvrir Nerja",
     availability: "Disponibilités",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
+    licenseLabel: "ENREGISTREMENT TOURISTIQUE",
     credit: "CONCEPTION ET DÉVELOPPEMENT · NOVASCODE",
   },
   de: {
@@ -63,6 +69,7 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     nerja: "Nerja entdecken",
     availability: "Verfügbarkeit",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
+    licenseLabel: "TOURISTISCHE REGISTRIERUNG",
     credit: "DESIGN UND ENTWICKLUNG · NOVASCODE",
   },
   it: {
@@ -73,6 +80,7 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     nerja: "Scopri Nerja",
     availability: "Disponibilità",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
+    licenseLabel: "REGISTRAZIONE TURISTICA",
     credit: "DESIGN E SVILUPPO · NOVASCODE",
   },
   pt: {
@@ -83,6 +91,7 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     nerja: "Descobrir Nerja",
     availability: "Disponibilidade",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
+    licenseLabel: "REGISTO TURÍSTICO",
     credit: "DESIGN E DESENVOLVIMENTO · NOVASCODE",
   },
   nl: {
@@ -93,6 +102,7 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     nerja: "Ontdek Nerja",
     availability: "Beschikbaarheid",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
+    licenseLabel: "TOERISTISCHE REGISTRATIE",
     credit: "ONTWERP EN ONTWIKKELING · NOVASCODE",
   },
   pl: {
@@ -103,6 +113,7 @@ const copies: Record<SupportedLocale, FooterCopy> = {
     nerja: "Odkryj Nerję",
     availability: "Dostępność",
     location: "CASA ROCÍO · NERJA, MÁLAGA",
+    licenseLabel: "REJESTR TURYSTYCZNY",
     credit: "PROJEKT I REALIZACJA · NOVASCODE",
   },
 };
@@ -131,12 +142,15 @@ export default function Footer({
     { label: t.home, href: homeHref ?? base },
     { label: t.apartment, href: apartmentHref ?? `${base}/apartamento` },
     { label: t.nerja, href: nerjaHref ?? `${base}/nerja` },
-    { label: t.availability, href: availabilityHref ?? `${base}/disponibilidad` },
+    {
+      label: t.availability,
+      href: availabilityHref ?? `${base}/disponibilidad`,
+    },
   ];
 
   return (
     <footer
-      className="w-full border-t border-[#DFD9D0] bg-[#F7F4EE] text-[#294239]"
+      className="w-full border-t border-[#B6D7D3] bg-[#F7F4EE] text-[#294239]"
       aria-label="Casa Rocío"
     >
       <div className="mx-auto w-full max-w-440 px-6 sm:px-10 lg:px-6">
@@ -145,11 +159,11 @@ export default function Footer({
           <Link
             href={homeHref ?? base}
             aria-label="Casa Rocío — Inicio"
-            className="group inline-flex w-fit items-center gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B4775D]"
+            className="group inline-flex w-fit items-center gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176A79]"
           >
             <span
               aria-hidden="true"
-              className="flex size-14.5 shrink-0 items-center justify-center rounded-full border border-[#748A80] font-serif text-[31px] italic leading-none text-[#294239] transition-colors duration-300 group-hover:border-[#B4775D] group-hover:text-[#B4775D]"
+              className="flex size-14.5 shrink-0 items-center justify-center rounded-full border border-[#748A80] font-serif text-[31px] italic leading-none text-[#294239] transition-colors duration-300 group-hover:border-[#176A79] group-hover:text-[#176A79]"
             >
               R
             </span>
@@ -160,6 +174,10 @@ export default function Footer({
               <span className="text-[9px] font-medium tracking-[0.22em] text-[#988D7C] sm:text-[10px]">
                 {t.subtitle}
               </span>
+              <span
+                aria-hidden="true"
+                className="mt-1 h-0.5 w-14 bg-[#B6D7D3] transition-colors duration-300 group-hover:bg-[#176A79]"
+              />
             </span>
           </Link>
 
@@ -169,7 +187,7 @@ export default function Footer({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-9 items-center border-b border-transparent text-[14px] leading-5 text-[#395448] transition-colors duration-300 hover:border-[#B4775D] hover:text-[#B4775D] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B4775D]"
+                    className="inline-flex min-h-9 items-center border-b border-transparent text-[14px] leading-5 text-[#395448] transition-colors duration-300 hover:border-[#176A79] hover:text-[#176A79] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176A79]"
                   >
                     {link.label}
                   </Link>
@@ -180,15 +198,19 @@ export default function Footer({
         </div>
 
         {/* Páginas legales: se mantiene su lógica actual de publicación. */}
-        <div className="border-t border-[#DED8CD] py-5 sm:py-6">
+        <div className="border-t border-[#B6D7D3] bg-[#EAF4F1] px-4 py-5 sm:px-5 sm:py-6">
           <LegalFooterLinks />
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-[#DED8CD] py-6 sm:gap-4 lg:flex-row lg:items-center lg:justify-between lg:py-7">
+        {/* Ubicación, registro turístico y crédito. */}
+        <div className="grid grid-cols-1 gap-4 border-t border-[#CADDD7] py-6 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-8 lg:py-7">
           <p className="text-[10px] font-medium uppercase tracking-[0.17em] text-[#A29482] sm:text-[11px]">
             {t.location}
           </p>
-          <p className="text-[10px] font-medium uppercase tracking-[0.17em] text-[#A29482] sm:text-[11px]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.11em] text-[#176A79] sm:text-[11px] lg:text-center">
+            {t.licenseLabel} · {TOURIST_LICENSE}
+          </p>
+          <p className="text-[10px] font-medium uppercase tracking-[0.17em] text-[#A29482] sm:text-[11px] lg:text-right">
             {creditText ?? t.credit}
           </p>
         </div>

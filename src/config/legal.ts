@@ -1,8 +1,10 @@
 /**
- * CASA ROCÍO — DATOS LEGALES PARA REVISAR CON EL TITULAR.
- * No cambies `status` a approved sin verificar TODOS los datos y textos.
- * Estos datos son información pública en las páginas legales una vez aprobadas.
+ * CASA ROCÍO — CONFIGURACIÓN LEGAL
+ *
+ * Datos del titular y del alojamiento.
+ * No aprobar las páginas hasta validar la información legal.
  */
+
 export type LegalStatus = "draft" | "approved";
 
 export const legalConfig: {
@@ -19,14 +21,33 @@ export const legalConfig: {
   cookieAuditCompleted: boolean;
   finalLegalReviewCompleted: boolean;
 } = {
+  // Mantener en borrador hasta completar las verificaciones.
   status: "draft",
+
+  // Manuel ha indicado "Casa Rocío Nerja CB".
+  // Pendiente de confirmar si la comunidad de bienes
+  // está constituida y es la titular de la actividad.
   ownerName: "",
+
+  // Pendiente de confirmar el NIF correcto del titular.
   identificationNumber: "",
-  businessAddress: "",
-  contactEmail: "",
-  privacyEmail: "",
-  businessRegistration: "", // Si el titular no está inscrito en registro mercantil, dejar vacío.
-  touristRegistration: "", // Incorporar si resulta exigible en la web.
+
+  // Dirección de contacto facilitada por Manuel.
+  businessAddress: "C/ Sorolla, 5, 29780 Nerja (Málaga), España",
+
+  // Correo público de contacto.
+  contactEmail: "info@casarociodenerja.com",
+
+  // Correo para ejercer derechos de protección de datos.
+  privacyEmail: "info@casarociodenerja.com",
+
+  // Datos registrales, si corresponden.
+  businessRegistration: "",
+
+  // Registro turístico del alojamiento.
+  touristRegistration: "VUT/MA/03996",
+
+  // Verificaciones pendientes.
   processingVendorsReviewed: false,
   retentionReviewed: false,
   cookieAuditCompleted: false,
@@ -34,18 +55,18 @@ export const legalConfig: {
 };
 
 /**
- * Protección contra publicación accidental: faltando cualquier verificación,
- * las páginas legales se muestran solo en desarrollo local.
+ * Solo habilitar las páginas legales cuando todos
+ * los datos y textos estén revisados y aprobados.
  */
 export const legalPagesReady = Boolean(
   legalConfig.status === "approved" &&
-    legalConfig.ownerName.trim() &&
-    legalConfig.identificationNumber.trim() &&
-    legalConfig.businessAddress.trim() &&
-    legalConfig.contactEmail.trim() &&
-    legalConfig.privacyEmail.trim() &&
-    legalConfig.processingVendorsReviewed &&
-    legalConfig.retentionReviewed &&
-    legalConfig.cookieAuditCompleted &&
-    legalConfig.finalLegalReviewCompleted,
+  legalConfig.ownerName.trim() &&
+  legalConfig.identificationNumber.trim() &&
+  legalConfig.businessAddress.trim() &&
+  legalConfig.contactEmail.trim() &&
+  legalConfig.privacyEmail.trim() &&
+  legalConfig.processingVendorsReviewed &&
+  legalConfig.retentionReviewed &&
+  legalConfig.cookieAuditCompleted &&
+  legalConfig.finalLegalReviewCompleted,
 );

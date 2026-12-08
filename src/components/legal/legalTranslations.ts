@@ -40,7 +40,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Titular del sitio web",
             paragraphs: [
               "Titular: {OWNER}. Identificación fiscal: {TAX_ID}. Domicilio a efectos de contacto: {ADDRESS}. Correo electrónico: {EMAIL}.",
-              "Datos registrales, cuando procedan: {REGISTER}. Número de registro turístico, cuando sea exigible mostrarlo: {TOURISM}.",
+              "Datos registrales, cuando procedan: {REGISTER}. Número de registro turístico del alojamiento: {TOURISM}.",
             ],
           },
           {
@@ -99,13 +99,13 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Finalidad y base jurídica",
             paragraphs: [
               "Los datos se utilizan para atender consultas y, si se solicita una estancia, valorar la disponibilidad y facilitar las gestiones previas a una eventual reserva.",
-              "La atención de una solicitud de estancia puede apoyarse en la aplicación de medidas precontractuales solicitadas por la persona interesada (artículo 6.1.b del RGPD). Las consultas generales requieren documentar la base jurídica que resulte aplicable. No utilizaremos los datos para publicidad sin una base jurídica adicional.",
+              "La atención de una solicitud de estancia puede apoyarse en medidas precontractuales solicitadas por la persona interesada (artículo 6.1.b del RGPD). La base jurídica de las consultas generales debe concretarse antes de publicar esta política. Los datos del formulario no se utilizarán para enviar publicidad ni comunicaciones comerciales.",
             ],
           },
           {
             heading: "Proveedores y destinatarios",
             paragraphs: [
-              "Para el funcionamiento de la web pueden intervenir proveedores de alojamiento, correo transaccional y protección antispam, como Vercel, Resend y Cloudflare Turnstile. El acceso y las garantías de cada proveedor deben documentarse antes de publicar esta política.",
+              "La web utiliza Vercel para el alojamiento, Resend para tramitar el envío de consultas y Cloudflare Turnstile para la protección antispam. Antes de publicar esta política debe revisarse su función en el tratamiento, el acceso a los datos y las garantías aplicables.",
               "No se prevé comunicar los datos a plataformas de alojamiento por el mero envío del formulario, salvo necesidad justificada y previamente informada. Es preciso revisar si existe alguna transferencia internacional y sus garantías.",
             ],
           },
@@ -150,7 +150,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
           {
             heading: "Servicios de terceros",
             paragraphs: [
-              "El sitio utiliza o tiene previsto utilizar servicios externos, entre ellos Google Maps y Cloudflare Turnstile. Su incorporación puede implicar conexiones con terceros y, según su configuración, almacenamiento de datos en el dispositivo.",
+              "El sitio integra Google Maps en las secciones de ubicación y Cloudflare Turnstile en el formulario. Estos servicios pueden establecer conexiones con terceros y, según su configuración, guardar o consultar información en el dispositivo; hay que verificar su comportamiento real.",
               "Antes de activar recursos no necesarios para la navegación debe verificarse si requieren consentimiento y, en ese caso, impedir su carga hasta recibirlo.",
             ],
           },
@@ -198,7 +198,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Website operator",
             paragraphs: [
               "Operator: {OWNER}. Tax identification: {TAX_ID}. Contact address: {ADDRESS}. Email: {EMAIL}.",
-              "Registration details, where applicable: {REGISTER}. Tourism registration number, where disclosure is required: {TOURISM}.",
+              "Registration details, where applicable: {REGISTER}. Tourism registration number for the accommodation: {TOURISM}.",
             ],
           },
           {
@@ -257,13 +257,13 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Purposes and legal grounds",
             paragraphs: [
               "We use this information to answer enquiries and, where a stay is requested, to check availability and take steps before a potential booking.",
-              "A stay enquiry may be processed as a pre-contractual step at your request under Article 6(1)(b) GDPR. The legal ground for general enquiries must be documented before publication. We will not use enquiry details for marketing without a separate lawful basis.",
+              "A stay enquiry may be processed as a pre-contractual step at your request under Article 6(1)(b) GDPR. The legal ground for general enquiries must be specified before publication. Information provided through the form will not be used to send advertising or marketing communications.",
             ],
           },
           {
             heading: "Service providers and disclosures",
             paragraphs: [
-              "Website hosting, transactional email and anti-spam services may involve providers such as Vercel, Resend and Cloudflare Turnstile. Their data handling arrangements must be reviewed before this policy is published.",
+              "The website uses Vercel for hosting, Resend to process enquiry emails and Cloudflare Turnstile for anti-spam protection. Their roles, access to data and applicable safeguards must be reviewed before this policy is published.",
               "Submitting the form does not, by itself, mean your data are shared with booking platforms. Any relevant international transfers and safeguards must be assessed.",
             ],
           },
@@ -308,7 +308,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
           {
             heading: "Third-party services",
             paragraphs: [
-              "The website uses or plans to use services including Google Maps and Cloudflare Turnstile. Depending on their configuration, these services may connect to third parties or store information on the device.",
+              "The website embeds Google Maps in its location sections and uses Cloudflare Turnstile in the enquiry form. These services may connect to third parties or store or access device information; their actual behaviour must be verified.",
               "Non-essential services must be assessed and, where consent is required, prevented from loading until valid consent has been obtained.",
             ],
           },
@@ -356,7 +356,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Éditeur du site",
             paragraphs: [
               "Responsable : {OWNER}. Numéro d’identification fiscale : {TAX_ID}. Adresse de contact : {ADDRESS}. Courriel : {EMAIL}.",
-              "Informations d’immatriculation, le cas échéant : {REGISTER}. Numéro d’enregistrement touristique, si sa publication est obligatoire : {TOURISM}.",
+              "Informations d’immatriculation, le cas échéant : {REGISTER}. Numéro d’enregistrement touristique de l’hébergement : {TOURISM}.",
             ],
           },
           {
@@ -415,13 +415,13 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Finalités et bases légales",
             paragraphs: [
               "Ces données permettent de répondre aux demandes et, pour un séjour, de vérifier la disponibilité et de préparer une éventuelle réservation.",
-              "Une demande de séjour peut relever des mesures précontractuelles sollicitées par la personne concernée (article 6, paragraphe 1, point b du RGPD). La base des demandes générales doit être confirmée avant publication. Aucune prospection n’est prévue sans base légale distincte.",
+              "Une demande de séjour peut relever des mesures précontractuelles sollicitées par la personne concernée (article 6, paragraphe 1, point b du RGPD). La base juridique des demandes générales reste à définir avant publication. Les données du formulaire ne serviront pas à envoyer de publicité ni de communications commerciales.",
             ],
           },
           {
             heading: "Prestataires et destinataires",
             paragraphs: [
-              "L’hébergement du site, l’envoi des courriels et la protection antispam peuvent faire intervenir Vercel, Resend et Cloudflare Turnstile. Leurs garanties devront être vérifiées avant publication.",
+              "Le site utilise Vercel pour l’hébergement, Resend pour l’envoi des demandes et Cloudflare Turnstile pour la protection antispam. Leurs rôles, leurs accès aux données et les garanties applicables devront être vérifiés avant publication.",
               "Le simple envoi du formulaire n’entraîne pas de transmission aux plateformes de réservation. Les éventuels transferts internationaux doivent être évalués.",
             ],
           },
@@ -466,7 +466,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
           {
             heading: "Services tiers",
             paragraphs: [
-              "Le site utilise ou prévoit d’utiliser Google Maps et Cloudflare Turnstile. Selon leur configuration, ils peuvent établir des connexions avec des tiers ou stocker des données sur l’appareil.",
+              "Le site intègre Google Maps dans les sections de localisation et Cloudflare Turnstile dans le formulaire. Ces services peuvent communiquer avec des tiers et stocker ou consulter des données sur l’appareil ; leur fonctionnement réel reste à vérifier.",
               "Les services non indispensables doivent être évalués et, si nécessaire, bloqués jusqu’à l’obtention d’un consentement valable.",
             ],
           },
@@ -514,7 +514,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Verantwortlicher Betreiber",
             paragraphs: [
               "Betreiber: {OWNER}. Steuerliche Kennnummer: {TAX_ID}. Kontaktanschrift: {ADDRESS}. E-Mail: {EMAIL}.",
-              "Registerangaben, soweit zutreffend: {REGISTER}. Touristische Registrierungsnummer, sofern anzugeben: {TOURISM}.",
+              "Registerangaben, soweit zutreffend: {REGISTER}. Touristische Registrierungsnummer der Unterkunft: {TOURISM}.",
             ],
           },
           {
@@ -573,13 +573,13 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Zwecke und Rechtsgrundlagen",
             paragraphs: [
               "Die Daten dienen zur Beantwortung von Anfragen sowie zur Prüfung der Verfügbarkeit und Vorbereitung eines möglichen Aufenthalts.",
-              "Aufenthaltsanfragen können als vorvertragliche Maßnahme auf Anfrage der betroffenen Person nach Art. 6 Abs. 1 lit. b DSGVO verarbeitet werden. Die Rechtsgrundlage allgemeiner Anfragen ist vor Veröffentlichung festzulegen. Werbung erfolgt nicht ohne weitere Rechtsgrundlage.",
+              "Aufenthaltsanfragen können als vorvertragliche Maßnahme auf Anfrage der betroffenen Person nach Art. 6 Abs. 1 lit. b DSGVO verarbeitet werden. Die Rechtsgrundlage allgemeiner Anfragen muss vor Veröffentlichung geklärt werden. Formulardaten werden nicht für Werbung oder kommerzielle Mitteilungen verwendet.",
             ],
           },
           {
             heading: "Dienstleister und Empfänger",
             paragraphs: [
-              "Für Hosting, E-Mail-Versand und Spamschutz können Vercel, Resend und Cloudflare Turnstile eingesetzt werden. Ihre Datenschutzbedingungen sind vor Veröffentlichung zu prüfen.",
+              "Die Website nutzt Vercel für das Hosting, Resend für den Versand von Anfragen und Cloudflare Turnstile als Spamschutz. Ihre Rollen, der Datenzugriff und die geltenden Schutzmaßnahmen müssen vor Veröffentlichung geprüft werden.",
               "Durch das Absenden wird nicht automatisch eine Buchungsplattform informiert. Mögliche internationale Datenübermittlungen und Schutzmaßnahmen müssen geprüft werden.",
             ],
           },
@@ -624,7 +624,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
           {
             heading: "Drittanbieter",
             paragraphs: [
-              "Die Website nutzt oder plant die Nutzung von Google Maps und Cloudflare Turnstile. Je nach Konfiguration können Drittverbindungen oder lokale Speicherungen entstehen.",
+              "Die Website bindet Google Maps in den Standortbereichen und Cloudflare Turnstile im Anfrageformular ein. Diese Dienste können Verbindungen zu Dritten herstellen oder Geräteinformationen speichern bzw. abrufen; das tatsächliche Verhalten muss geprüft werden.",
               "Nicht erforderliche Dienste sind zu prüfen und gegebenenfalls bis zur gültigen Einwilligung zu blockieren.",
             ],
           },
@@ -672,7 +672,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Titolare del sito",
             paragraphs: [
               "Titolare: {OWNER}. Identificativo fiscale: {TAX_ID}. Indirizzo di contatto: {ADDRESS}. E-mail: {EMAIL}.",
-              "Iscrizione al registro, se pertinente: {REGISTER}. Numero di registrazione turistica, quando richiesto: {TOURISM}.",
+              "Iscrizione al registro, se pertinente: {REGISTER}. Numero di registrazione turistica dell’alloggio: {TOURISM}.",
             ],
           },
           {
@@ -731,13 +731,13 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Finalità e basi giuridiche",
             paragraphs: [
               "I dati servono a rispondere alle richieste e, per i soggiorni, a verificare la disponibilità e svolgere attività preliminari a un’eventuale prenotazione.",
-              "Le richieste di soggiorno possono basarsi su misure precontrattuali richieste dall’interessato (art. 6, par. 1, lett. b RGPD). La base delle richieste generali va documentata prima della pubblicazione. Nessun uso promozionale senza altra base giuridica.",
+              "Le richieste di soggiorno possono basarsi su misure precontrattuali richieste dall’interessato (art. 6, par. 1, lett. b RGPD). La base giuridica delle richieste generali va definita prima della pubblicazione. I dati del modulo non saranno utilizzati per inviare pubblicità o comunicazioni commerciali.",
             ],
           },
           {
             heading: "Fornitori e destinatari",
             paragraphs: [
-              "Hosting, invio di e-mail e antispam possono coinvolgere Vercel, Resend e Cloudflare Turnstile. Le relative garanzie devono essere verificate prima della pubblicazione.",
+              "Il sito utilizza Vercel per l’hosting, Resend per l’invio delle richieste e Cloudflare Turnstile per la protezione antispam. I loro ruoli, gli accessi ai dati e le garanzie applicabili devono essere verificati prima della pubblicazione.",
               "L’invio del modulo non comporta di per sé la comunicazione alle piattaforme di prenotazione. Vanno esaminati eventuali trasferimenti internazionali.",
             ],
           },
@@ -782,7 +782,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
           {
             heading: "Servizi di terzi",
             paragraphs: [
-              "Il sito utilizza o prevede Google Maps e Cloudflare Turnstile. Secondo la configurazione, questi servizi possono collegarsi a terzi o salvare dati sul dispositivo.",
+              "Il sito integra Google Maps nelle sezioni sulla posizione e Cloudflare Turnstile nel modulo di richiesta. Questi servizi possono collegarsi a terzi o salvare e consultare dati sul dispositivo; occorre verificarne il comportamento effettivo.",
               "I servizi non indispensabili vanno verificati e, quando richiesto, bloccati fino al consenso valido.",
             ],
           },
@@ -830,7 +830,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Titular do site",
             paragraphs: [
               "Titular: {OWNER}. Número de identificação fiscal: {TAX_ID}. Morada de contacto: {ADDRESS}. E-mail: {EMAIL}.",
-              "Dados de registo, se aplicáveis: {REGISTER}. Número de registo turístico, quando exigido: {TOURISM}.",
+              "Dados de registo, se aplicáveis: {REGISTER}. Número de registo turístico do alojamento: {TOURISM}.",
             ],
           },
           {
@@ -889,13 +889,13 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Finalidades e fundamentos jurídicos",
             paragraphs: [
               "Os dados permitem responder a consultas e, para estadias, verificar a disponibilidade e preparar uma eventual reserva.",
-              "Os pedidos de estadia podem basear-se em diligências pré-contratuais solicitadas pelo titular dos dados (artigo 6.º, n.º 1, alínea b), do RGPD). O fundamento das consultas gerais deve ser documentado antes da publicação. Não haverá marketing sem fundamento adicional.",
+              "Os pedidos de estadia podem basear-se em diligências pré-contratuais solicitadas pelo titular dos dados (artigo 6.º, n.º 1, alínea b), do RGPD). O fundamento jurídico das consultas gerais deve ser definido antes da publicação. Os dados do formulário não serão utilizados para enviar publicidade ou comunicações comerciais.",
             ],
           },
           {
             heading: "Prestadores e destinatários",
             paragraphs: [
-              "O alojamento do site, os e-mails transacionais e a proteção antispam podem envolver Vercel, Resend e Cloudflare Turnstile. É necessário verificar as suas garantias antes de publicar.",
+              "O site utiliza Vercel para alojamento, Resend para envio das consultas e Cloudflare Turnstile para proteção antispam. É necessário verificar as funções dos fornecedores, o acesso aos dados e as garantias aplicáveis antes de publicar.",
               "O envio do formulário não implica, por si só, comunicar dados a plataformas de reservas. Eventuais transferências internacionais devem ser avaliadas.",
             ],
           },
@@ -940,7 +940,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
           {
             heading: "Serviços de terceiros",
             paragraphs: [
-              "O site utiliza ou prevê utilizar Google Maps e Cloudflare Turnstile. Conforme a configuração, podem existir ligações a terceiros e armazenamento de dados.",
+              "O site integra Google Maps nas secções de localização e Cloudflare Turnstile no formulário. Estes serviços podem estabelecer ligações a terceiros ou armazenar e consultar dados no dispositivo; o funcionamento efetivo deve ser verificado.",
               "Os serviços não essenciais devem ser avaliados e, quando aplicável, bloqueados até existir consentimento válido.",
             ],
           },
@@ -988,7 +988,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Beheerder van de website",
             paragraphs: [
               "Beheerder: {OWNER}. Fiscaal identificatienummer: {TAX_ID}. Contactadres: {ADDRESS}. E-mail: {EMAIL}.",
-              "Registratiegegevens, indien van toepassing: {REGISTER}. Toeristisch registratienummer, indien vermelding verplicht is: {TOURISM}.",
+              "Registratiegegevens, indien van toepassing: {REGISTER}. Toeristisch registratienummer van de accommodatie: {TOURISM}.",
             ],
           },
           {
@@ -1047,13 +1047,13 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Doeleinden en rechtsgronden",
             paragraphs: [
               "De gegevens dienen om vragen te beantwoorden en, bij een verblijf, de beschikbaarheid te controleren en een mogelijke boeking voor te bereiden.",
-              "Een verblijfsaanvraag kan worden verwerkt als precontractuele stap op verzoek van de betrokkene (artikel 6 lid 1 onder b AVG). De grondslag voor algemene vragen moet vóór publicatie worden vastgesteld. Zonder aanvullende rechtsgrond gebruiken we de gegevens niet voor reclame.",
+              "Een verblijfsaanvraag kan worden verwerkt als precontractuele stap op verzoek van de betrokkene (artikel 6 lid 1 onder b AVG). De rechtsgrond voor algemene vragen moet vóór publicatie worden vastgesteld. Formuliergegevens worden niet gebruikt om reclame of commerciële berichten te versturen.",
             ],
           },
           {
             heading: "Dienstverleners en ontvangers",
             paragraphs: [
-              "Voor hosting, e-mail en spambescherming kunnen Vercel, Resend en Cloudflare Turnstile betrokken zijn. Hun voorwaarden en waarborgen moeten worden gecontroleerd.",
+              "De website gebruikt Vercel voor hosting, Resend voor het versturen van aanvragen en Cloudflare Turnstile voor spambescherming. Hun rollen, toegang tot gegevens en toepasselijke waarborgen moeten vóór publicatie worden gecontroleerd.",
               "Het versturen van een formulier betekent niet automatisch dat gegevens met boekingsplatforms worden gedeeld. Internationale doorgiften en waarborgen moeten worden beoordeeld.",
             ],
           },
@@ -1098,7 +1098,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
           {
             heading: "Diensten van derden",
             paragraphs: [
-              "De website gebruikt of is van plan Google Maps en Cloudflare Turnstile te gebruiken. Afhankelijk van de instellingen kunnen deze verbindingen met derden maken of gegevens opslaan.",
+              "De website bevat Google Maps in de locatieonderdelen en Cloudflare Turnstile in het aanvraagformulier. Deze diensten kunnen verbinding maken met derden en gegevens op het apparaat opslaan of uitlezen; het daadwerkelijke gedrag moet worden gecontroleerd.",
               "Niet-noodzakelijke diensten moeten worden beoordeeld en zo nodig geblokkeerd totdat geldige toestemming is verkregen.",
             ],
           },
@@ -1146,7 +1146,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Właściciel witryny",
             paragraphs: [
               "Właściciel: {OWNER}. Numer identyfikacji podatkowej: {TAX_ID}. Adres do korespondencji: {ADDRESS}. Adres e-mail: {EMAIL}.",
-              "Dane rejestrowe, jeśli są wymagane: {REGISTER}. Numer rejestracyjny obiektu turystycznego, jeśli jego podanie na stronie jest obowiązkowe: {TOURISM}.",
+              "Dane rejestrowe, jeśli są wymagane: {REGISTER}. Numer rejestracyjny obiektu turystycznego: {TOURISM}.",
             ],
           },
           {
@@ -1205,13 +1205,13 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             heading: "Cel i podstawa prawna przetwarzania",
             paragraphs: [
               "Dane wykorzystujemy do odpowiadania na zapytania oraz, w przypadku zapytań o pobyt, do sprawdzenia dostępności i podjęcia działań poprzedzających ewentualną rezerwację.",
-              "Obsługa zapytania o pobyt może opierać się na działaniach podejmowanych na żądanie osoby, której dane dotyczą, przed zawarciem umowy (art. 6 ust. 1 lit. b RODO). W przypadku zapytań ogólnych należy określić i udokumentować odpowiednią podstawę prawną. Nie będziemy wykorzystywać danych w celach reklamowych bez odrębnej podstawy prawnej.",
+              "Obsługa zapytania o pobyt może opierać się na działaniach podejmowanych na żądanie osoby, której dane dotyczą, przed zawarciem umowy (art. 6 ust. 1 lit. b RODO). Podstawę prawną zapytań ogólnych należy określić przed publikacją. Dane z formularza nie będą wykorzystywane do wysyłania reklam ani wiadomości marketingowych.",
             ],
           },
           {
             heading: "Dostawcy usług i odbiorcy danych",
             paragraphs: [
-              "W obsłudze witryny mogą uczestniczyć dostawcy hostingu, poczty transakcyjnej i ochrony antyspamowej, tacy jak Vercel, Resend i Cloudflare Turnstile. Zakres ich dostępu do danych oraz stosowane zabezpieczenia należy udokumentować przed opublikowaniem tej polityki.",
+              "Witryna korzysta z Vercel do hostingu, Resend do wysyłania zapytań oraz Cloudflare Turnstile do ochrony antyspamowej. Zakres ich ról, dostępu do danych i stosowane zabezpieczenia należy zweryfikować przed opublikowaniem tej polityki.",
               "Samo wysłanie formularza nie powinno skutkować przekazaniem danych platformom rezerwacyjnym, chyba że będzie to uzasadnione i uprzednio zakomunikowane. Należy sprawdzić możliwość przekazywania danych poza Europejski Obszar Gospodarczy oraz odpowiednie zabezpieczenia.",
             ],
           },
@@ -1256,7 +1256,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
           {
             heading: "Usługi podmiotów trzecich",
             paragraphs: [
-              "Strona korzysta lub planuje korzystać z usług zewnętrznych, w tym Google Maps i Cloudflare Turnstile. Ich integracja może oznaczać połączenia z podmiotami trzecimi oraz, zależnie od konfiguracji, zapisywanie danych na urządzeniu.",
+              "Strona korzysta z Google Maps w sekcjach lokalizacji i Cloudflare Turnstile w formularzu. Usługi te mogą łączyć się z podmiotami trzecimi oraz zapisywać lub odczytywać dane na urządzeniu; ich rzeczywiste działanie wymaga weryfikacji.",
               "Przed uruchomieniem zasobów, które nie są niezbędne do korzystania ze strony, należy sprawdzić, czy wymagają zgody, a jeśli tak, zablokować ich ładowanie do czasu jej uzyskania.",
             ],
           },

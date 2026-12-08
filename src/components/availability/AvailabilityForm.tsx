@@ -12,15 +12,10 @@ import type { AvailabilityDateSelection } from "./AvailabilityCalendar";
 import TurnstileVerification from "./TurnstileVerification";
 
 /**
- * CASA ROCÍO — FORMULARIO DE CONSULTA Y ENVÍO
- *
- * Recibe las fechas del calendario mediante `selection`.
- * Antes de mostrar el resumen de una estancia, vuelve a consultar la API.
- * Una consulta general no requiere fechas ni disponibilidad iCal.
- *
- * Envía a /api/consultas después de verificar los datos y el antispam.
- * No formaliza reservas ni bloquea fechas. Requiere configuración privada
- * y una política de privacidad publicada antes de activar el envío.
+ * CASA ROCÍO — FORMULARIO DIRECTO DE CONSULTAS
+ * Un único paso: datos, consentimiento, Turnstile y envío.
+ * El servidor revalida la disponibilidad y envía el correo mediante Resend.
+ * Nunca confirma ni bloquea una reserva automáticamente.
  */
 
 type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
@@ -35,22 +30,11 @@ type FormValues = {
   message: string;
 };
 
-type Review = {
-  kind: EnquiryKind;
-  guests: number | null;
-  checkIn: string | null;
-  checkOut: string | null;
-  fullName: string;
-  email: string;
-  phone: string;
-  message: string;
-};
-
 export type AvailabilityFormProps = {
   selection: AvailabilityDateSelection;
   selectionRevision?: number;
   className?: string;
-  /** URL real de la política de privacidad ya publicada. Sin ella no se envía. */
+  /** Enlace a la política de privacidad revisada y publicada. */
   privacyPolicyHref?: string;
 };
 
@@ -703,9 +687,9 @@ function readLocalDay(): string {
     month: "2-digit",
     day: "2-digit",
   }).formatToParts(new Date());
-  const find = (type: string) =>
-    parts.find((part) => part.type === type)?.value ?? "";
-  return `${find("year")}-${find("month")}-${find("day")}`;
+  const part = (type: string) =>
+    parts.find((value) => value.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
 function formatDay(date: string, locale: string): string {
@@ -721,23 +705,6 @@ function countNights(checkIn: string, checkOut: string): number {
   const from = Date.parse(`${checkIn}T00:00:00Z`);
   const to = Date.parse(`${checkOut}T00:00:00Z`);
   return (to - from) / 86_400_000;
-}
-
-function isBlockedDateResponse(data: unknown): data is {
-  status: "ok";
-  from: string;
-  until: string;
-  blockedDates: string[];
-} {
-  if (!data || typeof data !== "object") return false;
-  const result = data as Record<string, unknown>;
-  return (
-    result.status === "ok" &&
-    typeof result.from === "string" &&
-    typeof result.until === "string" &&
-    Array.isArray(result.blockedDates) &&
-    result.blockedDates.every((day: unknown) => typeof day === "string")
-  );
 }
 
 type SubmitResponse = {
@@ -771,107 +738,94 @@ export default function AvailabilityForm({
     phone: "",
     message: "",
   });
-  // El calendario puede cambiar desde el componente hermano.
-  // Asociamos los resultados a la revisión de fechas que los originó,
-  // sin tener que reiniciar estados durante un useEffect.
-  const [reviewState, setReview] = useState<{
-    revision: number;
-    data: Review;
-  } | null>(null);
-  const [errorState, setErrorState] = useState<{
-    revision: number;
-    message: string;
-  } | null>(null);
-  const [checkingRevision, setCheckingRevision] = useState<number | null>(null);
-  const requestVersion = useRef(0);
-  const honeypotRef = useRef<HTMLInputElement>(null);
-  const submissionIdRef = useRef<string | null>(null);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileAttempt, setTurnstileAttempt] = useState(0);
   const [isSending, setIsSending] = useState(false);
-  const [sentReference, setSentReference] = useState<string | null>(null);
+  const [errorState, setErrorState] = useState<{
+    revision: number;
+    message: string;
+  } | null>(null);
+  const [sentState, setSentState] = useState<{
+    revision: number;
+    reference: string;
+  } | null>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  const requestIdRef = useRef<string | null>(null);
+  const sendingRef = useRef(false);
 
-  const review =
-    reviewState?.revision === selectionRevision &&
-    (reviewState.data.kind !== "stay" ||
-      (reviewState.data.checkIn === selection.checkIn &&
-        reviewState.data.checkOut === selection.checkOut))
-      ? reviewState.data
-      : null;
+  // Al cambiar las fechas, una nueva consulta no reutiliza la referencia anterior.
+  useEffect(() => {
+    requestIdRef.current = null;
+  }, [selectionRevision]);
+
   const error =
     errorState?.revision === selectionRevision ? errorState.message : "";
-  const isChecking = checkingRevision === selectionRevision;
+  const sentReference =
+    sentState?.revision === selectionRevision ? sentState.reference : null;
 
   function setError(message: string): void {
     setErrorState(message ? { revision: selectionRevision, message } : null);
-  }
-
-  function setIsChecking(checking: boolean): void {
-    setCheckingRevision(checking ? selectionRevision : null);
-  }
-
-  function invalidateReview(): void {
-    requestVersion.current += 1;
-    submissionIdRef.current = null;
-    setReview(null);
-    setError("");
-    setIsChecking(false);
-    setPrivacyAccepted(false);
-    setTurnstileToken("");
-    setSentReference(null);
   }
 
   function setField<Key extends keyof FormValues>(
     key: Key,
     value: FormValues[Key],
   ): void {
-    invalidateReview();
     setFields((current) => ({ ...current, [key]: value }));
+    setError("");
+    setSentState(null);
+    requestIdRef.current = null;
   }
 
-  useEffect(() => {
-    // Invalidar comprobaciones pendientes cuando el usuario cambia las fechas.
-    // Los resultados obsoletos se ocultan por selectionRevision, sin setState aquí.
-    requestVersion.current += 1;
-  }, [selectionRevision, selection.checkIn, selection.checkOut]);
-
-  async function handlePreview(
+  async function handleSubmit(
     event: FormEvent<HTMLFormElement>,
   ): Promise<void> {
     event.preventDefault();
-    const version = ++requestVersion.current;
-    setError("");
-    setReview(null);
+    if (sendingRef.current || sentReference) return;
 
-    // Leer los valores reales de los controles: algunos navegadores rellenan
-    // campos automáticamente sin sincronizar inmediatamente el estado de React.
-    const formData = new FormData(event.currentTarget);
-    const fieldValue = (name: string, fallback: string): string => {
-      const value = formData.get(name);
+    if (!privacyPolicyHref) {
+      setError(t.privacyPending);
+      return;
+    }
+    if (!privacyAccepted) {
+      setError(t.consent);
+      return;
+    }
+    if (!turnstileSiteKey || !turnstileToken) {
+      setError(t.turnstilePending);
+      return;
+    }
+
+    // Leer los campos del formulario evita pérdidas de autocompletado del navegador.
+    const data = new FormData(event.currentTarget);
+    const read = (name: string, fallback: string): string => {
+      const value = data.get(name);
       return (typeof value === "string" ? value : fallback).trim();
     };
-    const fullName = fieldValue("fullName", fields.fullName);
-    const email = fieldValue("email", fields.email);
-    const phone = fieldValue("tel", fields.phone);
-    const message = fieldValue("message", fields.message);
+    const fullName = read("fullName", fields.fullName);
+    const email = read("email", fields.email);
+    const phone = read("tel", fields.phone);
+    const message = read("message", fields.message);
 
-    if (fullName.length < 2 || !email) return;
-
+    if (
+      fullName.length < 2 ||
+      !email ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
+      setError(t.sendValidationError);
+      return;
+    }
     if (fields.kind === "general" && !message) {
       setError(t.emptyMessage);
       return;
     }
 
     const guests = fields.kind === "stay" ? Number(fields.guests) : null;
-    if (
-      fields.kind === "stay" &&
-      (guests === null || !Number.isInteger(guests) || guests < 1 || guests > 4)
-    )
-      return;
+    const checkIn = fields.kind === "stay" ? selection.checkIn : null;
+    const checkOut = fields.kind === "stay" ? selection.checkOut : null;
 
     if (fields.kind === "stay") {
-      const { checkIn, checkOut } = selection;
       if (!checkIn || !checkOut) {
         setError(t.incompleteDates);
         return;
@@ -881,136 +835,72 @@ export default function AvailabilityForm({
         checkIn < readLocalDay() ||
         !Number.isInteger(nights) ||
         nights < 1 ||
-        nights > 365
+        nights > 365 ||
+        guests === null ||
+        !Number.isInteger(guests) ||
+        guests < 1 ||
+        guests > 4
       ) {
         setError(t.invalidDates);
         return;
       }
-
-      setIsChecking(true);
-      try {
-        const query = new URLSearchParams({ from: checkIn, until: checkOut });
-        const response = await fetch(
-          `/api/disponibilidad?${query.toString()}`,
-          {
-            cache: "no-store",
-          },
-        );
-        if (!response.ok) throw new Error("Unavailable");
-        const result: unknown = await response.json();
-        if (
-          !isBlockedDateResponse(result) ||
-          result.from !== checkIn ||
-          result.until !== checkOut
-        ) {
-          throw new Error("Invalid response");
-        }
-        if (version !== requestVersion.current) return;
-        if (
-          result.blockedDates.some((day) => day >= checkIn && day < checkOut)
-        ) {
-          setError(t.booked);
-          return;
-        }
-      } catch {
-        if (version === requestVersion.current) setError(t.notAvailable);
-        return;
-      } finally {
-        if (version === requestVersion.current) setIsChecking(false);
-      }
     }
 
-    if (version !== requestVersion.current) return;
-    submissionIdRef.current = crypto.randomUUID();
-    setPrivacyAccepted(false);
-    setTurnstileToken("");
-    setTurnstileAttempt((current) => current + 1);
-    setReview({
-      revision: selectionRevision,
-      data: {
-        kind: fields.kind,
-        checkIn: fields.kind === "stay" ? selection.checkIn : null,
-        checkOut: fields.kind === "stay" ? selection.checkOut : null,
-        guests,
-        fullName,
-        email,
-        phone,
-        message,
-      },
-    });
-  }
-
-  async function handleSend(): Promise<void> {
-    if (
-      !review ||
-      isSending ||
-      !privacyAccepted ||
-      !privacyPolicyHref ||
-      !turnstileToken
-    )
-      return;
-    if (!turnstileSiteKey) return;
-
-    const requestId = submissionIdRef.current ?? crypto.randomUUID();
-    submissionIdRef.current = requestId;
-    const version = ++requestVersion.current;
-    setError("");
+    const requestId = requestIdRef.current ?? crypto.randomUUID();
+    requestIdRef.current = requestId;
+    sendingRef.current = true;
     setIsSending(true);
+    setError("");
 
     try {
+      // /api/consultas revalida Turnstile y, en consultas de estancia,
+      // vuelve a comprobar las noches de Airbnb y Booking antes de enviar.
       const response = await fetch("/api/consultas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         cache: "no-store",
         body: JSON.stringify({
-          kind: review.kind,
+          kind: fields.kind,
           locale,
-          fullName: review.fullName,
-          email: review.email,
-          phone: review.phone,
-          message: review.message,
-          guests: review.guests,
-          checkIn: review.checkIn,
-          checkOut: review.checkOut,
+          fullName,
+          email,
+          phone,
+          message,
+          guests,
+          checkIn,
+          checkOut,
           requestId,
           turnstileToken,
-          privacyAccepted,
+          privacyAccepted: true,
           website: honeypotRef.current?.value ?? "",
         }),
       });
-
       const result = parseSubmitResponse(await response.json());
-      if (version !== requestVersion.current) return;
       if (
         response.ok &&
         result.status === "ok" &&
         result.reference === requestId
       ) {
-        setSentReference(requestId);
-        setReview(null);
+        setSentState({ revision: selectionRevision, reference: requestId });
         setPrivacyAccepted(false);
-        setTurnstileToken("");
-        return;
+      } else {
+        const code = typeof result.code === "string" ? result.code : "";
+        if (code === "SEND_NOT_CONFIGURED") setError(t.sendConfigError);
+        else if (code === "INVALID_FORM") setError(t.sendValidationError);
+        else if (code === "CALENDAR_UNAVAILABLE")
+          setError(t.sendAvailabilityError);
+        else if (code === "DATES_UNAVAILABLE") setError(t.sendBookedError);
+        else if (code === "VERIFICATION_FAILED")
+          setError(t.sendVerificationError);
+        else setError(t.sendError);
       }
-      const code = typeof result.code === "string" ? result.code : "";
-      if (code === "SEND_NOT_CONFIGURED") setError(t.sendConfigError);
-      else if (code === "INVALID_FORM") setError(t.sendValidationError);
-      else if (code === "CALENDAR_UNAVAILABLE")
-        setError(t.sendAvailabilityError);
-      else if (code === "DATES_UNAVAILABLE") setError(t.sendBookedError);
-      else if (code === "VERIFICATION_FAILED")
-        setError(t.sendVerificationError);
-      else setError(t.sendError);
-      // Los tokens de Turnstile son de un solo uso: solicitar uno nuevo.
-      setTurnstileToken("");
-      setTurnstileAttempt((current) => current + 1);
     } catch {
-      if (version === requestVersion.current) {
-        setError(t.sendError);
-        setTurnstileToken("");
-        setTurnstileAttempt((current) => current + 1);
-      }
+      setError(t.sendError);
     } finally {
+      // Los tokens de Turnstile solo se usan una vez.
+      setTurnstileToken("");
+      setTurnstileAttempt((attempt) => attempt + 1);
+      sendingRef.current = false;
       setIsSending(false);
     }
   }
@@ -1040,9 +930,7 @@ export default function AvailabilityForm({
       <form
         autoComplete="on"
         className="mt-7 space-y-5"
-        onSubmit={(event: FormEvent<HTMLFormElement>) =>
-          void handlePreview(event)
-        }
+        onSubmit={(event) => void handleSubmit(event)}
       >
         <div>
           <label htmlFor="availability-kind" className={labelClass}>
@@ -1055,6 +943,7 @@ export default function AvailabilityForm({
             onChange={(event: ChangeEvent<HTMLSelectElement>) =>
               setField("kind", event.currentTarget.value as EnquiryKind)
             }
+            disabled={isSending}
             className={inputClass}
           >
             <option value="stay">{t.stay}</option>
@@ -1069,7 +958,6 @@ export default function AvailabilityForm({
                 {t.provisional}
               </p>
             </div>
-
             <div>
               <p className={labelClass}>{t.chosenDates}</p>
               <div className="mt-2 grid grid-cols-2 gap-3">
@@ -1101,7 +989,6 @@ export default function AvailabilityForm({
                 {t.selectDates} ↗
               </a>
             </div>
-
             <div>
               <label htmlFor="availability-guests" className={labelClass}>
                 {t.guests}
@@ -1113,6 +1000,7 @@ export default function AvailabilityForm({
                 onChange={(event: ChangeEvent<HTMLSelectElement>) =>
                   setField("guests", event.currentTarget.value)
                 }
+                disabled={isSending}
                 required
                 className={inputClass}
               >
@@ -1142,11 +1030,11 @@ export default function AvailabilityForm({
               setField("fullName", event.currentTarget.value)
             }
             placeholder={t.namePlaceholder}
+            disabled={isSending}
             required
             className={inputClass}
           />
         </div>
-
         <div>
           <label htmlFor="availability-email" className={labelClass}>
             {t.email}
@@ -1162,11 +1050,11 @@ export default function AvailabilityForm({
               setField("email", event.currentTarget.value)
             }
             placeholder={t.emailPlaceholder}
+            disabled={isSending}
             required
             className={inputClass}
           />
         </div>
-
         <div>
           <label htmlFor="availability-phone" className={labelClass}>
             {t.phone}
@@ -1182,10 +1070,10 @@ export default function AvailabilityForm({
               setField("phone", event.currentTarget.value)
             }
             placeholder={t.phonePlaceholder}
+            disabled={isSending}
             className={inputClass}
           />
         </div>
-
         <div>
           <label htmlFor="availability-message" className={labelClass}>
             {t.message}
@@ -1193,6 +1081,8 @@ export default function AvailabilityForm({
           <textarea
             id="availability-message"
             name="message"
+            rows={4}
+            maxLength={2000}
             value={fields.message}
             onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
               setField("message", event.currentTarget.value)
@@ -1203,13 +1093,79 @@ export default function AvailabilityForm({
                 : t.messagePlaceholderGeneral
             }
             required={fields.kind === "general"}
-            rows={4}
-            maxLength={2000}
+            disabled={isSending}
             className="mt-2 block min-h-28 w-full resize-y rounded-none border border-[#DCD5CA] bg-[#FFFCF8] px-4 py-3 text-sm leading-6 text-[#253B33] outline-none transition-colors placeholder:text-[#9C9B92] focus:border-[#A9775D] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#A9775D]"
           />
         </div>
 
-        {error && !review && (
+        <div className="space-y-4 border-t border-[#D1C8BA] pt-5">
+          {privacyPolicyHref ? (
+            <>
+              <a
+                href={privacyPolicyHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex border-b border-[#A9775D] pb-1 text-sm font-semibold text-[#805640] hover:text-[#29443B]"
+              >
+                {t.privacyLink} ↗
+              </a>
+              <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-[#253B33]">
+                <input
+                  type="checkbox"
+                  required
+                  checked={privacyAccepted}
+                  onChange={(event: ChangeEvent<HTMLInputElement>) =>
+                    setPrivacyAccepted(event.currentTarget.checked)
+                  }
+                  disabled={isSending}
+                  className="mt-1 size-4 shrink-0 accent-[#29443B]"
+                />
+                <span>{t.consent}</span>
+              </label>
+            </>
+          ) : (
+            <p
+              role="note"
+              className="border-l-3 border-[#B77B61] bg-[#FAF5ED] px-4 py-3 text-sm leading-6 text-[#714A3B]"
+            >
+              {t.privacyPending}
+            </p>
+          )}
+
+          {turnstileSiteKey ? (
+            <div>
+              <p className={labelClass}>{t.verify}</p>
+              <div className="mt-3">
+                <TurnstileVerification
+                  key={turnstileAttempt}
+                  siteKey={turnstileSiteKey}
+                  onTokenChange={setTurnstileToken}
+                />
+              </div>
+            </div>
+          ) : (
+            <p
+              role="note"
+              className="border-l-3 border-[#B77B61] bg-[#FAF5ED] px-4 py-3 text-sm leading-6 text-[#714A3B]"
+            >
+              {t.turnstilePending}
+            </p>
+          )}
+        </div>
+
+        {/* Campo trampa antispam, invisible para las personas. */}
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="availability-website">Website</label>
+          <input
+            id="availability-website"
+            ref={honeypotRef}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
+        {error && (
           <p
             role="alert"
             className="border-l-3 border-[#B77B61] bg-[#FAF5ED] px-4 py-3 text-sm leading-6 text-[#714A3B]"
@@ -1217,199 +1173,45 @@ export default function AvailabilityForm({
             {error}
           </p>
         )}
+        {sentReference && (
+          <div
+            role="status"
+            className="border-l-4 border-[#29443B] bg-[#F4F8F4] px-4 py-4"
+          >
+            <h3 className="font-serif text-2xl text-[#253B33]">
+              {t.sentTitle}
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-[#57675D]">
+              {t.sentText}
+            </p>
+            <p className="mt-2 break-all text-xs text-[#57675D]">
+              {t.reference}: {sentReference}
+            </p>
+          </div>
+        )}
 
         <button
           type="submit"
-          disabled={isChecking}
-          className="group flex min-h-15 w-full items-center justify-between gap-3 bg-[#29443B] px-6 py-4 text-left text-sm font-semibold text-white transition-colors hover:bg-[#38584C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A9775D] disabled:cursor-wait disabled:opacity-60"
+          disabled={
+            isSending ||
+            Boolean(sentReference) ||
+            !privacyPolicyHref ||
+            !privacyAccepted ||
+            !turnstileToken ||
+            !turnstileSiteKey
+          }
+          className="group flex min-h-15 w-full items-center justify-between gap-3 bg-[#29443B] px-6 py-4 text-left text-sm font-semibold text-white transition-colors hover:bg-[#38584C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A9775D] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isChecking ? t.checking : t.preview}
+          {isSending ? t.sending : t.send}
           <span
             aria-hidden="true"
-            className="text-xl font-normal transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="text-xl font-normal transition-transform group-hover:translate-x-0.5"
           >
             ↗
           </span>
         </button>
       </form>
-
       <p className="mt-4 text-xs leading-6 text-[#748078]">{t.belowForm}</p>
-
-      {sentReference && (
-        <div
-          role="status"
-          className="mt-7 border-l-4 border-[#29443B] bg-[#F4F8F4] px-5 py-5"
-        >
-          <h3 className="font-serif text-2xl text-[#253B33]">{t.sentTitle}</h3>
-          <p className="mt-2 text-sm leading-7 text-[#57675D]">{t.sentText}</p>
-          <p className="mt-3 break-all text-xs text-[#57675D]">
-            {t.reference}: {sentReference}
-          </p>
-        </div>
-      )}
-
-      {review && (
-        <section
-          aria-labelledby="availability-review-title"
-          className="mt-8 border-t border-[#D1C8BA] pt-6"
-        >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#AD7659]">
-            {t.reviewIntro}
-          </p>
-          <h3
-            id="availability-review-title"
-            className="mt-2 font-serif text-2xl text-[#253B33]"
-          >
-            {t.reviewTitle}
-          </h3>
-          <dl className="mt-5 space-y-3 text-sm">
-            <div className="flex flex-wrap justify-between gap-x-5 gap-y-1 border-b border-[#D9D1C6] pb-3">
-              <dt className="font-semibold text-[#57675D]">{t.kindLabel}</dt>
-              <dd className="text-[#253B33]">
-                {review.kind === "stay" ? t.stay : t.general}
-              </dd>
-            </div>
-            {review.kind === "stay" && review.checkIn && review.checkOut && (
-              <>
-                <div className="flex flex-wrap justify-between gap-x-5 gap-y-1 border-b border-[#D9D1C6] pb-3">
-                  <dt className="font-semibold text-[#57675D]">
-                    {t.chosenDates}
-                  </dt>
-                  <dd className="text-[#253B33]">
-                    {formatDay(review.checkIn, intlLocale)} –{" "}
-                    {formatDay(review.checkOut, intlLocale)}
-                    {" · "}
-                    {countNights(review.checkIn, review.checkOut)}{" "}
-                    {countNights(review.checkIn, review.checkOut) === 1
-                      ? t.oneNight
-                      : t.nights}
-                  </dd>
-                </div>
-                <div className="flex flex-wrap justify-between gap-x-5 gap-y-1 border-b border-[#D9D1C6] pb-3">
-                  <dt className="font-semibold text-[#57675D]">{t.guests}</dt>
-                  <dd className="text-[#253B33]">{review.guests}</dd>
-                </div>
-              </>
-            )}
-            <div className="flex flex-wrap justify-between gap-x-5 gap-y-1 border-b border-[#D9D1C6] pb-3">
-              <dt className="font-semibold text-[#57675D]">{t.name}</dt>
-              <dd className="max-w-full wrap-break-word text-[#253B33]">
-                {review.fullName}
-              </dd>
-            </div>
-            <div className="flex flex-wrap justify-between gap-x-5 gap-y-1 border-b border-[#D9D1C6] pb-3">
-              <dt className="font-semibold text-[#57675D]">{t.email}</dt>
-              <dd className="max-w-full break-all text-[#253B33]">
-                {review.email}
-              </dd>
-            </div>
-            {review.phone && (
-              <div className="flex flex-wrap justify-between gap-x-5 gap-y-1 border-b border-[#D9D1C6] pb-3">
-                <dt className="font-semibold text-[#57675D]">{t.phone}</dt>
-                <dd className="text-[#253B33]">{review.phone}</dd>
-              </div>
-            )}
-            <div className="border-b border-[#D9D1C6] pb-3">
-              <dt className="font-semibold text-[#57675D]">{t.message}</dt>
-              <dd className="mt-2 whitespace-pre-wrap wrap-break-word text-[#253B33]">
-                {review.message || t.noMessage}
-              </dd>
-            </div>
-          </dl>
-          <p className="mt-5 border-l-3 border-[#B77B61] bg-[#FAF5ED] px-4 py-4 text-sm leading-6 text-[#5E6F62]">
-            {t.reviewDisclaimer}
-          </p>
-          <div className="mt-6 space-y-4">
-            {privacyPolicyHref ? (
-              <>
-                <a
-                  href={privacyPolicyHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex border-b border-[#A9775D] pb-1 text-sm font-semibold text-[#805640] hover:text-[#29443B]"
-                >
-                  {t.privacyLink} ↗
-                </a>
-                <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-[#253B33]">
-                  <input
-                    type="checkbox"
-                    checked={privacyAccepted}
-                    onChange={(event: ChangeEvent<HTMLInputElement>) =>
-                      setPrivacyAccepted(event.currentTarget.checked)
-                    }
-                    disabled={isSending}
-                    className="mt-1 size-4 shrink-0 accent-[#29443B]"
-                  />
-                  <span>{t.consent}</span>
-                </label>
-              </>
-            ) : (
-              <p
-                role="note"
-                className="border-l-3 border-[#B77B61] bg-[#FAF5ED] px-4 py-3 text-sm leading-6 text-[#714A3B]"
-              >
-                {t.privacyPending}
-              </p>
-            )}
-            {turnstileSiteKey ? (
-              <div>
-                <p className={labelClass}>{t.verify}</p>
-                <div className="mt-3">
-                  <TurnstileVerification
-                    key={turnstileAttempt}
-                    siteKey={turnstileSiteKey}
-                    onTokenChange={setTurnstileToken}
-                  />
-                </div>
-              </div>
-            ) : (
-              <p
-                role="note"
-                className="border-l-3 border-[#B77B61] bg-[#FAF5ED] px-4 py-3 text-sm leading-6 text-[#714A3B]"
-              >
-                {t.turnstilePending}
-              </p>
-            )}
-            <div aria-hidden="true" className="sr-only">
-              <label htmlFor="availability-website">Website</label>
-              <input
-                id="availability-website"
-                ref={honeypotRef}
-                type="text"
-                autoComplete="off"
-                tabIndex={-1}
-              />
-            </div>
-            <button
-              type="button"
-              onClick={() => void handleSend()}
-              disabled={
-                isSending ||
-                !privacyPolicyHref ||
-                !privacyAccepted ||
-                !turnstileToken ||
-                !turnstileSiteKey
-              }
-              className="flex min-h-14 w-full items-center justify-center bg-[#29443B] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#38584C] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {isSending ? t.sending : t.send}
-            </button>
-            {error && (
-              <p role="alert" className="text-sm leading-6 text-[#8F453F]">
-                {error}
-              </p>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => invalidateReview()}
-            className="mt-4 border-b border-[#A9775D] pb-1 text-sm font-semibold text-[#805640] hover:text-[#29443B]"
-          >
-            {t.change}
-          </button>
-        </section>
-      )}
     </section>
   );
 }

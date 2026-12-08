@@ -607,7 +607,14 @@ function AvailabilityCalendarContent({
     }
 
     if (intervalHasBlockedNights(selection.checkIn, day, blocked)) {
-      setSelectionError(true);
+      if (!isBlocked) {
+        // Si hay reservas intermedias, comenzar una nueva selección
+        // desde la fecha libre que acaba de pulsar el usuario.
+        updateSelection({ checkIn: day, checkOut: null });
+      } else {
+        setSelectionError(true);
+      }
+
       return;
     }
 

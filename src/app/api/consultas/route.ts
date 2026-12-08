@@ -15,9 +15,10 @@
  */
 
 import { getBlockedDates } from "@/lib/availability";
+import { legalPagesReady } from "@/config/legal";
 
 type EnquiryKind = "stay" | "general";
-type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl";
+type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 
 type Enquiry = {
   kind: EnquiryKind;
@@ -78,7 +79,7 @@ function parseEnquiry(value: unknown): Enquiry | null {
 
   const locale: Locale =
     typeof form.locale === "string" &&
-    ["es", "en", "fr", "de", "it", "pt", "nl"].includes(form.locale)
+    ["es", "en", "fr", "de", "it", "pt", "nl", "pl"].includes(form.locale)
       ? (form.locale as Locale)
       : "es";
 
@@ -243,13 +244,30 @@ async function sendToProperty(form: Enquiry): Promise<boolean> {
       cache: "no-store",
       signal: AbortSignal.timeout(12_000),
     });
-    return response.ok;
+    if (!response.ok) {
+      // Solo el estado HTTP: no registrar claves, correos ni datos personales.
+      console.error(`[Casa Rocío consultas] Resend HTTP ${response.status}`);
+      return false;
+    }
+    return true;
   } catch {
+    console.error("[Casa Rocío consultas] No se pudo contactar con Resend.");
     return false;
   }
 }
 
 export async function POST(request: Request): Promise<Response> {
+  // Protección en servidor: no basta con ocultar el botón del navegador.
+  // Las pruebas locales pueden hacerse con datos propios o ficticios,
+  // pero en producción no se reciben consultas sin política aprobada.
+  if (process.env.NODE_ENV === "production" && !legalPagesReady) {
+    return json(
+      "SEND_NOT_CONFIGURED",
+      "El envío está pendiente de publicar la política de privacidad.",
+      503,
+    );
+  }
+
   // El formulario funciona en el mismo origen. No se habilita CORS.
   const origin = request.headers.get("origin");
   const requestUrl = new URL(request.url);

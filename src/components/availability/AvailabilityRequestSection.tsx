@@ -89,6 +89,17 @@ export default function AvailabilityRequestSection() {
   const locale =
     currentLocale in translations ? (currentLocale as SupportedLocale) : "es";
   const t = translations[locale];
+
+  // Pruebas exclusivamente en Next.js development, con activación expresa.
+  // En producción, el formulario exige páginas legales revisadas y aprobadas.
+  const localEmailTest =
+    process.env.NODE_ENV === "development" &&
+    process.env.NEXT_PUBLIC_CASA_ROCIO_TEST_EMAIL === "true";
+  const privacyPolicyHref =
+    legalPagesReady || localEmailTest
+      ? `/${usefulLocale}/privacidad`
+      : undefined;
+
   const [selection, setSelection] = useState<AvailabilityDateSelection>({
     checkIn: null,
     checkOut: null,
@@ -134,10 +145,9 @@ export default function AvailabilityRequestSection() {
           <AvailabilityForm
             selection={selection}
             selectionRevision={selectionRevision}
-            // Solo habilitar el envío con la política legal revisada y aprobada.
-            privacyPolicyHref={
-              legalPagesReady ? `/${usefulLocale}/privacidad` : undefined
-            }
+            // Las pruebas locales se activan con una variable explícita.
+            // En producción SOLO se habilita con legalPagesReady.
+            privacyPolicyHref={privacyPolicyHref}
           />
         </div>
       </div>

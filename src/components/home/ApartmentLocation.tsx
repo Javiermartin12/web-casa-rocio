@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useLocale } from "next-intl";
 
@@ -6,8 +6,8 @@ import { useLocale } from "next-intl";
  * CASA ROCÍO — UBICACIÓN EN LA HOME
  *
  * Ocho idiomas: es, en, fr, de, it, nl, pl y pt.
- * Ubicación: Calle Sorolla 5, Edificio Morasol,
- * 6.ª planta, puerta 15, 29780 Nerja (Málaga).
+ * Ubicación pública: C/ Sorolla, 5, Nerja (Málaga).
+ * Nerja (Málaga).
  *
  * La Home utiliza un bloque editorial con el mapa como protagonista.
  * La página «Apartamento» conserva la información de acceso detallada.
@@ -15,8 +15,8 @@ import { useLocale } from "next-intl";
  */
 
 const MAP_QUERY = "Calle Sorolla 5, 29780 Nerja, Málaga, España";
-const ADDRESS_STREET = "Calle Sorolla, 5";
-const ADDRESS_BUILDING = "Edificio Morasol";
+const ADDRESS_STREET = "C/ Sorolla, 5";
+const ADDRESS_BUILDING = "";
 
 type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "nl" | "pl" | "pt";
 
@@ -40,7 +40,7 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Encuentra el apartamento y prepara tu llegada. Consulta su ubicación en el mapa y descubre cómo llegar directamente a Casa Rocío.",
     locationLabel: "DIRECCIÓN DEL APARTAMENTO",
-    addressDetail: "6.ª planta, puerta 15 · 29780 Nerja (Málaga)",
+    addressDetail: "Nerja (Málaga)",
     action: "CÓMO LLEGAR",
     mapTitle: "Ubicación de Casa Rocío en Calle Sorolla 5, Nerja",
   },
@@ -51,7 +51,7 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Find the apartment and plan your arrival. Explore its location on the map and get directions straight to Casa Rocío.",
     locationLabel: "APARTMENT ADDRESS",
-    addressDetail: "6th floor, apartment 15 · 29780 Nerja (Málaga)",
+    addressDetail: "Nerja (Málaga)",
     action: "GET DIRECTIONS",
     mapTitle: "Casa Rocío location at Calle Sorolla 5, Nerja",
   },
@@ -62,7 +62,7 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Repérez l’appartement et préparez votre arrivée. Consultez son emplacement sur la carte et obtenez votre itinéraire jusqu’à Casa Rocío.",
     locationLabel: "ADRESSE DE L’APPARTEMENT",
-    addressDetail: "6e étage, appartement 15 · 29780 Nerja (Málaga)",
+    addressDetail: "Nerja (Málaga)",
     action: "OBTENIR L’ITINÉRAIRE",
     mapTitle: "Emplacement de Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -73,7 +73,7 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Finden Sie das Apartment und planen Sie Ihre Anreise. Sehen Sie sich die Lage auf der Karte an und lassen Sie sich direkt zu Casa Rocío führen.",
     locationLabel: "ADRESSE DES APARTMENTS",
-    addressDetail: "6. Etage, Apartment 15 · 29780 Nerja (Málaga)",
+    addressDetail: "Nerja (Málaga)",
     action: "ROUTE ANZEIGEN",
     mapTitle: "Lage von Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -84,7 +84,7 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Trova l’appartamento e organizza il tuo arrivo. Consulta la posizione sulla mappa e ottieni le indicazioni per raggiungere Casa Rocío.",
     locationLabel: "INDIRIZZO DELL’APPARTAMENTO",
-    addressDetail: "6º piano, appartamento 15 · 29780 Nerja (Málaga)",
+    addressDetail: "Nerja (Málaga)",
     action: "INDICAZIONI STRADALI",
     mapTitle: "Posizione di Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -95,7 +95,7 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Vind het appartement en plan je aankomst. Bekijk de locatie op de kaart en vraag een routebeschrijving naar Casa Rocío op.",
     locationLabel: "ADRES VAN HET APPARTEMENT",
-    addressDetail: "6e verdieping, appartement 15 · 29780 Nerja (Málaga)",
+    addressDetail: "Nerja (Málaga)",
     action: "ROUTEBESCHRIJVING",
     mapTitle: "Locatie van Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -106,7 +106,7 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Znajdź apartament i zaplanuj przyjazd. Sprawdź jego położenie na mapie i wyznacz trasę bezpośrednio do Casa Rocío.",
     locationLabel: "ADRES APARTAMENTU",
-    addressDetail: "6. piętro, apartament nr 15 · 29780 Nerja (Málaga)",
+    addressDetail: "Nerja (Málaga)",
     action: "WYZNACZ TRASĘ",
     mapTitle: "Lokalizacja Casa Rocío przy Calle Sorolla 5 w Nerja",
   },
@@ -117,7 +117,7 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Encontre o apartamento e prepare a sua chegada. Consulte a localização no mapa e obtenha indicações para chegar diretamente à Casa Rocío.",
     locationLabel: "MORADA DO APARTAMENTO",
-    addressDetail: "6.º andar, apartamento 15 · 29780 Nerja (Málaga)",
+    addressDetail: "Nerja (Málaga)",
     action: "COMO CHEGAR",
     mapTitle: "Localização da Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -247,3 +247,5 @@ export default function ApartmentLocation() {
     </section>
   );
 }
+
+

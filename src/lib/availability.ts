@@ -211,81 +211,127 @@ export function parseIcalBlockedDates(
 }
 
 /**
- * Los enlaces se establecen únicamente desde variables de entorno del servidor.
- * Se restringe el dominio para impedir peticiones a direcciones arbitrarias.
+ * Las URLs iCal son privadas. Solo se aceptan HTTPS y dominios oficiales
+ * de la plataforma, también después de cada redirección.
  */
-function getFeedUrl(source: "airbnb" | "booking"): string {
+type CalendarSource = "airbnb" | "booking";
+const MAX_REDIRECTS = 3;
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+function isAllowedFeedUrl(url: URL, source: CalendarSource): boolean {
+  const domain = source === "airbnb" ? "airbnb.com" : "booking.com";
+  const host = url.hostname.toLowerCase();
+  return (
+    url.protocol === "https:" &&
+    (host === domain || host.endsWith(`.${domain}`)) &&
+    !url.username &&
+    !url.password &&
+    !url.port
+  );
+}
+
+/**
+ * Registra un código de error y la plataforma, NUNCA la URL, su token ni
+ * el contenido de las reservas. El usuario seguirá recibiendo un 503.
+ */
+function failFeed(source: CalendarSource, reason: string): never {
+  console.error(`[Casa Rocío iCal] ${source}: ${reason}`);
+  throw new AvailabilityError("No se pudo verificar un calendario iCal.");
+}
+
+function getFeedUrl(source: CalendarSource): URL {
   const value =
     source === "airbnb"
       ? process.env.AIRBNB_ICAL_URL
       : process.env.BOOKING_ICAL_URL;
 
-  if (!value) {
-    throw new AvailabilityError("Aún faltan calendarios por configurar.");
-  }
+  if (!value) failFeed(source, "MISSING_ENV");
 
-  let url: URL;
+  let parsed: URL;
   try {
-    url = new URL(value);
+    parsed = new URL(value);
   } catch {
-    throw new AvailabilityError("Una URL iCal no tiene un formato válido.");
+    return failFeed(source, "INVALID_URL");
   }
 
-  const allowedDomain = source === "airbnb" ? "airbnb.com" : "booking.com";
-  const hostname = url.hostname.toLowerCase();
-  const validHost =
-    hostname === allowedDomain || hostname.endsWith(`.${allowedDomain}`);
-
-  if (
-    url.protocol !== "https:" ||
-    !validHost ||
-    url.username ||
-    url.password ||
-    url.port
-  ) {
-    throw new AvailabilityError(
-      "La URL iCal no pertenece a la plataforma esperada.",
-    );
+  if (!isAllowedFeedUrl(parsed, source)) {
+    return failFeed(source, "UNEXPECTED_DOMAIN_OR_PROTOCOL");
   }
 
-  return url.toString();
+  return parsed;
 }
 
-async function readFeed(source: "airbnb" | "booking"): Promise<string> {
-  const url = getFeedUrl(source);
+/**
+ * Sigue un máximo de tres redirecciones dentro de dominios oficiales.
+ * `redirect: manual` evita que la URL con token se reenvíe sin comprobar
+ * previamente el destino; `redirect: follow` no aportaría esa garantía.
+ */
+async function readFeed(source: CalendarSource): Promise<string> {
+  let currentUrl = getFeedUrl(source);
+  const timeout = AbortSignal.timeout(FETCH_TIMEOUT_MS);
 
-  try {
-    const response = await fetch(url, {
-      headers: { Accept: "text/calendar, text/plain;q=0.9, */*;q=0.1" },
-      redirect: "error", // No reenviar URL privadas a otros dominios.
-      cache: "no-store",
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    });
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
+    let response: Response;
+    try {
+      response = await fetch(currentUrl.toString(), {
+        headers: {
+          Accept: "text/calendar, text/plain;q=0.9, */*;q=0.1",
+        },
+        redirect: "manual",
+        cache: "no-store",
+        signal: timeout,
+      });
+    } catch {
+      return failFeed(source, "NETWORK_OR_TIMEOUT");
+    }
+
+    if (REDIRECT_STATUSES.has(response.status)) {
+      if (hop === MAX_REDIRECTS) {
+        return failFeed(source, "TOO_MANY_REDIRECTS");
+      }
+      const location = response.headers.get("location");
+      if (!location) return failFeed(source, "REDIRECT_WITHOUT_LOCATION");
+
+      let nextUrl: URL;
+      try {
+        nextUrl = new URL(location, currentUrl);
+      } catch {
+        return failFeed(source, "INVALID_REDIRECT");
+      }
+      if (!isAllowedFeedUrl(nextUrl, source)) {
+        return failFeed(source, "REDIRECT_OUTSIDE_PLATFORM");
+      }
+      currentUrl = nextUrl;
+      continue;
+    }
 
     if (!response.ok) {
-      throw new AvailabilityError("No se pudo descargar un calendario.");
+      return failFeed(source, `HTTP_${response.status}`);
     }
 
-    const length = Number(response.headers.get("content-length"));
-    if (length > MAX_FEED_CHARACTERS) {
-      throw new AvailabilityError(
-        "Uno de los calendarios es demasiado grande.",
-      );
+    const lengthHeader = response.headers.get("content-length");
+    if (lengthHeader !== null && Number(lengthHeader) > MAX_FEED_CHARACTERS) {
+      return failFeed(source, "FEED_TOO_LARGE");
     }
 
-    const content = await response.text();
+    let content: string;
+    try {
+      content = await response.text();
+    } catch {
+      return failFeed(source, "READ_ERROR_OR_TIMEOUT");
+    }
+
     if (content.length > MAX_FEED_CHARACTERS) {
-      throw new AvailabilityError(
-        "Uno de los calendarios es demasiado grande.",
-      );
+      return failFeed(source, "FEED_TOO_LARGE");
     }
+    if (!/BEGIN:VCALENDAR/i.test(content) || !/END:VCALENDAR/i.test(content)) {
+      return failFeed(source, "NOT_ICAL_CONTENT");
+    }
+
     return content;
-  } catch {
-    // No registrar aquí la URL ni los datos del feed: contienen tokens privados.
-    throw new AvailabilityError(
-      "No se pudo consultar uno de los calendarios iCal.",
-    );
   }
+
+  return failFeed(source, "REDIRECT_LIMIT");
 }
 
 /**
@@ -313,10 +359,20 @@ export async function getBlockedDates(
     readFeed("booking"),
   ]);
 
-  const blocked = new Set<string>([
-    ...parseIcalBlockedDates(airbnbICS, from, until),
-    ...parseIcalBlockedDates(bookingICS, from, until),
-  ]);
+  // Distinguir fallos de lectura de errores de interpretación iCalendar.
+  const blocked = new Set<string>();
+  for (const [source, ics] of [
+    ["airbnb", airbnbICS],
+    ["booking", bookingICS],
+  ] as const) {
+    let nights: string[];
+    try {
+      nights = parseIcalBlockedDates(ics, from, until);
+    } catch {
+      return failFeed(source, "PARSE_ERROR");
+    }
+    for (const night of nights) blocked.add(night);
+  }
 
   return {
     blockedDates: [...blocked].sort(),

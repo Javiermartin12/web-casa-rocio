@@ -11,6 +11,7 @@ import type { Locale } from "@/i18n/locales";
 
    Se oculta al bajar y aparece al subir.
    Mantiene navegación, idiomas y menú responsive.
+   Azul #176A79: navegación y acciones; turquesa #B6D7D3: detalles.
 ========================================================= */
 
 const languages: {
@@ -339,7 +340,7 @@ export default function Header() {
       onFocusCapture={() => setIsHidden(false)}
       className={`
         sticky top-0 z-50 w-full
-        border-b border-border-soft
+        border-b border-[#B6D7D3]
         bg-background/95 backdrop-blur-xl
 
         transition-transform
@@ -401,8 +402,8 @@ export default function Header() {
               font-serif text-[29px] italic
               transition-all duration-300
               group-hover:-rotate-6
-              group-hover:border-sea
-              group-hover:bg-[#EEF1E9]
+              group-hover:border-[#176A79]
+              group-hover:bg-[#E8F3F0]
               sm:size-12
               motion-reduce:transition-none
             "
@@ -465,9 +466,9 @@ export default function Header() {
                 text-[12px] font-medium
                 no-underline
                 transition-colors duration-300
-                hover:text-sea
+                hover:text-[#176A79]
                 xl:px-4 xl:text-[15px]
-                ${item.active ? "text-sea" : "text-pine"}
+                ${item.active ? "text-[#176A79]" : "text-pine"}
               `}
             >
               {item.title}
@@ -476,7 +477,7 @@ export default function Header() {
                 aria-hidden="true"
                 className={`
                   absolute bottom-1 left-2 right-2
-                  h-px origin-left bg-sea
+                  h-px origin-left bg-[#176A79]
                   transition-transform duration-300
                   xl:left-4 xl:right-4
                   ${
@@ -524,8 +525,8 @@ export default function Header() {
                 sm:h-12 sm:px-4
                 ${
                   languageOpen
-                    ? "border-sea bg-[#E8F0EB] text-sea"
-                    : "border-[#B9C5BB] text-pine hover:border-sea hover:bg-white/70"
+                    ? "border-[#176A79] bg-[#DCEBE8] text-[#176A79]"
+                    : "border-[#B9C5BB] text-pine hover:border-[#176A79] hover:bg-[#EAF5F2]"
                 }
               `}
             >
@@ -612,8 +613,8 @@ export default function Header() {
                     transition-colors duration-200
                     ${
                       language.code === currentLocale
-                        ? "bg-[#EAF1ED] font-semibold text-sea"
-                        : "text-pine hover:bg-[#F1F2EB]"
+                        ? "bg-[#DCEBE8] font-semibold text-[#176A79]"
+                        : "text-pine hover:bg-[#EAF5F2]"
                     }
                   `}
                 >
@@ -624,7 +625,7 @@ export default function Header() {
                   <span className="flex-1">{language.name}</span>
 
                   {language.code === currentLocale && (
-                    <span className="text-sea">✓</span>
+                    <span className="text-[#176A79]">✓</span>
                   )}
                 </Link>
               ))}
@@ -654,7 +655,7 @@ export default function Header() {
               ${
                 menuOpen
                   ? "border-pine bg-pine text-white"
-                  : "border-[#B9C5BB] text-pine hover:border-sea hover:bg-white/70"
+                  : "border-[#B9C5BB] text-pine hover:border-[#176A79] hover:bg-[#EAF5F2]"
               }
             `}
           >
@@ -730,7 +731,7 @@ export default function Header() {
                     py-3 text-pine
                     no-underline
                     transition-colors duration-300
-                    hover:text-sea
+                    hover:text-[#176A79]
                     sm:min-h-19
                   "
                 >

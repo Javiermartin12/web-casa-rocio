@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useLocale } from "next-intl";
 
@@ -14,7 +14,7 @@ import { useLocale } from "next-intl";
  */
 
 const ADDRESS_FOR_MAP =
-  "Calle Sorolla 5, Edificio Morasol, 29780 Nerja, Málaga, España";
+  "Calle Sorolla 5, 29780 Nerja, Málaga, España";
 const PHONE_NUMBER = "+34658501189";
 const PHONE_DISPLAY = "+34 658 50 11 89";
 
@@ -40,8 +40,8 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     heading: "Cómo",
     headingAccent: "llegar.",
     addressTitle: "Casa Rocío en Nerja",
-    street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6.ª planta, puerta 15 · 29780 Nerja (Málaga)",
+    street: "C/ Sorolla, 5",
+    floor: "Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Llamar al",
     mapTitle: "Mapa de Casa Rocío, Calle Sorolla 5, Nerja",
@@ -53,8 +53,8 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     heading: "How to",
     headingAccent: "get here.",
     addressTitle: "Casa Rocío in Nerja",
-    street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6th floor, apartment 15 · 29780 Nerja (Málaga)",
+    street: "C/ Sorolla, 5",
+    floor: "Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Call",
     mapTitle: "Map showing Casa Rocío at Calle Sorolla 5, Nerja",
@@ -66,8 +66,8 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     heading: "Comment",
     headingAccent: "venir.",
     addressTitle: "Casa Rocío à Nerja",
-    street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6e étage, appartement 15 · 29780 Nerja (Málaga)",
+    street: "C/ Sorolla, 5",
+    floor: "Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Appeler le",
     mapTitle: "Carte de Casa Rocío, Calle Sorolla 5, Nerja",
@@ -79,8 +79,8 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     heading: "So finden",
     headingAccent: "Sie uns.",
     addressTitle: "Casa Rocío in Nerja",
-    street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6. Etage, Apartment 15 · 29780 Nerja (Málaga)",
+    street: "C/ Sorolla, 5",
+    floor: "Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Anrufen:",
     mapTitle: "Karte von Casa Rocío, Calle Sorolla 5, Nerja",
@@ -92,8 +92,8 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     heading: "Come",
     headingAccent: "arrivare.",
     addressTitle: "Casa Rocío a Nerja",
-    street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6° piano, appartamento 15 · 29780 Nerja (Málaga)",
+    street: "C/ Sorolla, 5",
+    floor: "Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Chiama il",
     mapTitle: "Mappa di Casa Rocío, Calle Sorolla 5, Nerja",
@@ -105,8 +105,8 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     heading: "Como",
     headingAccent: "chegar.",
     addressTitle: "Casa Rocío em Nerja",
-    street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6.º andar, apartamento 15 · 29780 Nerja (Málaga)",
+    street: "C/ Sorolla, 5",
+    floor: "Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Ligar para",
     mapTitle: "Mapa da Casa Rocío, Calle Sorolla 5, Nerja",
@@ -118,8 +118,8 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     heading: "Zo kom",
     headingAccent: "je er.",
     addressTitle: "Casa Rocío in Nerja",
-    street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6e verdieping, appartement 15 · 29780 Nerja (Málaga)",
+    street: "C/ Sorolla, 5",
+    floor: "Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Bel",
     mapTitle: "Kaart van Casa Rocío, Calle Sorolla 5, Nerja",
@@ -131,8 +131,8 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     heading: "Jak do nas",
     headingAccent: "dotrzeć.",
     addressTitle: "Casa Rocío w Nerji",
-    street: "Calle Sorolla, 5 · Edificio Morasol",
-    floor: "6. piętro, apartament 15 · 29780 Nerja (Málaga)",
+    street: "C/ Sorolla, 5",
+    floor: "Nerja (Málaga)",
     whatsapp: "WhatsApp",
     call: "Zadzwoń:",
     mapTitle: "Mapa lokalizacji Casa Rocío przy Calle Sorolla 5 w Nerji",
@@ -250,3 +250,4 @@ export default function ApartmentLocationAccess() {
     </section>
   );
 }
+
