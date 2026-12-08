@@ -115,6 +115,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "website",
       siteName: "Casa Rocío",
+      images: [
+        {
+          url: "https://casarociodenerja.com/opengraph-image.jpg",
+          alt: "Casa Rocío - Nerja",
+        },
+      ],
       title: selected.title,
       description: selected.description,
       locale: selected.ogLocale,
@@ -124,10 +130,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
+      images: ["https://casarociodenerja.com/opengraph-image.jpg"],
       title: selected.title,
       description: selected.description,
     },
-    // El archivo src/app/opengraph-image.jpg gestiona og:image.
+    // Imagen social compartida ubicada en public/.
     // Los canonical y hreflang se configurarán en cada página,
     // para no apuntar todas las rutas a la portada.
   };

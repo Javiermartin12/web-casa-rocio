@@ -1,3 +1,4 @@
+import CasaRocioJsonLd from "@/components/seo/CasaRocioJsonLd";
 import ApartmentDetails from "@/components/apartment/ApartmentDetails";
 import ApartmentHero from "@/components/apartment/ApartmentHero";
 import ApartmentLocationAccess from "@/components/apartment/ApartmentLocationAccess";
@@ -18,6 +19,7 @@ export async function generateMetadata({
 export default function ApartmentPage() {
   return (
     <main>
+        <CasaRocioJsonLd />
       <ApartmentHero />
       <ApartmentPhotoGallery />
       <ApartmentDetails />

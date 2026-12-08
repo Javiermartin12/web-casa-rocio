@@ -1,3 +1,4 @@
+import CasaRocioJsonLd from "@/components/seo/CasaRocioJsonLd";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
@@ -54,6 +55,7 @@ export default async function Home({ params }: Props) {
   return (
     <>
       <main className="min-h-screen bg-background">
+        <CasaRocioJsonLd home />
         <HomeHero />
         <ApartmentIntro />
         <ApartmentGallery />

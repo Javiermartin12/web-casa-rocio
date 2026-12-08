@@ -105,7 +105,7 @@ export async function generateMetadata({
         .filter((value) => value !== ogLocale),
       images: [
         {
-          url: "/opengraph-image.jpg",
+          url: "https://casarociodenerja.com/opengraph-image.jpg",
           width: 1200,
           height: 630,
           alt: "Casa Rocío · Apartamento vacacional en Nerja",
@@ -116,7 +116,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/opengraph-image.jpg"],
+      images: ["https://casarociodenerja.com/opengraph-image.jpg"],
     },
   };
 }

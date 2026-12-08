@@ -110,7 +110,7 @@ export async function generateMetadata({
         .filter((value) => value !== openGraphLocales[language]),
       images: [
         {
-          url: "/opengraph-image.jpg",
+          url: "https://casarociodenerja.com/opengraph-image.jpg",
           width: 1200,
           height: 630,
           alt: "Casa Rocío · Nerja, Málaga",
@@ -121,7 +121,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/opengraph-image.jpg"],
+      images: ["https://casarociodenerja.com/opengraph-image.jpg"],
     },
   };
 }
