@@ -35,6 +35,8 @@ type Category =
 type Caption =
   | "salon"
   | "comedor"
+  | "entrada"
+  | "accesoBano"
   | "dormitorioPrincipal"
   | "segundoDormitorio"
   | "cocina"
@@ -47,14 +49,14 @@ type Caption =
 
 export type ApartmentGalleryPhoto = {
   id: string;
-  src: string; // Ruta pública, por ejemplo /images/apartment/Cocina/Cocina.jpg
+  src: string; // Ruta pública, por ejemplo /images/apartment/Cocina/Cocina.webp
   category: Category;
   caption: Caption;
   position?: string; // Por ejemplo: "center 35%" (object-position)
 };
 
 /**
- * Selección editorial de fotografías del alojamiento (20 en total).
+ * Fotografías del alojamiento (37 en total).
  * Las rutas respetan literalmente los nombres y carpetas locales aportados.
  * Evitamos fotos turísticas de Exteriores y la imagen generada de Piscina.
  * Las fotos no visibles se cargan de forma diferida por next/image.
@@ -64,122 +66,225 @@ const GALLERY_PHOTOS: ApartmentGalleryPhoto[] = [
   // Selección inicial de "Todas": variedad de espacios desde el primer vistazo.
   {
     id: "salon-01",
-    src: "/images/apartment/Salon/Salon comedor.jpg",
+    src: "/images/apartment/Salon/Salon comedor.webp",
     category: "salon",
     caption: "salon",
   },
   {
     id: "principal-01",
-    src: "/images/apartment/Dormitorio principal/Dormitorio principal.png",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal.webp",
     category: "dormitorios",
     caption: "dormitorioPrincipal",
   },
   {
     id: "terraza-01",
-    src: "/images/apartment/Terraza/Terraza.jpg",
+    src: "/images/apartment/Terraza/Terraza.webp",
     category: "terraza",
     caption: "terraza",
   },
   {
     id: "piscina-01",
-    src: "/images/apartment/Piscina/piscina.jpg",
+    src: "/images/apartment/Piscina/piscina.webp",
     category: "comunes",
     caption: "piscina",
   },
   {
     id: "cocina-01",
-    src: "/images/apartment/Cocina/Cocina.jpg",
+    src: "/images/apartment/Cocina/Cocina.webp",
     category: "cocina",
     caption: "cocina",
   },
   {
     id: "bano-01",
-    src: "/images/apartment/Baño/Cuarto de baño.png",
+    src: "/images/apartment/Baño/Cuarto de baño.webp",
     category: "bano",
     caption: "bano",
   },
   // Resto de la selección: se muestra al elegir una zona o al pulsar "Mostrar más".
   {
     id: "segundo-01",
-    src: "/images/apartment/Dormitorio pequeño/Dormitorio pequeño.jpg",
+    src: "/images/apartment/Dormitorio pequeño/Dormitorio pequeño.webp",
     category: "dormitorios",
     caption: "segundoDormitorio",
   },
   {
     id: "parking-01",
-    src: "/images/apartment/Parking/Parking.png",
+    src: "/images/apartment/Parking/Parking.webp",
     category: "parking",
     caption: "parking",
   },
   {
     id: "salon-02",
-    src: "/images/apartment/Salon/Salon 2.png",
+    src: "/images/apartment/Salon/Salon 2.webp",
     category: "salon",
     caption: "salon",
   },
   {
     id: "salon-03",
-    src: "/images/apartment/Salon/Salon comedor 4.jpg",
+    src: "/images/apartment/Salon/Salon comedor 4.webp",
     category: "salon",
     caption: "comedor",
   },
   {
     id: "principal-02",
-    src: "/images/apartment/Dormitorio principal/Dormitorio principal 2.png",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal 2.webp",
     category: "dormitorios",
     caption: "dormitorioPrincipal",
   },
   {
     id: "principal-03",
-    src: "/images/apartment/Dormitorio principal/Dormitorio principal 3.png",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal 3.webp",
     category: "dormitorios",
     caption: "dormitorioPrincipal",
   },
   {
     id: "segundo-02",
-    src: "/images/apartment/Dormitorio pequeño/Dormitorio pequeño 2.jpg",
+    src: "/images/apartment/Dormitorio pequeño/Dormitorio pequeño 2.webp",
     category: "dormitorios",
     caption: "segundoDormitorio",
   },
   {
     id: "segundo-03",
-    src: "/images/apartment/Dormitorio pequeño/Dormitorio pequeño 3.png",
+    src: "/images/apartment/Dormitorio pequeño/Dormitorio pequeño 3.webp",
     category: "dormitorios",
     caption: "segundoDormitorio",
   },
   {
     id: "cocina-02",
-    src: "/images/apartment/Cocina/Cocina 2.jpg",
+    src: "/images/apartment/Cocina/Cocina 2.webp",
     category: "cocina",
     caption: "cocina",
   },
   {
     id: "bano-02",
-    src: "/images/apartment/Baño/Baño 2.png",
+    src: "/images/apartment/Baño/Baño 2.webp",
     category: "bano",
     caption: "bano",
   },
   {
     id: "terraza-02",
-    src: "/images/apartment/Terraza/Vistas desde terraza.jpg",
-    category: "terraza",
-    caption: "vistas",
-  },
-  {
-    id: "terraza-03",
-    src: "/images/apartment/Terraza/Vistas desde terraza 2.jpg",
+    src: "/images/apartment/Terraza/Vistas desde terraza.webp",
     category: "terraza",
     caption: "vistas",
   },
   {
     id: "piscina-02",
-    src: "/images/apartment/Piscina/IMG_20240519_124249.jpg",
+    src: "/images/apartment/Piscina/IMG_20240519_124249.webp",
     category: "comunes",
     caption: "piscina",
   },
   {
     id: "piscina-03",
-    src: "/images/apartment/Piscina/IMG_20240519_124301.jpg",
+    src: "/images/apartment/Piscina/IMG_20240519_124301.webp",
+    category: "comunes",
+    caption: "piscina",
+  },
+  // Fotografías adicionales del alojamiento.
+  {
+    id: "salon-04",
+    src: "/images/apartment/Salon/Salon 3.webp",
+    category: "salon",
+    caption: "salon",
+  },
+  {
+    id: "salon-05",
+    src: "/images/apartment/Salon/salon 4.webp",
+    category: "salon",
+    caption: "salon",
+  },
+  {
+    id: "salon-06",
+    src: "/images/apartment/Salon/Salon comedor 2.webp",
+    category: "salon",
+    caption: "comedor",
+  },
+  {
+    id: "salon-07",
+    src: "/images/apartment/Salon/salon comedor 3.webp",
+    category: "salon",
+    caption: "comedor",
+  },
+  {
+    id: "salon-08",
+    src: "/images/apartment/Salon/Salon comedor 5.webp",
+    category: "salon",
+    caption: "comedor",
+  },
+  {
+    id: "salon-09",
+    src: "/images/apartment/Salon/Salon comedor 6.webp",
+    category: "salon",
+    caption: "comedor",
+  },
+  {
+    id: "salon-10",
+    src: "/images/apartment/Salon/Salon comedor 7.webp",
+    category: "salon",
+    caption: "comedor",
+  },
+  {
+    id: "salon-11",
+    src: "/images/apartment/Salon/Salon.webp",
+    category: "salon",
+    caption: "salon",
+  },
+  {
+    id: "salon-12",
+    src: "/images/apartment/Salon/Entrada.webp",
+    category: "salon",
+    caption: "entrada",
+  },
+  {
+    id: "salon-13",
+    src: "/images/apartment/Salon/Entrada baño.webp",
+    category: "salon",
+    caption: "accesoBano",
+  },
+  {
+    id: "principal-04",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal 4.webp",
+    category: "dormitorios",
+    caption: "dormitorioPrincipal",
+  },
+  {
+    id: "principal-05",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal 5.webp",
+    category: "dormitorios",
+    caption: "dormitorioPrincipal",
+  },
+  {
+    id: "principal-06",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal de noche.webp",
+    category: "dormitorios",
+    caption: "dormitorioPrincipal",
+  },
+  {
+    id: "principal-07",
+    src: "/images/apartment/Dormitorio principal/Dormitorio principal de noche 2.webp",
+    category: "dormitorios",
+    caption: "dormitorioPrincipal",
+  },
+  {
+    id: "piscina-04",
+    src: "/images/apartment/Piscina/IMG_20240519_124255.webp",
+    category: "comunes",
+    caption: "piscina",
+  },
+  {
+    id: "piscina-05",
+    src: "/images/apartment/Piscina/IMG_20240519_124304.webp",
+    category: "comunes",
+    caption: "piscina",
+  },
+  {
+    id: "piscina-06",
+    src: "/images/apartment/Piscina/IMG_20240519_124341.webp",
+    category: "comunes",
+    caption: "piscina",
+  },
+  {
+    id: "piscina-07",
+    src: "/images/apartment/Piscina/IMG_20240519_124351.webp",
     category: "comunes",
     caption: "piscina",
   },
@@ -215,7 +320,7 @@ type GalleryCopy = {
 
 const TEXT: Record<Locale, GalleryCopy> = {
   es: {
-    eyebrow: "03 — UNA MIRADA AL APARTAMENTO",
+    eyebrow: "02 — UNA MIRADA AL APARTAMENTO",
     title: "Espacios para",
     accent: "disfrutar.",
     intro:
@@ -233,6 +338,8 @@ const TEXT: Record<Locale, GalleryCopy> = {
     captions: {
       salon: "Salón y comedor",
       comedor: "Zona de comedor",
+      entrada: "Entrada del apartamento",
+      accesoBano: "Acceso al baño",
       dormitorioPrincipal: "Dormitorio principal",
       segundoDormitorio: "Segundo dormitorio",
       cocina: "Cocina equipada",
@@ -253,7 +360,7 @@ const TEXT: Record<Locale, GalleryCopy> = {
     viewer: "Galería ampliada de Casa Rocío",
   },
   en: {
-    eyebrow: "03 — EXPLORE THE APARTMENT",
+    eyebrow: "02 — EXPLORE THE APARTMENT",
     title: "Spaces to",
     accent: "enjoy.",
     intro:
@@ -271,6 +378,8 @@ const TEXT: Record<Locale, GalleryCopy> = {
     captions: {
       salon: "Living and dining room",
       comedor: "Dining area",
+      entrada: "Apartment entrance",
+      accesoBano: "Bathroom access",
       dormitorioPrincipal: "Main bedroom",
       segundoDormitorio: "Second bedroom",
       cocina: "Equipped kitchen",
@@ -291,7 +400,7 @@ const TEXT: Record<Locale, GalleryCopy> = {
     viewer: "Casa Rocío full-screen gallery",
   },
   fr: {
-    eyebrow: "03 — DÉCOUVREZ L’APPARTEMENT",
+    eyebrow: "02 — DÉCOUVREZ L’APPARTEMENT",
     title: "Des espaces pour",
     accent: "profiter.",
     intro:
@@ -309,6 +418,8 @@ const TEXT: Record<Locale, GalleryCopy> = {
     captions: {
       salon: "Salon et salle à manger",
       comedor: "Coin repas",
+      entrada: "Entrée de l’appartement",
+      accesoBano: "Accès à la salle de bains",
       dormitorioPrincipal: "Chambre principale",
       segundoDormitorio: "Deuxième chambre",
       cocina: "Cuisine équipée",
@@ -329,7 +440,7 @@ const TEXT: Record<Locale, GalleryCopy> = {
     viewer: "Galerie photos de Casa Rocío",
   },
   de: {
-    eyebrow: "03 — EIN BLICK IN DIE FERIENWOHNUNG",
+    eyebrow: "02 — EIN BLICK IN DIE FERIENWOHNUNG",
     title: "Räume zum",
     accent: "Genießen.",
     intro:
@@ -347,6 +458,8 @@ const TEXT: Record<Locale, GalleryCopy> = {
     captions: {
       salon: "Wohn- und Essbereich",
       comedor: "Essbereich",
+      entrada: "Wohnungseingang",
+      accesoBano: "Zugang zum Badezimmer",
       dormitorioPrincipal: "Hauptschlafzimmer",
       segundoDormitorio: "Zweites Schlafzimmer",
       cocina: "Ausgestattete Küche",
@@ -367,7 +480,7 @@ const TEXT: Record<Locale, GalleryCopy> = {
     viewer: "Casa Rocío Fotogalerie",
   },
   it: {
-    eyebrow: "03 — ALLA SCOPERTA DELL’APPARTAMENTO",
+    eyebrow: "02 — ALLA SCOPERTA DELL’APPARTAMENTO",
     title: "Spazi da",
     accent: "vivere.",
     intro:
@@ -385,6 +498,8 @@ const TEXT: Record<Locale, GalleryCopy> = {
     captions: {
       salon: "Soggiorno e zona pranzo",
       comedor: "Zona pranzo",
+      entrada: "Ingresso dell’appartamento",
+      accesoBano: "Accesso al bagno",
       dormitorioPrincipal: "Camera principale",
       segundoDormitorio: "Seconda camera",
       cocina: "Cucina attrezzata",
@@ -405,7 +520,7 @@ const TEXT: Record<Locale, GalleryCopy> = {
     viewer: "Galleria fotografica di Casa Rocío",
   },
   pt: {
-    eyebrow: "03 — CONHEÇA O APARTAMENTO",
+    eyebrow: "02 — CONHEÇA O APARTAMENTO",
     title: "Espaços para",
     accent: "desfrutar.",
     intro:
@@ -423,6 +538,8 @@ const TEXT: Record<Locale, GalleryCopy> = {
     captions: {
       salon: "Sala de estar e jantar",
       comedor: "Zona de refeições",
+      entrada: "Entrada do apartamento",
+      accesoBano: "Acesso à casa de banho",
       dormitorioPrincipal: "Quarto principal",
       segundoDormitorio: "Segundo quarto",
       cocina: "Cozinha equipada",
@@ -443,7 +560,7 @@ const TEXT: Record<Locale, GalleryCopy> = {
     viewer: "Galeria de fotografias da Casa Rocío",
   },
   nl: {
-    eyebrow: "03 — BEKIJK HET APPARTEMENT",
+    eyebrow: "02 — BEKIJK HET APPARTEMENT",
     title: "Ruimte om te",
     accent: "genieten.",
     intro:
@@ -461,6 +578,8 @@ const TEXT: Record<Locale, GalleryCopy> = {
     captions: {
       salon: "Woon- en eetkamer",
       comedor: "Eethoek",
+      entrada: "Ingang van het appartement",
+      accesoBano: "Toegang tot de badkamer",
       dormitorioPrincipal: "Hoofdslaapkamer",
       segundoDormitorio: "Tweede slaapkamer",
       cocina: "Uitgeruste keuken",
@@ -481,7 +600,7 @@ const TEXT: Record<Locale, GalleryCopy> = {
     viewer: "Fotogalerij van Casa Rocío",
   },
   pl: {
-    eyebrow: "03 — ODKRYJ APARTAMENT",
+    eyebrow: "02 — ODKRYJ APARTAMENT",
     title: "Przestrzeń do",
     accent: "odpoczynku.",
     intro:
@@ -499,6 +618,8 @@ const TEXT: Record<Locale, GalleryCopy> = {
     captions: {
       salon: "Salon i jadalnia",
       comedor: "Jadalnia",
+      entrada: "Wejście do apartamentu",
+      accesoBano: "Dostęp do łazienki",
       dormitorioPrincipal: "Sypialnia główna",
       segundoDormitorio: "Druga sypialnia",
       cocina: "Wyposażona kuchnia",
@@ -564,7 +685,7 @@ export default function ApartmentPhotoGallery({
         return { ...photo, src: livingImageSrc };
       if (photo.id === "terraza-01" && terraceImageSrc)
         return { ...photo, src: terraceImageSrc };
-      if (photo.id === "vistas-01" && viewImageSrc)
+      if (photo.id === "terraza-02" && viewImageSrc)
         return { ...photo, src: viewImageSrc };
       if (photo.id === "piscina-01" && poolImageSrc)
         return { ...photo, src: poolImageSrc };

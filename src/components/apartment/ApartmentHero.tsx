@@ -228,14 +228,20 @@ export default function ApartmentHero({
         />
       </div>
 
-      {/* Oscurecimiento concentrado a la izquierda; sin filtro intenso en toda la foto. */}
+      {/* Móvil y tablet: contraste en toda la zona de lectura, sin desenfocar la foto. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#092B29]/80 via-[#123430]/35 to-transparent lg:from-[#092B29]/75 lg:via-[#123430]/25"
+        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-[#092B29]/55 via-[#092B29]/66 to-[#092B29]/66 lg:hidden"
+      />
+
+      {/* Escritorio: degradado horizontal que conserva la luz a la derecha. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 hidden bg-linear-to-r from-[#092B29]/88 via-[#092B29]/72 via-55% to-[#092B29]/10 lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-[#092B29]/35 via-transparent to-[#092B29]/5"
+        className="pointer-events-none absolute inset-0 -z-10 hidden bg-linear-to-t from-[#092B29]/40 via-transparent to-[#092B29]/10 lg:block"
       />
 
       <div className="relative mx-auto flex w-full max-w-400 items-center px-6 py-18 sm:px-10 sm:py-20 lg:px-16 lg:py-24 2xl:px-20">
@@ -246,16 +252,16 @@ export default function ApartmentHero({
 
           <h1
             id="apartment-hero-title"
-            className="mt-7 max-w-225 font-serif text-[clamp(2.8rem,8vw,6.7rem)] leading-[1.02] font-normal tracking-[-0.045em] text-[#FFF9EF] sm:mt-8 lg:text-[clamp(4.25rem,5.5vw,7rem)]"
+            className="mt-7 max-w-225 font-serif text-[clamp(2.8rem,8vw,6.7rem)] leading-[1.02] font-normal tracking-[-0.045em] text-[#FFF9EF] [text-shadow:0_2px_12px_rgba(0,0,0,0.28)] sm:mt-8 lg:text-[clamp(4.25rem,5.5vw,7rem)]"
           >
             <span className="block">{t.titleFirstLine}</span>
             <span className="block">
               {t.titleSecondLine}{" "}
-              <em className="font-normal text-[#EDBEA5]">{t.titleAccent}</em>
+              <em className="font-normal text-[#F1C9AE]">{t.titleAccent}</em>
             </span>
           </h1>
 
-          <p className="mt-7 max-w-145 text-sm leading-7 text-[#FFF9EF]/95 sm:mt-8 sm:text-base sm:leading-8 lg:mt-9 lg:text-lg">
+          <p className="mt-7 max-w-145 text-sm leading-7 text-[#FFF9EF] sm:mt-8 sm:text-base sm:leading-8 lg:mt-9 lg:text-lg">
             {t.description}
           </p>
 

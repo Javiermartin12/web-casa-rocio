@@ -9,14 +9,10 @@ import { useLocale } from "next-intl";
  * Los ocho idiomas se incluyen en el componente sin requerir
  * cambios en messages/*.json.
  *
- * IMPORTANTE: confirmar el teléfono y su uso para WhatsApp con Manuel
- * antes de publicar la web definitiva.
+ * Dirección pública simplificada. Sin teléfono ni enlaces de llamada o WhatsApp.
  */
 
-const ADDRESS_FOR_MAP =
-  "Calle Sorolla 5, 29780 Nerja, Málaga, España";
-const PHONE_NUMBER = "+34658501189";
-const PHONE_DISPLAY = "+34 658 50 11 89";
+const ADDRESS_FOR_MAP = "Calle Sorolla 5, 29780 Nerja, Málaga, España";
 
 type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 
@@ -26,9 +22,7 @@ type LocationCopy = {
   headingAccent: string;
   addressTitle: string;
   street: string;
-  floor: string;
-  whatsapp: string;
-  call: string;
+  city: string;
   mapTitle: string;
   mapNote: string;
   openMaps: string;
@@ -39,11 +33,9 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     eyebrow: "05 — UBICACIÓN Y ACCESO",
     heading: "Cómo",
     headingAccent: "llegar.",
-    addressTitle: "Casa Rocío en Nerja",
-    street: "C/ Sorolla, 5",
-    floor: "Nerja (Málaga)",
-    whatsapp: "WhatsApp",
-    call: "Llamar al",
+    addressTitle: "Apartamento Casa Rocío de Nerja",
+    street: "C/ Sorolla 5",
+    city: "29780 Nerja (Málaga)",
     mapTitle: "Mapa de Casa Rocío, Calle Sorolla 5, Nerja",
     mapNote: "El mapa señala la dirección del edificio.",
     openMaps: "Abrir en Google Maps",
@@ -52,11 +44,9 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     eyebrow: "05 — LOCATION & DIRECTIONS",
     heading: "How to",
     headingAccent: "get here.",
-    addressTitle: "Casa Rocío in Nerja",
-    street: "C/ Sorolla, 5",
-    floor: "Nerja (Málaga)",
-    whatsapp: "WhatsApp",
-    call: "Call",
+    addressTitle: "Casa Rocío de Nerja Apartment",
+    street: "C/ Sorolla 5",
+    city: "29780 Nerja (Málaga)",
     mapTitle: "Map showing Casa Rocío at Calle Sorolla 5, Nerja",
     mapNote: "The map shows the building’s address.",
     openMaps: "Open in Google Maps",
@@ -65,11 +55,9 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     eyebrow: "05 — LOCALISATION ET ACCÈS",
     heading: "Comment",
     headingAccent: "venir.",
-    addressTitle: "Casa Rocío à Nerja",
-    street: "C/ Sorolla, 5",
-    floor: "Nerja (Málaga)",
-    whatsapp: "WhatsApp",
-    call: "Appeler le",
+    addressTitle: "Appartement Casa Rocío de Nerja",
+    street: "C/ Sorolla 5",
+    city: "29780 Nerja (Málaga)",
     mapTitle: "Carte de Casa Rocío, Calle Sorolla 5, Nerja",
     mapNote: "La carte indique l’adresse de l’immeuble.",
     openMaps: "Ouvrir dans Google Maps",
@@ -78,11 +66,9 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     eyebrow: "05 — LAGE UND ANREISE",
     heading: "So finden",
     headingAccent: "Sie uns.",
-    addressTitle: "Casa Rocío in Nerja",
-    street: "C/ Sorolla, 5",
-    floor: "Nerja (Málaga)",
-    whatsapp: "WhatsApp",
-    call: "Anrufen:",
+    addressTitle: "Ferienwohnung Casa Rocío de Nerja",
+    street: "C/ Sorolla 5",
+    city: "29780 Nerja (Málaga)",
     mapTitle: "Karte von Casa Rocío, Calle Sorolla 5, Nerja",
     mapNote: "Die Karte zeigt die Adresse des Gebäudes.",
     openMaps: "In Google Maps öffnen",
@@ -91,11 +77,9 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     eyebrow: "05 — POSIZIONE E COME ARRIVARE",
     heading: "Come",
     headingAccent: "arrivare.",
-    addressTitle: "Casa Rocío a Nerja",
-    street: "C/ Sorolla, 5",
-    floor: "Nerja (Málaga)",
-    whatsapp: "WhatsApp",
-    call: "Chiama il",
+    addressTitle: "Appartamento Casa Rocío de Nerja",
+    street: "C/ Sorolla 5",
+    city: "29780 Nerja (Málaga)",
     mapTitle: "Mappa di Casa Rocío, Calle Sorolla 5, Nerja",
     mapNote: "La mappa indica l’indirizzo dell’edificio.",
     openMaps: "Apri in Google Maps",
@@ -104,11 +88,9 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     eyebrow: "05 — LOCALIZAÇÃO E ACESSO",
     heading: "Como",
     headingAccent: "chegar.",
-    addressTitle: "Casa Rocío em Nerja",
-    street: "C/ Sorolla, 5",
-    floor: "Nerja (Málaga)",
-    whatsapp: "WhatsApp",
-    call: "Ligar para",
+    addressTitle: "Apartamento Casa Rocío de Nerja",
+    street: "C/ Sorolla 5",
+    city: "29780 Nerja (Málaga)",
     mapTitle: "Mapa da Casa Rocío, Calle Sorolla 5, Nerja",
     mapNote: "O mapa indica a morada do edifício.",
     openMaps: "Abrir no Google Maps",
@@ -117,11 +99,9 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     eyebrow: "05 — LOCATIE EN ROUTE",
     heading: "Zo kom",
     headingAccent: "je er.",
-    addressTitle: "Casa Rocío in Nerja",
-    street: "C/ Sorolla, 5",
-    floor: "Nerja (Málaga)",
-    whatsapp: "WhatsApp",
-    call: "Bel",
+    addressTitle: "Appartement Casa Rocío de Nerja",
+    street: "C/ Sorolla 5",
+    city: "29780 Nerja (Málaga)",
     mapTitle: "Kaart van Casa Rocío, Calle Sorolla 5, Nerja",
     mapNote: "De kaart toont het adres van het gebouw.",
     openMaps: "Openen in Google Maps",
@@ -130,11 +110,9 @@ const translations: Record<SupportedLocale, LocationCopy> = {
     eyebrow: "05 — LOKALIZACJA I DOJAZD",
     heading: "Jak do nas",
     headingAccent: "dotrzeć.",
-    addressTitle: "Casa Rocío w Nerji",
-    street: "C/ Sorolla, 5",
-    floor: "Nerja (Málaga)",
-    whatsapp: "WhatsApp",
-    call: "Zadzwoń:",
+    addressTitle: "Apartament Casa Rocío de Nerja",
+    street: "C/ Sorolla 5",
+    city: "29780 Nerja (Málaga)",
     mapTitle: "Mapa lokalizacji Casa Rocío przy Calle Sorolla 5 w Nerji",
     mapNote: "Mapa wskazuje adres budynku.",
     openMaps: "Otwórz w Google Maps",
@@ -169,7 +147,6 @@ export default function ApartmentLocationAccess() {
   const encodedAddress = encodeURIComponent(ADDRESS_FOR_MAP);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
   const mapEmbedUrl = `https://maps.google.com/maps?q=${encodedAddress}&z=15&output=embed&hl=${locale}`;
-  const whatsAppUrl = `https://wa.me/${PHONE_NUMBER.replace(/\D/g, "")}`;
 
   return (
     <section
@@ -190,37 +167,14 @@ export default function ApartmentLocationAccess() {
           <em className="font-normal text-[#B77B61]">{t.headingAccent}</em>
         </h2>
 
-        <div className="mt-9 flex flex-col gap-7 border-l-4 border-[#B77B61] bg-[#ECE3D3] px-6 py-7 sm:px-9 sm:py-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-          <div className="min-w-0">
-            <h3 className="text-lg font-semibold text-[#253B33] sm:text-xl">
-              {t.addressTitle}
-            </h3>
-            <address className="mt-3 not-italic text-sm leading-7 text-[#53645C] sm:text-base">
-              <span className="block">{t.street}</span>
-              <span className="block">{t.floor}</span>
-            </address>
-          </div>
-
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href={whatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex min-h-12 items-center justify-center gap-2 bg-[#29443B] px-5 py-3 text-sm font-semibold text-[#FAF7F0] transition-colors duration-300 hover:bg-[#38584C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B77B61]"
-            >
-              {t.whatsapp}
-              <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none">
-                <ArrowUpRight />
-              </span>
-            </a>
-
-            <a
-              href={`tel:${PHONE_NUMBER}`}
-              className="inline-flex min-h-12 items-center justify-center border border-[#29443B] px-5 py-3 text-sm font-medium text-[#29443B] transition-colors duration-300 hover:bg-[#29443B] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B77B61]"
-            >
-              {t.call} {PHONE_DISPLAY}
-            </a>
-          </div>
+        <div className="mt-9 border-l-4 border-[#B77B61] bg-[#ECE3D3] px-6 py-7 sm:px-9 sm:py-8">
+          <h3 className="text-lg font-semibold text-[#253B33] sm:text-xl">
+            {t.addressTitle}
+          </h3>
+          <address className="mt-3 not-italic text-sm leading-7 text-[#53645C] sm:text-base">
+            <span className="block">{t.street}</span>
+            <span className="block">{t.city}</span>
+          </address>
         </div>
 
         <div className="mt-4 overflow-hidden bg-[#E2E6E1]">
@@ -250,4 +204,3 @@ export default function ApartmentLocationAccess() {
     </section>
   );
 }
-

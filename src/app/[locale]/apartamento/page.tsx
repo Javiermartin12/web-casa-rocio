@@ -19,8 +19,8 @@ export default function ApartmentPage() {
   return (
     <main>
       <ApartmentHero />
-      <ApartmentDetails />
       <ApartmentPhotoGallery />
+      <ApartmentDetails />
       <ApartmentUsefulInfo />
       <ApartmentLocationAccess />
 

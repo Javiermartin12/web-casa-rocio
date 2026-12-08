@@ -6,17 +6,15 @@ import { useLocale } from "next-intl";
  * CASA ROCÍO — UBICACIÓN EN LA HOME
  *
  * Ocho idiomas: es, en, fr, de, it, nl, pl y pt.
- * Ubicación pública: C/ Sorolla, 5, Nerja (Málaga).
- * Nerja (Málaga).
+ * Ubicación pública: C/ Sorolla 5, 29780 Nerja (Málaga).
  *
  * La Home utiliza un bloque editorial con el mapa como protagonista.
- * La página «Apartamento» conserva la información de acceso detallada.
+ * La página «Apartamento» muestra la misma dirección pública.
  * El mapa señala el edificio, no la puerta interior.
  */
 
 const MAP_QUERY = "Calle Sorolla 5, 29780 Nerja, Málaga, España";
-const ADDRESS_STREET = "C/ Sorolla, 5";
-const ADDRESS_BUILDING = "";
+const ADDRESS_STREET = "C/ Sorolla 5";
 
 type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "nl" | "pl" | "pt";
 
@@ -26,6 +24,7 @@ interface Copy {
   accent: string;
   description: string;
   locationLabel: string;
+  addressTitle: string;
   addressDetail: string;
   action: string;
   mapTitle: string;
@@ -40,7 +39,8 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Encuentra el apartamento y prepara tu llegada. Consulta su ubicación en el mapa y descubre cómo llegar directamente a Casa Rocío.",
     locationLabel: "DIRECCIÓN DEL APARTAMENTO",
-    addressDetail: "Nerja (Málaga)",
+    addressTitle: "Apartamento Casa Rocío de Nerja",
+    addressDetail: "29780 Nerja (Málaga)",
     action: "CÓMO LLEGAR",
     mapTitle: "Ubicación de Casa Rocío en Calle Sorolla 5, Nerja",
   },
@@ -51,7 +51,8 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Find the apartment and plan your arrival. Explore its location on the map and get directions straight to Casa Rocío.",
     locationLabel: "APARTMENT ADDRESS",
-    addressDetail: "Nerja (Málaga)",
+    addressTitle: "Casa Rocío de Nerja Apartment",
+    addressDetail: "29780 Nerja (Málaga)",
     action: "GET DIRECTIONS",
     mapTitle: "Casa Rocío location at Calle Sorolla 5, Nerja",
   },
@@ -62,7 +63,8 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Repérez l’appartement et préparez votre arrivée. Consultez son emplacement sur la carte et obtenez votre itinéraire jusqu’à Casa Rocío.",
     locationLabel: "ADRESSE DE L’APPARTEMENT",
-    addressDetail: "Nerja (Málaga)",
+    addressTitle: "Appartement Casa Rocío de Nerja",
+    addressDetail: "29780 Nerja (Málaga)",
     action: "OBTENIR L’ITINÉRAIRE",
     mapTitle: "Emplacement de Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -73,7 +75,8 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Finden Sie das Apartment und planen Sie Ihre Anreise. Sehen Sie sich die Lage auf der Karte an und lassen Sie sich direkt zu Casa Rocío führen.",
     locationLabel: "ADRESSE DES APARTMENTS",
-    addressDetail: "Nerja (Málaga)",
+    addressTitle: "Ferienwohnung Casa Rocío de Nerja",
+    addressDetail: "29780 Nerja (Málaga)",
     action: "ROUTE ANZEIGEN",
     mapTitle: "Lage von Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -84,7 +87,8 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Trova l’appartamento e organizza il tuo arrivo. Consulta la posizione sulla mappa e ottieni le indicazioni per raggiungere Casa Rocío.",
     locationLabel: "INDIRIZZO DELL’APPARTAMENTO",
-    addressDetail: "Nerja (Málaga)",
+    addressTitle: "Appartamento Casa Rocío de Nerja",
+    addressDetail: "29780 Nerja (Málaga)",
     action: "INDICAZIONI STRADALI",
     mapTitle: "Posizione di Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -95,7 +99,8 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Vind het appartement en plan je aankomst. Bekijk de locatie op de kaart en vraag een routebeschrijving naar Casa Rocío op.",
     locationLabel: "ADRES VAN HET APPARTEMENT",
-    addressDetail: "Nerja (Málaga)",
+    addressTitle: "Appartement Casa Rocío de Nerja",
+    addressDetail: "29780 Nerja (Málaga)",
     action: "ROUTEBESCHRIJVING",
     mapTitle: "Locatie van Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -106,7 +111,8 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Znajdź apartament i zaplanuj przyjazd. Sprawdź jego położenie na mapie i wyznacz trasę bezpośrednio do Casa Rocío.",
     locationLabel: "ADRES APARTAMENTU",
-    addressDetail: "Nerja (Málaga)",
+    addressTitle: "Apartament Casa Rocío de Nerja",
+    addressDetail: "29780 Nerja (Málaga)",
     action: "WYZNACZ TRASĘ",
     mapTitle: "Lokalizacja Casa Rocío przy Calle Sorolla 5 w Nerja",
   },
@@ -117,7 +123,8 @@ const copies: Record<SupportedLocale, Copy> = {
     description:
       "Encontre o apartamento e prepare a sua chegada. Consulte a localização no mapa e obtenha indicações para chegar diretamente à Casa Rocío.",
     locationLabel: "MORADA DO APARTAMENTO",
-    addressDetail: "Nerja (Málaga)",
+    addressTitle: "Apartamento Casa Rocío de Nerja",
+    addressDetail: "29780 Nerja (Málaga)",
     action: "COMO CHEGAR",
     mapTitle: "Localização da Casa Rocío, Calle Sorolla 5, Nerja",
   },
@@ -206,10 +213,10 @@ export default function ApartmentLocation() {
                 </span>
                 <div className="min-w-0">
                   <p className="font-serif text-xl leading-tight sm:text-2xl">
-                    {ADDRESS_STREET}
+                    {t.addressTitle}
                   </p>
                   <p className="mt-1.5 text-[15px] font-medium text-[#3D544C]">
-                    {ADDRESS_BUILDING}
+                    {ADDRESS_STREET}
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#66756C]">
                     {t.addressDetail}
@@ -247,5 +254,3 @@ export default function ApartmentLocation() {
     </section>
   );
 }
-
-

@@ -780,7 +780,7 @@ export default function Header() {
           <aside className="relative hidden min-h-85 overflow-hidden rounded-[28px] bg-pine p-8 text-[#FFF9EF] md:flex md:flex-col md:justify-between">
             {/* Fotografía real de Nerja, conservada en public/images/nerja. */}
             <Image
-              src="/images/nerja/columnas-valcon.jpg"
+              src="/images/nerja/columnas-valcon.webp"
               alt=""
               fill
               sizes="(max-width: 1023px) 42vw, 430px"

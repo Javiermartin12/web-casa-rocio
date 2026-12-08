@@ -29,12 +29,12 @@ const translations = {
     helpCta: "Hacer una consulta",
     listEyebrow: "PREGUNTAS FRECUENTES",
     listIntro: "Información práctica para organizar tu visita",
-    availabilityCta: "Consultar disponibilidad",
+    availabilityCta: "Reserva con nosotros",
     faqs: [
       {
         question: "¿Cómo se realiza la llegada al apartamento?",
         answer:
-          "Está prevista una llegada autónoma mediante cerradura inteligente. Una vez confirmada la estancia, la propiedad te facilitará las indicaciones para llegar al edificio y acceder al apartamento. Si tienes alguna necesidad especial relacionada con la llegada, puedes comunicarla con antelación.",
+          "Una vez confirmada la estancia, la propiedad te facilitará las indicaciones para llegar al edificio y acceder al apartamento. Si tienes alguna necesidad especial relacionada con la llegada, puedes comunicarla con antelación.",
       },
       {
         question: "¿Cuáles son los horarios de entrada y salida?",
@@ -54,7 +54,7 @@ const translations = {
       {
         question: "¿Qué espacios y equipamiento tiene Casa Rocío?",
         answer:
-          "El apartamento está preparado para un máximo de cuatro huéspedes: cuenta con un dormitorio con cama de matrimonio, otro con dos camas individuales, salón-comedor, baño y terraza privada. Entre los equipamientos descritos se incluyen cocina con electrodomésticos, wifi, climatización en el salón y lavadora. Puedes consultar el detalle de cada estancia en esta misma página.",
+          "El apartamento está preparado para un máximo de cuatro huéspedes: cuenta con un dormitorio con cama de matrimonio, otro con dos camas individuales, salón-comedor, baño y terraza privada. Entre los equipamientos descritos se incluyen cocina con electrodomésticos, wifi, aire acondicionado con bomba de calor en ambos dormitorios y en el salón, espacio de trabajo y lavadora. Puedes consultar el detalle de cada estancia en esta misma página.",
       },
       {
         question: "¿Podemos alojarnos con niños pequeños?",
@@ -69,7 +69,7 @@ const translations = {
       {
         question: "¿Puedo hacer una consulta sin elegir fechas?",
         answer:
-          "Sí. En la página de Disponibilidad puedes utilizar la opción «Hacer otra consulta» para escribir sin seleccionar días concretos. Es una buena forma de preguntar por el acceso, los servicios o cualquier detalle que quieras aclarar antes de organizar tu estancia.",
+          "Sí. En la página «Reserva con nosotros» puedes utilizar la opción «Hacer otra consulta» para escribir sin seleccionar días concretos. Es una buena forma de preguntar por el acceso, los servicios o cualquier detalle que quieras aclarar antes de organizar tu estancia.",
       },
     ],
   },
@@ -86,12 +86,12 @@ const translations = {
     helpCta: "Send an enquiry",
     listEyebrow: "FREQUENTLY ASKED QUESTIONS",
     listIntro: "Practical information for planning your visit",
-    availabilityCta: "Check availability",
+    availabilityCta: "Book with us",
     faqs: [
       {
         question: "How does check-in work?",
         answer:
-          "Self check-in using a smart lock is planned for the apartment. Once your stay is confirmed, the host will provide directions to the building and instructions for entering the apartment. Please let us know in advance if you have any particular arrival requirements.",
+          "Once your stay is confirmed, the host will provide directions to the building and instructions for entering the apartment. Please let us know in advance if you have any particular arrival requirements.",
       },
       {
         question: "What are the check-in and check-out times?",
@@ -111,7 +111,7 @@ const translations = {
       {
         question: "What rooms and amenities does Casa Rocío offer?",
         answer:
-          "The apartment accommodates up to four guests, with one double bedroom, a second bedroom with two single beds, a living and dining area, a bathroom and a private terrace. Listed amenities include an equipped kitchen, Wi-Fi, air conditioning in the living room and a washing machine. You'll find further details elsewhere on this page.",
+          "The apartment accommodates up to four guests, with one double bedroom, a second bedroom with two single beds, a living and dining area, a bathroom and a private terrace. Listed amenities include an equipped kitchen, Wi-Fi, air conditioning with heat-pump heating in both bedrooms and the living room, a workspace and a washing machine. You'll find further details elsewhere on this page.",
       },
       {
         question: "Can we stay with young children?",
@@ -126,7 +126,7 @@ const translations = {
       {
         question: "Can I ask a question without choosing dates?",
         answer:
-          "Yes. On the Availability page, choose the general enquiry option to send a message without selecting dates. It's a useful way to clarify access arrangements, amenities or anything else before planning your stay.",
+          "Yes. On the “Book with us” page, choose the general enquiry option to send a message without selecting dates. It's a useful way to clarify access arrangements, amenities or anything else before planning your stay.",
       },
     ],
   },
@@ -143,12 +143,12 @@ const translations = {
     helpCta: "Poser une question",
     listEyebrow: "QUESTIONS FRÉQUENTES",
     listIntro: "Les informations pratiques pour organiser votre séjour",
-    availabilityCta: "Voir les disponibilités",
+    availabilityCta: "Réservez avec nous",
     faqs: [
       {
         question: "Comment se déroule l'arrivée dans l'appartement ?",
         answer:
-          "Une arrivée autonome par serrure connectée est prévue. Après confirmation de votre séjour, l'hôte vous transmettra les indications nécessaires pour rejoindre l'immeuble et accéder à l'appartement. Signalez à l'avance toute contrainte particulière liée à votre arrivée.",
+          "Après confirmation de votre séjour, l'hôte vous transmettra les indications nécessaires pour rejoindre l'immeuble et accéder à l'appartement. Signalez à l'avance toute contrainte particulière liée à votre arrivée.",
       },
       {
         question: "Quels sont les horaires d'arrivée et de départ ?",
@@ -168,7 +168,7 @@ const translations = {
       {
         question: "Quels espaces et équipements sont disponibles ?",
         answer:
-          "L'appartement peut accueillir jusqu'à quatre personnes. Il comprend une chambre avec lit double, une seconde avec deux lits simples, un salon-salle à manger, une salle de bains et une terrasse privée. Les équipements annoncés comprennent une cuisine équipée, le Wi-Fi, la climatisation dans le salon et un lave-linge. Les détails figurent sur cette page.",
+          "L'appartement peut accueillir jusqu'à quatre personnes. Il comprend une chambre avec lit double, une seconde avec deux lits simples, un salon-salle à manger, une salle de bains et une terrasse privée. Les équipements annoncés comprennent une cuisine équipée, le Wi-Fi, la climatisation réversible dans les deux chambres et le salon, un espace de travail et un lave-linge. Les détails figurent sur cette page.",
       },
       {
         question: "Peut-on séjourner avec de jeunes enfants ?",
@@ -183,7 +183,7 @@ const translations = {
       {
         question: "Puis-je poser une question sans choisir de dates ?",
         answer:
-          "Oui. Sur la page Disponibilités, choisissez l'option de demande générale pour nous écrire sans sélectionner de dates. Vous pourrez ainsi éclaircir les modalités d'accès, les services ou d'autres détails avant d'organiser votre séjour.",
+          "Oui. Sur la page « Réservez avec nous », choisissez l'option de demande générale pour nous écrire sans sélectionner de dates. Vous pourrez ainsi éclaircir les modalités d'accès, les services ou d'autres détails avant d'organiser votre séjour.",
       },
     ],
   },
@@ -200,12 +200,12 @@ const translations = {
     helpCta: "Anfrage senden",
     listEyebrow: "HÄUFIGE FRAGEN",
     listIntro: "Praktische Hinweise für deinen Aufenthalt",
-    availabilityCta: "Verfügbarkeit prüfen",
+    availabilityCta: "Bei uns buchen",
     faqs: [
       {
         question: "Wie funktioniert die Anreise zum Apartment?",
         answer:
-          "Ein eigenständiger Check-in über ein intelligentes Türschloss ist vorgesehen. Nach Bestätigung des Aufenthalts erhältst du vom Gastgeber die Wegbeschreibung und die Informationen für den Zugang zum Gebäude und Apartment. Besondere Anforderungen an die Anreise kannst du vorab mitteilen.",
+          "Nach Bestätigung des Aufenthalts erhältst du vom Gastgeber die Wegbeschreibung und die Informationen für den Zugang zum Gebäude und Apartment. Besondere Anforderungen an die Anreise kannst du vorab mitteilen.",
       },
       {
         question: "Wann sind Check-in und Check-out möglich?",
@@ -225,7 +225,7 @@ const translations = {
       {
         question: "Welche Räume und Ausstattung bietet Casa Rocío?",
         answer:
-          "Das Apartment ist für bis zu vier Gäste ausgelegt. Es verfügt über ein Schlafzimmer mit Doppelbett, ein weiteres mit zwei Einzelbetten, einen Wohn- und Essbereich, ein Bad und eine private Terrasse. Zur beschriebenen Ausstattung gehören eine Küche mit Geräten, WLAN, Klimatisierung im Wohnbereich und eine Waschmaschine. Weitere Details findest du auf dieser Seite.",
+          "Das Apartment ist für bis zu vier Gäste ausgelegt. Es verfügt über ein Schlafzimmer mit Doppelbett, ein weiteres mit zwei Einzelbetten, einen Wohn- und Essbereich, ein Bad und eine private Terrasse. Zur beschriebenen Ausstattung gehören eine Küche mit Geräten, WLAN, Klimaanlagen mit Heizfunktion in beiden Schlafzimmern und im Wohnzimmer, ein Arbeitsbereich und eine Waschmaschine. Weitere Details findest du auf dieser Seite.",
       },
       {
         question: "Ist das Apartment für Familien mit Kleinkindern geeignet?",
@@ -240,7 +240,7 @@ const translations = {
       {
         question: "Kann ich auch ohne feste Reisedaten eine Frage stellen?",
         answer:
-          "Ja. Auf der Verfügbarkeitsseite kannst du eine allgemeine Anfrage senden, ohne Daten auszuwählen. So lassen sich Fragen zum Zugang, zur Ausstattung oder zur Organisation deiner Reise vorab klären.",
+          "Ja. Auf der Seite „Bei uns buchen“ kannst du eine allgemeine Anfrage senden, ohne Daten auszuwählen. So lassen sich Fragen zum Zugang, zur Ausstattung oder zur Organisation deiner Reise vorab klären.",
       },
     ],
   },
@@ -257,12 +257,12 @@ const translations = {
     helpCta: "Invia una richiesta",
     listEyebrow: "DOMANDE FREQUENTI",
     listIntro: "Informazioni pratiche per organizzare il soggiorno",
-    availabilityCta: "Verifica disponibilità",
+    availabilityCta: "Prenota con noi",
     faqs: [
       {
         question: "Come si effettua l'accesso all'appartamento?",
         answer:
-          "È previsto un accesso autonomo tramite serratura intelligente. Dopo la conferma del soggiorno, il proprietario fornirà le indicazioni per raggiungere l'edificio ed entrare nell'appartamento. Comunica in anticipo eventuali esigenze particolari relative all'arrivo.",
+          "Dopo la conferma del soggiorno, il proprietario fornirà le indicazioni per raggiungere l'edificio ed entrare nell'appartamento. Comunica in anticipo eventuali esigenze particolari relative all'arrivo.",
       },
       {
         question: "Quali sono gli orari di check-in e check-out?",
@@ -282,7 +282,7 @@ const translations = {
       {
         question: "Quali ambienti e servizi offre Casa Rocío?",
         answer:
-          "L'appartamento ospita fino a quattro persone. Comprende una camera matrimoniale, una seconda camera con due letti singoli, soggiorno con zona pranzo, bagno e terrazza privata. Tra i servizi descritti figurano cucina attrezzata, Wi-Fi, climatizzazione nel soggiorno e lavatrice. Trovi maggiori dettagli in questa pagina.",
+          "L'appartamento ospita fino a quattro persone. Comprende una camera matrimoniale, una seconda camera con due letti singoli, soggiorno con zona pranzo, bagno e terrazza privata. Tra i servizi descritti figurano cucina attrezzata, Wi-Fi, aria condizionata con pompa di calore in entrambe le camere e in soggiorno, spazio di lavoro e lavatrice. Trovi maggiori dettagli in questa pagina.",
       },
       {
         question: "Possiamo soggiornare con bambini piccoli?",
@@ -297,7 +297,7 @@ const translations = {
       {
         question: "Posso fare una domanda senza selezionare le date?",
         answer:
-          "Sì. Nella pagina Disponibilità puoi utilizzare l'opzione per una richiesta generica, senza selezionare le date. È utile per chiarire in anticipo dubbi sull'accesso, sui servizi o sull'organizzazione del soggiorno.",
+          "Sì. Nella pagina «Prenota con noi» puoi utilizzare l'opzione per una richiesta generica, senza selezionare le date. È utile per chiarire in anticipo dubbi sull'accesso, sui servizi o sull'organizzazione del soggiorno.",
       },
     ],
   },
@@ -314,12 +314,12 @@ const translations = {
     helpCta: "Fazer uma pergunta",
     listEyebrow: "PERGUNTAS FREQUENTES",
     listIntro: "Informações práticas para organizar a estadia",
-    availabilityCta: "Consultar disponibilidade",
+    availabilityCta: "Reserve connosco",
     faqs: [
       {
         question: "Como é feita a entrada no apartamento?",
         answer:
-          "Está prevista uma entrada autónoma através de fechadura inteligente. Depois de confirmada a estadia, o anfitrião enviará as indicações para chegar ao edifício e entrar no apartamento. Se tiver necessidades especiais relacionadas com a chegada, informe-nos antecipadamente.",
+          "Depois de confirmada a estadia, o anfitrião enviará as indicações para chegar ao edifício e entrar no apartamento. Se tiver necessidades especiais relacionadas com a chegada, informe-nos antecipadamente.",
       },
       {
         question: "Quais são os horários de entrada e saída?",
@@ -339,7 +339,7 @@ const translations = {
       {
         question: "Que espaços e comodidades oferece a Casa Rocío?",
         answer:
-          "O apartamento acomoda até quatro hóspedes e tem um quarto com cama de casal, outro com duas camas individuais, sala de estar e jantar, casa de banho e terraço privado. As comodidades descritas incluem cozinha equipada, Wi-Fi, climatização na sala e máquina de lavar roupa. Consulte os detalhes nesta página.",
+          "O apartamento acomoda até quatro hóspedes e tem um quarto com cama de casal, outro com duas camas individuais, sala de estar e jantar, casa de banho e terraço privado. As comodidades descritas incluem cozinha equipada, Wi-Fi, ar condicionado com bomba de calor nos dois quartos e na sala, espaço de trabalho e máquina de lavar roupa. Consulte os detalhes nesta página.",
       },
       {
         question: "Podemos ficar com crianças pequenas?",
@@ -354,7 +354,7 @@ const translations = {
       {
         question: "Posso fazer perguntas sem escolher datas?",
         answer:
-          "Sim. Na página de Disponibilidade pode enviar um pedido geral sem selecionar datas. É útil para esclarecer questões sobre o acesso, as comodidades ou a organização da estadia.",
+          "Sim. Na página «Reserve connosco» pode enviar um pedido geral sem selecionar datas. É útil para esclarecer questões sobre o acesso, as comodidades ou a organização da estadia.",
       },
     ],
   },
@@ -371,12 +371,12 @@ const translations = {
     helpCta: "Stel een vraag",
     listEyebrow: "VEELGESTELDE VRAGEN",
     listIntro: "Praktische informatie om je bezoek te plannen",
-    availabilityCta: "Beschikbaarheid bekijken",
+    availabilityCta: "Boek bij ons",
     faqs: [
       {
         question: "Hoe werkt het inchecken bij het appartement?",
         answer:
-          "Zelfstandig inchecken via een slim deurslot is voorzien. Zodra je verblijf is bevestigd, ontvang je van de verhuurder de route naar het gebouw en instructies om het appartement binnen te gaan. Laat bijzondere wensen rondom je aankomst vooraf weten.",
+          "Zodra je verblijf is bevestigd, ontvang je van de verhuurder de route naar het gebouw en instructies om het appartement binnen te gaan. Laat bijzondere wensen rondom je aankomst vooraf weten.",
       },
       {
         question: "Wat zijn de in- en uitchecktijden?",
@@ -396,7 +396,7 @@ const translations = {
       {
         question: "Welke ruimtes en voorzieningen heeft Casa Rocío?",
         answer:
-          "Het appartement is geschikt voor maximaal vier gasten en heeft een slaapkamer met tweepersoonsbed, een tweede slaapkamer met twee eenpersoonsbedden, een woon- en eetkamer, badkamer en privéterras. Vermelde voorzieningen zijn onder meer een uitgeruste keuken, wifi, airconditioning in de woonkamer en een wasmachine. Meer informatie vind je op deze pagina.",
+          "Het appartement is geschikt voor maximaal vier gasten en heeft een slaapkamer met tweepersoonsbed, een tweede slaapkamer met twee eenpersoonsbedden, een woon- en eetkamer, badkamer en privéterras. Vermelde voorzieningen zijn onder meer een uitgeruste keuken, wifi, airconditioning met verwarmingsfunctie in beide slaapkamers en de woonkamer, een werkruimte en een wasmachine. Meer informatie vind je op deze pagina.",
       },
       {
         question: "Kunnen we met jonge kinderen verblijven?",
@@ -411,7 +411,7 @@ const translations = {
       {
         question: "Kan ik een vraag stellen zonder data te kiezen?",
         answer:
-          "Ja. Op de pagina Beschikbaarheid kun je een algemene vraag sturen zonder reisdata te selecteren. Zo kun je zaken rondom toegang, voorzieningen of andere details vooraf bespreken.",
+          "Ja. Op de pagina ‘Boek bij ons’ kun je een algemene vraag sturen zonder reisdata te selecteren. Zo kun je zaken rondom toegang, voorzieningen of andere details vooraf bespreken.",
       },
     ],
   },
@@ -428,12 +428,12 @@ const translations = {
     helpCta: "Wyślij zapytanie",
     listEyebrow: "NAJCZĘŚCIEJ ZADAWANE PYTANIA",
     listIntro: "Praktyczne informacje, które pomogą Ci zaplanować pobyt",
-    availabilityCta: "Sprawdź dostępność",
+    availabilityCta: "Zarezerwuj u nas",
     faqs: [
       {
         question: "Jak wygląda zameldowanie w apartamencie?",
         answer:
-          "Planowane jest samodzielne zameldowanie za pomocą inteligentnego zamka. Po potwierdzeniu pobytu gospodarz przekaże wskazówki dojazdu do budynku oraz instrukcje wejścia do apartamentu. Jeśli masz szczególne potrzeby związane z przyjazdem, poinformuj nas o nich wcześniej.",
+          "Po potwierdzeniu pobytu gospodarz przekaże wskazówki dojazdu do budynku oraz instrukcje wejścia do apartamentu. Jeśli masz szczególne potrzeby związane z przyjazdem, poinformuj nas o nich wcześniej.",
       },
       {
         question: "W jakich godzinach można się zameldować i wymeldować?",
@@ -453,7 +453,7 @@ const translations = {
       {
         question: "Jakie pomieszczenia i udogodnienia oferuje Casa Rocío?",
         answer:
-          "Apartament jest przeznaczony dla maksymalnie czterech gości. Ma sypialnię z łóżkiem dwuosobowym, drugą sypialnię z dwoma łóżkami pojedynczymi, salon z jadalnią, łazienkę i prywatny taras. Wśród opisanych udogodnień są wyposażona kuchnia, Wi-Fi, klimatyzacja w salonie i pralka. Szczegóły znajdziesz na tej stronie.",
+          "Apartament jest przeznaczony dla maksymalnie czterech gości. Ma sypialnię z łóżkiem dwuosobowym, drugą sypialnię z dwoma łóżkami pojedynczymi, salon z jadalnią, łazienkę i prywatny taras. Wśród opisanych udogodnień są wyposażona kuchnia, Wi-Fi, klimatyzacja z funkcją ogrzewania w obu sypialniach i salonie, miejsce do pracy i pralka. Szczegóły znajdziesz na tej stronie.",
       },
       {
         question: "Czy możemy przyjechać z małymi dziećmi?",
@@ -468,7 +468,7 @@ const translations = {
       {
         question: "Czy mogę wysłać pytanie bez wybierania dat?",
         answer:
-          "Tak. Na stronie Dostępność wybierz opcję ogólnego zapytania, aby wysłać wiadomość bez wskazywania konkretnych dat. Możesz w ten sposób zapytać o dostęp do apartamentu, udogodnienia lub inne szczegóły przed zaplanowaniem pobytu.",
+          "Tak. Na stronie „Zarezerwuj u nas” wybierz opcję ogólnego zapytania, aby wysłać wiadomość bez wskazywania konkretnych dat. Możesz w ten sposób zapytać o dostęp do apartamentu, udogodnienia lub inne szczegóły przed zaplanowaniem pobytu.",
       },
     ],
   },

@@ -25,7 +25,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
     backHome: "Volver a Casa Rocío",
     draftTitle: "Versión de revisión.",
     draftDescription:
-      "Faltan datos del titular y una comprobación final. No utilizar como política publicada.",
+      "Los textos están pendientes de validación documental y revisión final. No utilizar como política definitiva.",
     toConfirm: "[Pendiente de confirmar]",
     notApplicable: "No procede, si el titular lo confirma",
     onThisPage: "En esta página",
@@ -93,26 +93,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Al utilizar los formularios podemos recibir nombre y apellidos, correo electrónico, teléfono opcional, fechas de estancia, número de huéspedes y el mensaje que envíes.",
               "También se procesan datos técnicos mínimos para la seguridad del formulario y la prevención de envíos automatizados. No solicitamos datos bancarios a través del formulario.",
+              "El nombre y el correo electrónico son necesarios para tramitar la consulta; el teléfono es opcional. Para consultas de estancia se requieren también las fechas y el número de huéspedes. Sin los datos obligatorios no puede tramitarse la solicitud.",
             ],
           },
           {
             heading: "Finalidad y base jurídica",
             paragraphs: [
               "Los datos se utilizan para atender consultas y, si se solicita una estancia, valorar la disponibilidad y facilitar las gestiones previas a una eventual reserva.",
-              "La atención de una solicitud de estancia puede apoyarse en medidas precontractuales solicitadas por la persona interesada (artículo 6.1.b del RGPD). La base jurídica de las consultas generales debe concretarse antes de publicar esta política. Los datos del formulario no se utilizarán para enviar publicidad ni comunicaciones comerciales.",
+              "Las consultas de estancia se tratarían para aplicar medidas precontractuales solicitadas por la persona interesada (artículo 6.1.b del RGPD). Para las demás consultas y la seguridad del formulario se propone el interés legítimo en responder y evitar abusos (artículo 6.1.f), pendiente de documentar su ponderación. No se utilizarán estos datos para publicidad ni comunicaciones comerciales.",
             ],
           },
           {
             heading: "Proveedores y destinatarios",
             paragraphs: [
-              "La web utiliza Vercel para el alojamiento, Resend para tramitar el envío de consultas y Cloudflare Turnstile para la protección antispam. Antes de publicar esta política debe revisarse su función en el tratamiento, el acceso a los datos y las garantías aplicables.",
+              "La web utiliza Vercel para el alojamiento, Resend para el envío de consultas, Cloudflare Turnstile para la protección antispam, Hostalia para el buzón corporativo y Gmail (Google) para recibir los mensajes reenviados y gestionar la correspondencia. El acceso a los datos, las condiciones contractuales y las garantías de estos servicios deben validarse antes de publicar la política.",
               "No se prevé comunicar los datos a plataformas de alojamiento por el mero envío del formulario, salvo necesidad justificada y previamente informada. Es preciso revisar si existe alguna transferencia internacional y sus garantías.",
             ],
           },
           {
             heading: "Conservación",
             paragraphs: [
-              "Las consultas se conservarán durante el tiempo necesario para atenderlas y, cuando corresponda, durante los plazos exigidos por la normativa o para atender responsabilidades. El plazo o criterio concreto debe documentarse antes de la publicación.",
+              "Se propone conservar las consultas hasta resolverlas y cerrar las gestiones relacionadas. Si se formaliza una reserva, los datos necesarios se conservarán durante la relación contractual y los plazos legales aplicables. Cuando sea necesario atender responsabilidades, se conservarán únicamente los datos necesarios durante el plazo correspondiente. Este criterio y su aplicación en los buzones y proveedores requieren aprobación del titular.",
             ],
           },
           {
@@ -183,7 +184,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
     backHome: "Back to Casa Rocío",
     draftTitle: "Draft for review.",
     draftDescription:
-      "The owner’s details and a final review are still required. Do not use as a published legal policy.",
+      "The texts require documentary verification and final review. Do not use as a final legal policy.",
     toConfirm: "[To be confirmed]",
     notApplicable: "Not applicable, subject to owner confirmation",
     onThisPage: "On this page",
@@ -251,26 +252,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Our forms may collect your name, email address, optional phone number, proposed stay dates, number of guests and the message you send.",
               "Limited technical data may also be processed to protect the form against automated submissions. We do not request payment card details through the enquiry form.",
+              "Name and email address are required to process an enquiry; the telephone number is optional. Stay enquiries also require dates and the number of guests. Without the required information, the request cannot be processed.",
             ],
           },
           {
             heading: "Purposes and legal grounds",
             paragraphs: [
               "We use this information to answer enquiries and, where a stay is requested, to check availability and take steps before a potential booking.",
-              "A stay enquiry may be processed as a pre-contractual step at your request under Article 6(1)(b) GDPR. The legal ground for general enquiries must be specified before publication. Information provided through the form will not be used to send advertising or marketing communications.",
+              "Stay enquiries would be processed to take pre-contractual steps at your request (Article 6(1)(b) GDPR). For other enquiries and form security, the proposed basis is the legitimate interest in responding and preventing abuse (Article 6(1)(f)), subject to a documented balancing assessment. These data will not be used for advertising or marketing communications.",
             ],
           },
           {
             heading: "Service providers and disclosures",
             paragraphs: [
-              "The website uses Vercel for hosting, Resend to process enquiry emails and Cloudflare Turnstile for anti-spam protection. Their roles, access to data and applicable safeguards must be reviewed before this policy is published.",
+              "The website uses Vercel for hosting, Resend for sending enquiries, Cloudflare Turnstile for anti-spam protection, Hostalia for the corporate mailbox and Gmail (Google) for receiving forwarded messages and handling correspondence. Data access, contractual terms and safeguards must be verified before publication.",
               "Submitting the form does not, by itself, mean your data are shared with booking platforms. Any relevant international transfers and safeguards must be assessed.",
             ],
           },
           {
             heading: "Retention",
             paragraphs: [
-              "Enquiry details are kept only as long as needed to respond and, where necessary, to meet legal duties or defend claims. The specific retention periods or criteria must be documented before publication.",
+              "The proposed criterion is to retain enquiries until they and related matters are resolved. If a booking is made, necessary data will be retained throughout the contractual relationship and applicable statutory periods. Where necessary to address liabilities, only relevant data will be retained for the applicable period. The operator must approve this criterion and its implementation across mailboxes and providers.",
             ],
           },
           {
@@ -341,7 +343,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
     backHome: "Retour à Casa Rocío",
     draftTitle: "Version à vérifier.",
     draftDescription:
-      "Les informations du propriétaire et une validation finale sont nécessaires. Ne pas publier en l’état.",
+      "Les textes nécessitent une vérification documentaire et une validation finale. Ne pas utiliser comme politique définitive.",
     toConfirm: "[À confirmer]",
     notApplicable: "Sans objet, sous réserve de confirmation",
     onThisPage: "Sur cette page",
@@ -409,26 +411,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Les formulaires peuvent recueillir vos nom et prénom, votre adresse électronique, votre téléphone facultatif, les dates souhaitées, le nombre de voyageurs et votre message.",
               "Des données techniques limitées peuvent servir à sécuriser le formulaire. Aucune donnée bancaire n’est demandée dans ce formulaire.",
+              "Le nom et l’adresse électronique sont nécessaires au traitement de la demande ; le téléphone est facultatif. Pour un séjour, les dates et le nombre de voyageurs sont également requis. Sans les informations obligatoires, la demande ne peut pas être traitée.",
             ],
           },
           {
             heading: "Finalités et bases légales",
             paragraphs: [
               "Ces données permettent de répondre aux demandes et, pour un séjour, de vérifier la disponibilité et de préparer une éventuelle réservation.",
-              "Une demande de séjour peut relever des mesures précontractuelles sollicitées par la personne concernée (article 6, paragraphe 1, point b du RGPD). La base juridique des demandes générales reste à définir avant publication. Les données du formulaire ne serviront pas à envoyer de publicité ni de communications commerciales.",
+              "Les demandes de séjour seraient traitées au titre des mesures précontractuelles sollicitées par la personne concernée (article 6, paragraphe 1, point b du RGPD). Pour les autres demandes et la sécurité du formulaire, la base proposée est l’intérêt légitime de répondre et de prévenir les abus (point f), sous réserve d’une mise en balance documentée. Ces données ne serviront pas à envoyer de publicité ni de communications commerciales.",
             ],
           },
           {
             heading: "Prestataires et destinataires",
             paragraphs: [
-              "Le site utilise Vercel pour l’hébergement, Resend pour l’envoi des demandes et Cloudflare Turnstile pour la protection antispam. Leurs rôles, leurs accès aux données et les garanties applicables devront être vérifiés avant publication.",
+              "Le site utilise Vercel pour l’hébergement, Resend pour l’envoi des demandes, Cloudflare Turnstile pour la protection antispam, Hostalia pour la messagerie professionnelle et Gmail (Google) pour recevoir les messages transférés et gérer la correspondance. Les accès aux données, les conditions contractuelles et les garanties doivent être vérifiés avant publication.",
               "Le simple envoi du formulaire n’entraîne pas de transmission aux plateformes de réservation. Les éventuels transferts internationaux doivent être évalués.",
             ],
           },
           {
             heading: "Durée de conservation",
             paragraphs: [
-              "Les demandes sont conservées le temps nécessaire à leur traitement, puis selon les obligations légales ou les besoins de défense des droits. Les durées exactes restent à documenter.",
+              "Il est proposé de conserver les demandes jusqu’à leur résolution et à la clôture des démarches associées. En cas de réservation, les données nécessaires seront conservées pendant la relation contractuelle et les délais légaux applicables. Si nécessaire pour répondre à des responsabilités, seules les données utiles seront conservées pendant le délai correspondant. Ce critère et son application aux messageries et prestataires doivent être approuvés par le responsable.",
             ],
           },
           {
@@ -499,7 +502,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
     backHome: "Zurück zu Casa Rocío",
     draftTitle: "Entwurf zur Prüfung.",
     draftDescription:
-      "Angaben des Betreibers und die abschließende Prüfung fehlen noch. Nicht als endgültige Erklärung veröffentlichen.",
+      "Die Texte müssen anhand der Unterlagen und abschließend geprüft werden. Nicht als endgültige Erklärung verwenden.",
     toConfirm: "[Noch zu bestätigen]",
     notApplicable: "Nicht zutreffend, vorbehaltlich Bestätigung",
     onThisPage: "Auf dieser Seite",
@@ -567,26 +570,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Die Formulare können Name, E-Mail-Adresse, freiwillige Telefonnummer, gewünschte Reisedaten, Gästezahl und Nachricht erfassen.",
               "Zur Abwehr automatisierter Anfragen können zudem begrenzte technische Daten verarbeitet werden. Zahlungsdaten werden im Anfrageformular nicht abgefragt.",
+              "Name und E-Mail-Adresse sind für die Bearbeitung erforderlich; die Telefonnummer ist freiwillig. Für Aufenthaltsanfragen sind auch Reisedaten und Gästezahl erforderlich. Ohne Pflichtangaben kann die Anfrage nicht bearbeitet werden.",
             ],
           },
           {
             heading: "Zwecke und Rechtsgrundlagen",
             paragraphs: [
               "Die Daten dienen zur Beantwortung von Anfragen sowie zur Prüfung der Verfügbarkeit und Vorbereitung eines möglichen Aufenthalts.",
-              "Aufenthaltsanfragen können als vorvertragliche Maßnahme auf Anfrage der betroffenen Person nach Art. 6 Abs. 1 lit. b DSGVO verarbeitet werden. Die Rechtsgrundlage allgemeiner Anfragen muss vor Veröffentlichung geklärt werden. Formulardaten werden nicht für Werbung oder kommerzielle Mitteilungen verwendet.",
+              "Aufenthaltsanfragen würden zur Durchführung vorvertraglicher Maßnahmen auf Anfrage der betroffenen Person verarbeitet (Art. 6 Abs. 1 lit. b DSGVO). Für andere Anfragen und die Formularsicherheit wird das berechtigte Interesse an der Beantwortung und Missbrauchsvermeidung als Grundlage vorgeschlagen (lit. f), vorbehaltlich einer dokumentierten Interessenabwägung. Diese Daten werden nicht für Werbung oder kommerzielle Mitteilungen verwendet.",
             ],
           },
           {
             heading: "Dienstleister und Empfänger",
             paragraphs: [
-              "Die Website nutzt Vercel für das Hosting, Resend für den Versand von Anfragen und Cloudflare Turnstile als Spamschutz. Ihre Rollen, der Datenzugriff und die geltenden Schutzmaßnahmen müssen vor Veröffentlichung geprüft werden.",
+              "Die Website nutzt Vercel für das Hosting, Resend für den Versand von Anfragen, Cloudflare Turnstile als Spamschutz, Hostalia für das geschäftliche Postfach und Gmail (Google) für weitergeleitete Nachrichten und Korrespondenz. Datenzugriffe, Vertragsbedingungen und Schutzmaßnahmen sind vor Veröffentlichung zu prüfen.",
               "Durch das Absenden wird nicht automatisch eine Buchungsplattform informiert. Mögliche internationale Datenübermittlungen und Schutzmaßnahmen müssen geprüft werden.",
             ],
           },
           {
             heading: "Speicherdauer",
             paragraphs: [
-              "Anfragen werden so lange aufbewahrt, wie dies für die Bearbeitung oder aufgrund gesetzlicher Pflichten und möglicher Ansprüche notwendig ist. Konkrete Fristen sind noch zu dokumentieren.",
+              "Vorgeschlagen wird, Anfragen bis zur Erledigung und zum Abschluss der damit verbundenen Vorgänge aufzubewahren. Bei einer Buchung werden erforderliche Daten während des Vertragsverhältnisses und der gesetzlichen Fristen gespeichert. Zur Klärung von Haftungsfragen werden nur notwendige Daten für den jeweiligen Zeitraum aufbewahrt. Der Betreiber muss dieses Kriterium und dessen Umsetzung bei Postfächern und Anbietern genehmigen.",
             ],
           },
           {
@@ -657,7 +661,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
     backHome: "Torna a Casa Rocío",
     draftTitle: "Bozza da verificare.",
     draftDescription:
-      "Mancano i dati del titolare e la revisione finale. Non pubblicare come informativa definitiva.",
+      "I testi richiedono una verifica documentale e una revisione finale. Non utilizzare come informativa definitiva.",
     toConfirm: "[Da confermare]",
     notApplicable: "Non applicabile, previa conferma",
     onThisPage: "In questa pagina",
@@ -725,26 +729,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "I moduli possono raccogliere nome e cognome, e-mail, telefono facoltativo, date del soggiorno, numero di ospiti e messaggio.",
               "Possono essere trattati dati tecnici minimi per proteggere il modulo dagli invii automatici. Non chiediamo dati di pagamento nel modulo.",
+              "Nome ed e-mail sono necessari per trattare la richiesta; il telefono è facoltativo. Per le richieste di soggiorno sono necessari anche le date e il numero di ospiti. Senza i dati obbligatori la richiesta non può essere trattata.",
             ],
           },
           {
             heading: "Finalità e basi giuridiche",
             paragraphs: [
               "I dati servono a rispondere alle richieste e, per i soggiorni, a verificare la disponibilità e svolgere attività preliminari a un’eventuale prenotazione.",
-              "Le richieste di soggiorno possono basarsi su misure precontrattuali richieste dall’interessato (art. 6, par. 1, lett. b RGPD). La base giuridica delle richieste generali va definita prima della pubblicazione. I dati del modulo non saranno utilizzati per inviare pubblicità o comunicazioni commerciali.",
+              "Le richieste di soggiorno sarebbero trattate per adottare misure precontrattuali richieste dall’interessato (art. 6, par. 1, lett. b RGPD). Per le altre richieste e la sicurezza del modulo si propone il legittimo interesse a rispondere e prevenire abusi (lett. f), previa valutazione comparativa documentata. I dati non saranno utilizzati per pubblicità o comunicazioni commerciali.",
             ],
           },
           {
             heading: "Fornitori e destinatari",
             paragraphs: [
-              "Il sito utilizza Vercel per l’hosting, Resend per l’invio delle richieste e Cloudflare Turnstile per la protezione antispam. I loro ruoli, gli accessi ai dati e le garanzie applicabili devono essere verificati prima della pubblicazione.",
+              "Il sito utilizza Vercel per l’hosting, Resend per l’invio delle richieste, Cloudflare Turnstile per la protezione antispam, Hostalia per la casella aziendale e Gmail (Google) per ricevere i messaggi inoltrati e gestire la corrispondenza. Accessi, condizioni contrattuali e garanzie devono essere verificati prima della pubblicazione.",
               "L’invio del modulo non comporta di per sé la comunicazione alle piattaforme di prenotazione. Vanno esaminati eventuali trasferimenti internazionali.",
             ],
           },
           {
             heading: "Conservazione",
             paragraphs: [
-              "Le richieste sono conservate per il tempo necessario a rispondere e per gli ulteriori periodi imposti dalla legge o utili alla tutela dei diritti. I termini concreti restano da definire.",
+              "Si propone di conservare le richieste fino alla loro risoluzione e alla conclusione delle attività connesse. In caso di prenotazione, i dati necessari saranno conservati per la durata del rapporto contrattuale e dei termini di legge applicabili. Per eventuali responsabilità saranno conservati soltanto i dati necessari per il periodo pertinente. Il titolare deve approvare tale criterio e la sua applicazione presso caselle e fornitori.",
             ],
           },
           {
@@ -815,7 +820,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
     backHome: "Voltar à Casa Rocío",
     draftTitle: "Versão em revisão.",
     draftDescription:
-      "Faltam dados do titular e a validação final. Não publicar como versão definitiva.",
+      "Os textos carecem de verificação documental e revisão final. Não utilizar como versão definitiva.",
     toConfirm: "[Por confirmar]",
     notApplicable: "Não aplicável, após confirmação",
     onThisPage: "Nesta página",
@@ -883,26 +888,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Os formulários podem recolher nome, e-mail, telefone opcional, datas pretendidas, número de hóspedes e mensagem.",
               "Podem também ser tratados dados técnicos limitados para proteger o formulário contra envios automáticos. Não solicitamos dados bancários neste formulário.",
+              "O nome e o e-mail são necessários para tratar a consulta; o telefone é opcional. Os pedidos de estadia exigem também as datas e o número de hóspedes. Sem os dados obrigatórios, o pedido não pode ser tratado.",
             ],
           },
           {
             heading: "Finalidades e fundamentos jurídicos",
             paragraphs: [
               "Os dados permitem responder a consultas e, para estadias, verificar a disponibilidade e preparar uma eventual reserva.",
-              "Os pedidos de estadia podem basear-se em diligências pré-contratuais solicitadas pelo titular dos dados (artigo 6.º, n.º 1, alínea b), do RGPD). O fundamento jurídico das consultas gerais deve ser definido antes da publicação. Os dados do formulário não serão utilizados para enviar publicidade ou comunicações comerciais.",
+              "Os pedidos de estadia seriam tratados para diligências pré-contratuais solicitadas pelo titular dos dados (artigo 6.º, n.º 1, alínea b), do RGPD). Para outras consultas e a segurança do formulário propõe-se o interesse legítimo em responder e prevenir abusos (alínea f)), sujeito a uma ponderação documentada. Os dados não serão utilizados para publicidade ou comunicações comerciais.",
             ],
           },
           {
             heading: "Prestadores e destinatários",
             paragraphs: [
-              "O site utiliza Vercel para alojamento, Resend para envio das consultas e Cloudflare Turnstile para proteção antispam. É necessário verificar as funções dos fornecedores, o acesso aos dados e as garantias aplicáveis antes de publicar.",
+              "O site utiliza Vercel para alojamento, Resend para envio de consultas, Cloudflare Turnstile para proteção antispam, Hostalia para a caixa de correio empresarial e Gmail (Google) para receber mensagens reencaminhadas e gerir a correspondência. Os acessos, as condições contratuais e as garantias devem ser verificados antes da publicação.",
               "O envio do formulário não implica, por si só, comunicar dados a plataformas de reservas. Eventuais transferências internacionais devem ser avaliadas.",
             ],
           },
           {
             heading: "Conservação",
             paragraphs: [
-              "Os pedidos são conservados pelo período necessário à resposta e, quando aplicável, ao cumprimento da lei ou à defesa de direitos. Os critérios concretos ainda devem ser definidos.",
+              "Propõe-se conservar as consultas até à sua resolução e ao encerramento das diligências associadas. Se houver reserva, os dados necessários serão conservados durante a relação contratual e os prazos legais aplicáveis. Para eventuais responsabilidades, apenas os dados necessários serão conservados durante o prazo correspondente. O responsável deve aprovar este critério e a sua aplicação nas caixas de correio e nos prestadores.",
             ],
           },
           {
@@ -973,7 +979,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
     backHome: "Terug naar Casa Rocío",
     draftTitle: "Concept ter controle.",
     draftDescription:
-      "De gegevens van de eigenaar en een eindcontrole ontbreken nog. Niet publiceren als definitief beleid.",
+      "De teksten moeten aan de hand van documenten en definitief worden gecontroleerd. Niet als definitief beleid gebruiken.",
     toConfirm: "[Nog te bevestigen]",
     notApplicable: "Niet van toepassing, na bevestiging",
     onThisPage: "Op deze pagina",
@@ -1041,26 +1047,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Formulieren kunnen naam, e-mailadres, optioneel telefoonnummer, gewenste verblijfsdata, aantal gasten en bericht verzamelen.",
               "Beperkte technische gegevens kunnen worden verwerkt om het formulier tegen automatische berichten te beschermen. In dit formulier vragen we geen betaalgegevens.",
+              "Naam en e-mailadres zijn nodig om de aanvraag te behandelen; het telefoonnummer is optioneel. Voor verblijfsaanvragen zijn ook de data en het aantal gasten vereist. Zonder verplichte gegevens kan de aanvraag niet worden behandeld.",
             ],
           },
           {
             heading: "Doeleinden en rechtsgronden",
             paragraphs: [
               "De gegevens dienen om vragen te beantwoorden en, bij een verblijf, de beschikbaarheid te controleren en een mogelijke boeking voor te bereiden.",
-              "Een verblijfsaanvraag kan worden verwerkt als precontractuele stap op verzoek van de betrokkene (artikel 6 lid 1 onder b AVG). De rechtsgrond voor algemene vragen moet vóór publicatie worden vastgesteld. Formuliergegevens worden niet gebruikt om reclame of commerciële berichten te versturen.",
+              "Verblijfsaanvragen zouden worden verwerkt voor precontractuele stappen op verzoek van de betrokkene (artikel 6 lid 1 onder b AVG). Voor overige vragen en formulierbeveiliging is het voorgestelde gerechtvaardigde belang het beantwoorden van vragen en voorkomen van misbruik (onder f), onder voorbehoud van een gedocumenteerde belangenafweging. De gegevens worden niet gebruikt voor reclame of commerciële berichten.",
             ],
           },
           {
             heading: "Dienstverleners en ontvangers",
             paragraphs: [
-              "De website gebruikt Vercel voor hosting, Resend voor het versturen van aanvragen en Cloudflare Turnstile voor spambescherming. Hun rollen, toegang tot gegevens en toepasselijke waarborgen moeten vóór publicatie worden gecontroleerd.",
+              "De website gebruikt Vercel voor hosting, Resend voor het versturen van aanvragen, Cloudflare Turnstile voor spambescherming, Hostalia voor de zakelijke mailbox en Gmail (Google) voor doorgestuurde berichten en correspondentie. Gegevenstoegang, contractvoorwaarden en waarborgen moeten vóór publicatie worden gecontroleerd.",
               "Het versturen van een formulier betekent niet automatisch dat gegevens met boekingsplatforms worden gedeeld. Internationale doorgiften en waarborgen moeten worden beoordeeld.",
             ],
           },
           {
             heading: "Bewaartermijn",
             paragraphs: [
-              "We bewaren vragen zolang nodig voor beantwoording en, waar van toepassing, om aan wettelijke verplichtingen te voldoen of aanspraken te behandelen. Concrete termijnen moeten nog worden vastgesteld.",
+              "Voorgesteld wordt vragen te bewaren totdat deze en de bijbehorende zaken zijn afgehandeld. Bij een boeking worden noodzakelijke gegevens bewaard tijdens de contractuele relatie en toepasselijke wettelijke termijnen. Voor aansprakelijkheidskwesties worden alleen noodzakelijke gegevens gedurende de relevante termijn bewaard. De verantwoordelijke moet dit criterium en de toepassing ervan bij mailboxen en aanbieders goedkeuren.",
             ],
           },
           {
@@ -1131,7 +1138,7 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
     backHome: "Wróć na stronę Casa Rocío",
     draftTitle: "Wersja robocza.",
     draftDescription:
-      "Brakuje danych właściciela oraz końcowej weryfikacji. Nie należy traktować tego tekstu jako opublikowanej polityki.",
+      "Teksty wymagają weryfikacji dokumentów i końcowej oceny. Nie należy ich traktować jako ostatecznej polityki.",
     toConfirm: "[Do potwierdzenia]",
     notApplicable: "Nie dotyczy, jeśli właściciel to potwierdzi",
     onThisPage: "Na tej stronie",
@@ -1199,26 +1206,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Za pośrednictwem formularzy możemy otrzymywać imię i nazwisko, adres e-mail, opcjonalny numer telefonu, daty pobytu, liczbę gości oraz treść przesłanej wiadomości.",
               "Przetwarzamy również niezbędne dane techniczne służące zabezpieczeniu formularza i ochronie przed automatycznym wysyłaniem wiadomości. Formularz nie służy do zbierania danych bankowych.",
+              "Imię i nazwisko oraz adres e-mail są niezbędne do obsługi zapytania; numer telefonu jest opcjonalny. Zapytania o pobyt wymagają również dat i liczby gości. Bez wymaganych danych zapytanie nie może zostać rozpatrzone.",
             ],
           },
           {
             heading: "Cel i podstawa prawna przetwarzania",
             paragraphs: [
               "Dane wykorzystujemy do odpowiadania na zapytania oraz, w przypadku zapytań o pobyt, do sprawdzenia dostępności i podjęcia działań poprzedzających ewentualną rezerwację.",
-              "Obsługa zapytania o pobyt może opierać się na działaniach podejmowanych na żądanie osoby, której dane dotyczą, przed zawarciem umowy (art. 6 ust. 1 lit. b RODO). Podstawę prawną zapytań ogólnych należy określić przed publikacją. Dane z formularza nie będą wykorzystywane do wysyłania reklam ani wiadomości marketingowych.",
+              "Zapytania o pobyt byłyby przetwarzane w celu podjęcia działań przed zawarciem umowy na żądanie osoby, której dane dotyczą (art. 6 ust. 1 lit. b RODO). W przypadku pozostałych zapytań i bezpieczeństwa formularza proponowaną podstawą jest prawnie uzasadniony interes polegający na odpowiadaniu na zapytania i zapobieganiu nadużyciom (lit. f), pod warunkiem udokumentowania oceny interesów. Dane nie będą wykorzystywane do reklam ani wiadomości marketingowych.",
             ],
           },
           {
             heading: "Dostawcy usług i odbiorcy danych",
             paragraphs: [
-              "Witryna korzysta z Vercel do hostingu, Resend do wysyłania zapytań oraz Cloudflare Turnstile do ochrony antyspamowej. Zakres ich ról, dostępu do danych i stosowane zabezpieczenia należy zweryfikować przed opublikowaniem tej polityki.",
+              "Witryna korzysta z Vercel do hostingu, Resend do wysyłania zapytań, Cloudflare Turnstile do ochrony antyspamowej, Hostalia do obsługi firmowej skrzynki oraz Gmail (Google) do odbierania przekazywanych wiadomości i prowadzenia korespondencji. Dostęp do danych, warunki umowne i zabezpieczenia należy zweryfikować przed publikacją.",
               "Samo wysłanie formularza nie powinno skutkować przekazaniem danych platformom rezerwacyjnym, chyba że będzie to uzasadnione i uprzednio zakomunikowane. Należy sprawdzić możliwość przekazywania danych poza Europejski Obszar Gospodarczy oraz odpowiednie zabezpieczenia.",
             ],
           },
           {
             heading: "Okres przechowywania danych",
             paragraphs: [
-              "Zapytania będą przechowywane przez czas niezbędny do udzielenia odpowiedzi, a w stosownych przypadkach przez okres wymagany przepisami lub potrzebny do dochodzenia i obrony roszczeń. Przed publikacją należy udokumentować dokładny okres lub kryterium jego ustalania.",
+              "Proponuje się przechowywanie zapytań do czasu ich rozpatrzenia i zakończenia powiązanych spraw. W przypadku rezerwacji niezbędne dane będą przechowywane przez okres obowiązywania umowy i odpowiednie terminy ustawowe. W celu rozpatrywania odpowiedzialności przechowywane będą tylko niezbędne dane przez właściwy okres. Administrator musi zatwierdzić to kryterium oraz jego stosowanie w skrzynkach i u dostawców.",
             ],
           },
           {

@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 
 /**
- * CASA ROCÍO — 02 / ASÍ ES CASA ROCÍO
+ * CASA ROCÍO — 03 / ASÍ ES CASA ROCÍO
  *
  * Sección de distribución, comodidades y estancia larga.
  * Next.js + Tailwind CSS 4 + next-intl.
  * Incluye los ocho idiomas sin modificar messages/*.json.
  *
- * Las condiciones de piscina, aparcamiento y llegada se muestran
+ * Las condiciones de piscina y aparcamiento se muestran
  * con las reservas de confirmación recogidas en el boceto.
  */
 
@@ -41,7 +41,7 @@ type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 
 const translations: Record<SupportedLocale, Content> = {
   es: {
-    eyebrow: "02 — EL ALOJAMIENTO POR DENTRO",
+    eyebrow: "03 — EL ALOJAMIENTO POR DENTRO",
     headingFirst: "Así es",
     headingAccent: "Casa Rocío.",
     introduction:
@@ -71,9 +71,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Frigorífico, inducción, horno, microondas, lavavajillas, cafetera de cápsulas y menaje.",
       },
       {
-        title: "Wifi y climatización",
+        title: "Climatización completa",
         description:
-          "Conexión wifi, espacio de trabajo y aire acondicionado con bomba de calor en el salón.",
+          "Aire acondicionado con bomba de calor en ambos dormitorios y en el salón, para disfrutar de una temperatura agradable durante todo el año.",
       },
       {
         title: "Piscina de temporada",
@@ -86,9 +86,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Aparcamiento gratuito indicado en la propuesta, sujeto a disponibilidad y confirmación.",
       },
       {
-        title: "Llegada autónoma",
+        title: "Ideal para teletrabajar",
         description:
-          "Acceso mediante cerradura inteligente. Instrucciones facilitadas al confirmar la estancia.",
+          "Conexión wifi y espacio de trabajo para compaginar el trabajo a distancia con tu estancia en Nerja.",
       },
       {
         title: "Para familias",
@@ -102,7 +102,7 @@ const translations: Record<SupportedLocale, Content> = {
     longStayLink: "Hacer una consulta",
   },
   en: {
-    eyebrow: "02 — INSIDE THE APARTMENT",
+    eyebrow: "03 — INSIDE THE APARTMENT",
     headingFirst: "Discover",
     headingAccent: "Casa Rocío.",
     introduction:
@@ -132,9 +132,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Fridge, induction hob, oven, microwave, dishwasher, capsule coffee machine and kitchenware.",
       },
       {
-        title: "Wi-Fi and climate control",
+        title: "Fully air-conditioned",
         description:
-          "Wi-Fi, a workspace and air conditioning with heat-pump heating in the living room.",
+          "Air conditioning with heat-pump heating in both bedrooms and the living room for year-round comfort.",
       },
       {
         title: "Seasonal swimming pool",
@@ -147,9 +147,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Free parking indicated in the property information, subject to availability and confirmation.",
       },
       {
-        title: "Self check-in",
+        title: "Ideal for remote working",
         description:
-          "Access via a smart lock. Instructions provided when your stay is confirmed.",
+          "Wi-Fi and a workspace to combine remote working with your stay in Nerja.",
       },
       {
         title: "Family-friendly",
@@ -162,7 +162,7 @@ const translations: Record<SupportedLocale, Content> = {
     longStayLink: "Send an enquiry",
   },
   fr: {
-    eyebrow: "02 — À L’INTÉRIEUR DU LOGEMENT",
+    eyebrow: "03 — À L’INTÉRIEUR DU LOGEMENT",
     headingFirst: "Découvrez",
     headingAccent: "Casa Rocío.",
     introduction:
@@ -192,9 +192,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Réfrigérateur, plaque à induction, four, micro-ondes, lave-vaisselle, machine à café à capsules et vaisselle.",
       },
       {
-        title: "Wi-Fi et climatisation",
+        title: "Logement entièrement climatisé",
         description:
-          "Wi-Fi, espace de travail et climatisation réversible dans le salon.",
+          "Climatisation réversible dans les deux chambres et le salon, pour un confort en toute saison.",
       },
       {
         title: "Piscine saisonnière",
@@ -207,9 +207,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Stationnement gratuit annoncé dans les informations du logement, selon disponibilité et confirmation.",
       },
       {
-        title: "Arrivée autonome",
+        title: "Idéal pour le télétravail",
         description:
-          "Accès par serrure connectée. Instructions fournies après confirmation du séjour.",
+          "Connexion Wi-Fi et espace de travail pour concilier télétravail et séjour à Nerja.",
       },
       {
         title: "Pour les familles",
@@ -223,7 +223,7 @@ const translations: Record<SupportedLocale, Content> = {
     longStayLink: "Nous contacter",
   },
   de: {
-    eyebrow: "02 — DIE UNTERKUNFT IM DETAIL",
+    eyebrow: "03 — DIE UNTERKUNFT IM DETAIL",
     headingFirst: "Entdecke",
     headingAccent: "Casa Rocío.",
     introduction:
@@ -253,9 +253,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Kühlschrank, Induktionskochfeld, Backofen, Mikrowelle, Geschirrspüler, Kapselkaffeemaschine und Küchenutensilien.",
       },
       {
-        title: "WLAN und Klimatisierung",
+        title: "Klimatisierung in allen Wohn- und Schlafräumen",
         description:
-          "WLAN, Arbeitsbereich und Klimaanlage mit Heizfunktion im Wohnzimmer.",
+          "Klimaanlagen mit Wärmepumpen-Heizfunktion in beiden Schlafzimmern und im Wohnzimmer sorgen ganzjährig für angenehme Temperaturen.",
       },
       {
         title: "Saisonaler Pool",
@@ -268,9 +268,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Kostenlose Parkmöglichkeit laut Unterkunftsangaben, je nach Verfügbarkeit und Bestätigung.",
       },
       {
-        title: "Eigenständiger Check-in",
+        title: "Ideal für mobiles Arbeiten",
         description:
-          "Zugang mit Smart Lock. Anweisungen nach Bestätigung des Aufenthalts.",
+          "WLAN und ein Arbeitsbereich, um mobiles Arbeiten mit deinem Aufenthalt in Nerja zu verbinden.",
       },
       {
         title: "Für Familien",
@@ -284,7 +284,7 @@ const translations: Record<SupportedLocale, Content> = {
     longStayLink: "Anfrage senden",
   },
   it: {
-    eyebrow: "02 — ALL’INTERNO DELL’ALLOGGIO",
+    eyebrow: "03 — ALL’INTERNO DELL’ALLOGGIO",
     headingFirst: "Scopri",
     headingAccent: "Casa Rocío.",
     introduction:
@@ -314,9 +314,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Frigorifero, piano a induzione, forno, microonde, lavastoviglie, macchina da caffè a capsule e stoviglie.",
       },
       {
-        title: "Wi-Fi e climatizzazione",
+        title: "Appartamento completamente climatizzato",
         description:
-          "Wi-Fi, spazio di lavoro e aria condizionata con pompa di calore in soggiorno.",
+          "Aria condizionata con pompa di calore in entrambe le camere da letto e in soggiorno, per il massimo comfort in ogni stagione.",
       },
       {
         title: "Piscina stagionale",
@@ -329,9 +329,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Parcheggio gratuito indicato nelle informazioni dell’alloggio, soggetto a disponibilità e conferma.",
       },
       {
-        title: "Check-in autonomo",
+        title: "Ideale per lavorare da remoto",
         description:
-          "Accesso tramite serratura intelligente. Istruzioni fornite alla conferma del soggiorno.",
+          "Connessione Wi-Fi e spazio di lavoro per conciliare il lavoro da remoto con il soggiorno a Nerja.",
       },
       {
         title: "Per le famiglie",
@@ -345,7 +345,7 @@ const translations: Record<SupportedLocale, Content> = {
     longStayLink: "Invia una richiesta",
   },
   pt: {
-    eyebrow: "02 — O ALOJAMENTO POR DENTRO",
+    eyebrow: "03 — O ALOJAMENTO POR DENTRO",
     headingFirst: "Conheça",
     headingAccent: "Casa Rocío.",
     introduction:
@@ -378,9 +378,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Frigorífico, placa de indução, forno, micro-ondas, máquina de lavar loiça, máquina de café de cápsulas e utensílios.",
       },
       {
-        title: "Wi-Fi e climatização",
+        title: "Apartamento totalmente climatizado",
         description:
-          "Wi-Fi, espaço de trabalho e ar condicionado com bomba de calor na sala.",
+          "Ar condicionado com bomba de calor nos dois quartos e na sala, para garantir conforto ao longo do ano.",
       },
       {
         title: "Piscina sazonal",
@@ -393,9 +393,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Estacionamento gratuito indicado na informação do alojamento, sujeito a disponibilidade e confirmação.",
       },
       {
-        title: "Check-in autónomo",
+        title: "Ideal para teletrabalho",
         description:
-          "Acesso com fechadura inteligente. Instruções fornecidas após confirmação da estadia.",
+          "Ligação Wi-Fi e espaço de trabalho para conciliar o teletrabalho com a sua estadia em Nerja.",
       },
       {
         title: "Para famílias",
@@ -409,7 +409,7 @@ const translations: Record<SupportedLocale, Content> = {
     longStayLink: "Fazer uma consulta",
   },
   nl: {
-    eyebrow: "02 — BINNEN IN HET APPARTEMENT",
+    eyebrow: "03 — BINNEN IN HET APPARTEMENT",
     headingFirst: "Ontdek",
     headingAccent: "Casa Rocío.",
     introduction:
@@ -439,9 +439,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Koelkast, inductiekookplaat, oven, magnetron, vaatwasser, capsulekoffiezetapparaat en keukengerei.",
       },
       {
-        title: "Wifi en klimaatregeling",
+        title: "Volledig voorzien van airconditioning",
         description:
-          "Wifi, werkruimte en airconditioning met verwarmingsfunctie in de woonkamer.",
+          "Airconditioning met warmtepompverwarming in beide slaapkamers en de woonkamer, voor een aangename temperatuur het hele jaar door.",
       },
       {
         title: "Seizoenszwembad",
@@ -454,9 +454,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Gratis parkeermogelijkheid volgens de accommodatiegegevens, afhankelijk van beschikbaarheid en bevestiging.",
       },
       {
-        title: "Zelf inchecken",
+        title: "Ideaal voor werken op afstand",
         description:
-          "Toegang via een slim slot. Instructies na bevestiging van het verblijf.",
+          "Wifi en een werkruimte om werken op afstand te combineren met je verblijf in Nerja.",
       },
       {
         title: "Voor gezinnen",
@@ -469,7 +469,7 @@ const translations: Record<SupportedLocale, Content> = {
     longStayLink: "Stel een vraag",
   },
   pl: {
-    eyebrow: "02 — WNĘTRZE APARTAMENTU",
+    eyebrow: "03 — WNĘTRZE APARTAMENTU",
     headingFirst: "Poznaj",
     headingAccent: "Casa Rocío.",
     introduction:
@@ -502,9 +502,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Lodówka, płyta indukcyjna, piekarnik, kuchenka mikrofalowa, zmywarka, ekspres kapsułkowy i przybory kuchenne.",
       },
       {
-        title: "Wi-Fi i klimatyzacja",
+        title: "W pełni klimatyzowany apartament",
         description:
-          "Wi-Fi, miejsce do pracy oraz klimatyzacja z funkcją ogrzewania w salonie.",
+          "Klimatyzacja z funkcją ogrzewania za pomocą pompy ciepła w obu sypialniach i salonie zapewnia komfort przez cały rok.",
       },
       {
         title: "Basen sezonowy",
@@ -517,9 +517,9 @@ const translations: Record<SupportedLocale, Content> = {
           "Według informacji o obiekcie dostępne jest bezpłatne parkowanie; zależy od dostępności i wymaga potwierdzenia.",
       },
       {
-        title: "Samodzielne zameldowanie",
+        title: "Idealny do pracy zdalnej",
         description:
-          "Wejście za pomocą inteligentnego zamka. Instrukcje są przekazywane po potwierdzeniu pobytu.",
+          "Wi-Fi i miejsce do pracy pozwalają połączyć pracę zdalną z pobytem w Nerji.",
       },
       {
         title: "Dla rodzin",
@@ -580,8 +580,8 @@ function AmenityIcon({ index }: { index: number }) {
       )}
       {index === 1 && (
         <>
-          <path d="M3 9a15 15 0 0 1 18 0M6 12a10 10 0 0 1 12 0M9 15a5 5 0 0 1 6 0" />
-          <circle cx="12" cy="19" r="1" fill="currentColor" stroke="none" />
+          <rect x="3" y="4" width="18" height="8" rx="2" />
+          <path d="M6 9h12M7 15c0 2-1 3-2 4M12 15v5M17 15c0 2 1 3 2 4" />
         </>
       )}
       {index === 2 && (
@@ -598,9 +598,8 @@ function AmenityIcon({ index }: { index: number }) {
       )}
       {index === 4 && (
         <>
-          <rect x="5" y="3" width="14" height="18" rx="2" />
-          <circle cx="12" cy="13" r="2" />
-          <path d="M9 7h6M12 16v2" />
+          <rect x="4" y="4" width="16" height="12" rx="1.5" />
+          <path d="M4 16l-2 4h20l-2-4M9 20h6" />
         </>
       )}
       {index === 5 && (

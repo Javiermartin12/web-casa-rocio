@@ -21,18 +21,17 @@ export const legalConfig: {
   cookieAuditCompleted: boolean;
   finalLegalReviewCompleted: boolean;
 } = {
-  // Mantener en borrador hasta completar las verificaciones.
+  // Estado de aprobación de las páginas legales.
   status: "draft",
 
-  // Manuel ha indicado "Casa Rocío Nerja CB".
-  // Pendiente de confirmar si la comunidad de bienes
-  // está constituida y es la titular de la actividad.
-  ownerName: "",
+  // Razón social facilitada por el titular.
+  ownerName: "Casa Rocío Nerja CB",
 
-  // Pendiente de confirmar el NIF correcto del titular.
-  identificationNumber: "",
+  // Identificación fiscal facilitada por el titular.
+  // Pendiente de validación documental.
+  identificationNumber: "ES033384479W",
 
-  // Dirección de contacto facilitada por Manuel.
+  // Dirección de contacto del alojamiento.
   businessAddress: "C/ Sorolla, 5, 29780 Nerja (Málaga), España",
 
   // Correo público de contacto.
@@ -41,13 +40,13 @@ export const legalConfig: {
   // Correo para ejercer derechos de protección de datos.
   privacyEmail: "info@casarociodenerja.com",
 
-  // Datos registrales, si corresponden.
+  // Datos registrales adicionales, si corresponden.
   businessRegistration: "",
 
   // Registro turístico del alojamiento.
   touristRegistration: "VUT/MA/03996",
 
-  // Verificaciones pendientes.
+  // Verificaciones legales pendientes.
   processingVendorsReviewed: false,
   retentionReviewed: false,
   cookieAuditCompleted: false,
@@ -69,4 +68,24 @@ export const legalPagesReady = Boolean(
   legalConfig.retentionReviewed &&
   legalConfig.cookieAuditCompleted &&
   legalConfig.finalLegalReviewCompleted,
+);
+
+/**
+ * Aprobacion independiente de la politica de privacidad.
+ */
+export const privacyPolicyApproved: boolean = false;
+
+/**
+ * Habilitacion del formulario de consultas.
+ * No depende de la auditoria de cookies.
+ */
+export const privacyPolicyReady = Boolean(
+  privacyPolicyApproved &&
+  legalConfig.ownerName.trim() &&
+  legalConfig.identificationNumber.trim() &&
+  legalConfig.businessAddress.trim() &&
+  legalConfig.contactEmail.trim() &&
+  legalConfig.privacyEmail.trim() &&
+  legalConfig.processingVendorsReviewed &&
+  legalConfig.retentionReviewed
 );

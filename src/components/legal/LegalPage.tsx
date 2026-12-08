@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { legalConfig, legalPagesReady } from "@/config/legal";
+import { legalConfig, legalPagesReady, privacyPolicyReady } from "@/config/legal";
 import { legalTranslations, type LegalLocale, type LegalPageType } from "./legalTranslations";
 
 type Props = { locale: string; type: LegalPageType };
@@ -14,6 +14,8 @@ export default function LegalPage({ locale, type }: Props) {
   const language = getLocale(locale);
   const t = legalTranslations[language];
   const page = t.pages[type];
+  const pageReady =
+    type === "privacy" ? privacyPolicyReady : legalPagesReady;
   const fields: Record<string, string> = {
     OWNER: legalConfig.ownerName || t.toConfirm,
     TAX_ID: legalConfig.identificationNumber || t.toConfirm,
@@ -38,7 +40,7 @@ export default function LegalPage({ locale, type }: Props) {
           <span aria-hidden="true">←</span> {t.backHome}
         </Link>
 
-        {!legalPagesReady && (
+        {!pageReady && (
           <div role="status" className="mt-8 border-l-3 border-[#B77B61] bg-[#EEE6DA] px-5 py-4 text-sm leading-6 text-[#634F43]">
             <strong className="font-semibold">{t.draftTitle}</strong> {t.draftDescription}
           </div>
@@ -84,7 +86,11 @@ export default function LegalPage({ locale, type }: Props) {
         <div className="border-t border-[#D8CFC3] pt-7">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#AD7659]">{t.related}</p>
           <nav aria-label={t.related} className="mt-4 flex flex-wrap gap-x-7 gap-y-4">
-            {navigation.filter((item) => item.key !== type).map((item) => (
+            {navigation.filter((item) =>
+        item.key !== type &&
+        (process.env.NODE_ENV !== "production" ||
+          (item.key === "privacy" ? privacyPolicyReady : legalPagesReady))
+      ).map((item) => (
               <Link key={item.slug} href={`${base}/${item.slug}`} className="border-b border-[#B77B61] pb-1 text-sm font-medium text-[#29443B] hover:text-[#B77B61]">{item.label}</Link>
             ))}
           </nav>

@@ -115,7 +115,7 @@ const copy = {
     intro:
       "Cuéntanos cuándo te gustaría venir. Te responderemos antes de confirmar cualquier reserva.",
     kindLabel: "¿En qué podemos ayudarte?",
-    stay: "Consultar disponibilidad",
+    stay: "Solicitar reserva",
     general: "Hacer otra consulta",
     provisional:
       "Las fechas son orientativas. Una solicitud no supone una reserva confirmada.",
@@ -189,7 +189,7 @@ const copy = {
     intro:
       "Tell us when you'd like to visit. We'll reply before any booking is confirmed.",
     kindLabel: "How can we help?",
-    stay: "Check availability",
+    stay: "Request a booking",
     general: "Ask another question",
     provisional: "Dates are indicative. An enquiry is not a confirmed booking.",
     chosenDates: "SELECTED DATES",
@@ -259,7 +259,7 @@ const copy = {
     intro:
       "Indiquez-nous quand vous souhaitez venir. Nous vous répondrons avant toute confirmation de réservation.",
     kindLabel: "Comment pouvons-nous vous aider ?",
-    stay: "Demander des disponibilités",
+    stay: "Demander une réservation",
     general: "Poser une autre question",
     provisional:
       "Les dates sont indicatives. Une demande ne constitue pas une réservation confirmée.",
@@ -331,7 +331,7 @@ const copy = {
     intro:
       "Teile uns mit, wann du kommen möchtest. Wir melden uns, bevor eine Buchung bestätigt wird.",
     kindLabel: "Wie können wir helfen?",
-    stay: "Verfügbarkeit anfragen",
+    stay: "Buchung anfragen",
     general: "Allgemeine Frage stellen",
     provisional:
       "Termine sind unverbindlich. Eine Anfrage ist noch keine bestätigte Buchung.",
@@ -402,7 +402,7 @@ const copy = {
     intro:
       "Dicci quando vorresti arrivare. Ti risponderemo prima di confermare qualsiasi prenotazione.",
     kindLabel: "Come possiamo aiutarti?",
-    stay: "Chiedere disponibilità",
+    stay: "Richiedere una prenotazione",
     general: "Fare un'altra domanda",
     provisional:
       "Le date sono indicative. Una richiesta non è una prenotazione confermata.",
@@ -472,7 +472,7 @@ const copy = {
     intro:
       "Diga-nos quando gostaria de vir. Responderemos antes de confirmar qualquer reserva.",
     kindLabel: "Em que podemos ajudar?",
-    stay: "Consultar disponibilidade",
+    stay: "Solicitar reserva",
     general: "Fazer outra pergunta",
     provisional:
       "As datas são indicativas. Um pedido não constitui uma reserva confirmada.",
@@ -542,7 +542,7 @@ const copy = {
     intro:
       "Vertel ons wanneer je wilt komen. We reageren voordat een boeking wordt bevestigd.",
     kindLabel: "Waarmee kunnen we helpen?",
-    stay: "Beschikbaarheid aanvragen",
+    stay: "Een boeking aanvragen",
     general: "Een andere vraag stellen",
     provisional:
       "Datums zijn indicatief. Een aanvraag is geen bevestigde boeking.",
@@ -613,7 +613,7 @@ const copy = {
     intro:
       "Napisz nam, kiedy chcesz przyjechać. Odpowiemy, zanim jakakolwiek rezerwacja zostanie potwierdzona.",
     kindLabel: "W czym możemy pomóc?",
-    stay: "Zapytaj o dostępność",
+    stay: "Złóż zapytanie o rezerwację",
     general: "Zadaj inne pytanie",
     provisional:
       "Terminy są orientacyjne. Wysłanie zapytania nie oznacza potwierdzenia rezerwacji.",

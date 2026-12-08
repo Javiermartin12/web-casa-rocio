@@ -15,7 +15,7 @@
  */
 
 import { getBlockedDates } from "@/lib/availability";
-import { legalPagesReady } from "@/config/legal";
+import { privacyPolicyReady } from "@/config/legal";
 
 type EnquiryKind = "stay" | "general";
 type Locale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
@@ -260,7 +260,7 @@ export async function POST(request: Request): Promise<Response> {
   // Protección en servidor: no basta con ocultar el botón del navegador.
   // Las pruebas locales pueden hacerse con datos propios o ficticios,
   // pero en producción no se reciben consultas sin política aprobada.
-  if (process.env.NODE_ENV === "production" && !legalPagesReady) {
+  if (process.env.NODE_ENV === "production" && !privacyPolicyReady) {
     return json(
       "SEND_NOT_CONFIGURED",
       "El envío está pendiente de publicar la política de privacidad.",

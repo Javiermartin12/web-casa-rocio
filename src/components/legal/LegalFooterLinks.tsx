@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLocale } from "next-intl";
-import { legalPagesReady } from "@/config/legal";
+import { legalPagesReady, privacyPolicyReady } from "@/config/legal";
 
 type LegalLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 type LegalLabels = {
@@ -73,7 +73,7 @@ export default function LegalFooterLinks() {
     language in labels ? (language as LegalLocale) : "es";
   const t = labels[locale];
 
-  if (process.env.NODE_ENV === "production" && !legalPagesReady) {
+  if (process.env.NODE_ENV === "production" && !legalPagesReady && !privacyPolicyReady) {
     return null;
   }
 
@@ -84,13 +84,19 @@ export default function LegalFooterLinks() {
       aria-label={t.navigation}
       className="flex flex-wrap items-center gap-x-6 gap-y-2"
     >
-      {legalPaths.map((path, index) => (
+      {legalPaths.map((path, index) => ({
+        path,
+        label: linkLabels[index]
+      })).filter(({ path }) =>
+        process.env.NODE_ENV !== "production" ||
+        (path === "privacidad" ? privacyPolicyReady : legalPagesReady)
+      ).map(({ path, label }) => (
         <Link
           key={path}
           href={`/${currentLocale}/${path}`}
           className="border-b border-transparent py-1 text-xs text-[#7C7F72] transition-colors hover:border-[#B77B61] hover:text-[#29443B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B77B61]"
         >
-          {linkLabels[index]}
+          {label}
         </Link>
       ))}
     </nav>
