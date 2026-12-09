@@ -26,6 +26,7 @@ type FooterCopy = {
 type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 
 const TOURIST_LICENSE = "VUT/MA/03996";
+const NOVASCODE_URL = "https://novascode.es/";
 
 const copies: Record<SupportedLocale, FooterCopy> = {
   es: {
@@ -137,6 +138,8 @@ export default function Footer({
   const dictionaryKey = locale.split("-")[0] as SupportedLocale;
   const t = copies[dictionaryKey] ?? copies.es;
   const base = `/${locale}`;
+  const credit = creditText ?? t.credit;
+  const creditParts = credit.split(/(NOVASCODE)/gi);
 
   const links = [
     { label: t.home, href: homeHref ?? base },
@@ -211,7 +214,21 @@ export default function Footer({
             {t.licenseLabel} · {TOURIST_LICENSE}
           </p>
           <p className="text-[10px] font-medium uppercase tracking-[0.17em] text-[#A29482] sm:text-[11px] lg:text-right">
-            {creditText ?? t.credit}
+            {creditParts.map((part, index) =>
+              part.toUpperCase() === "NOVASCODE" ? (
+                <a
+                  key={index}
+                  href={NOVASCODE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#176A79] underline decoration-[#B6D7D3] underline-offset-4 transition-colors duration-200 hover:text-[#125969] hover:decoration-[#125969] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176A79]"
+                >
+                  {part}
+                </a>
+              ) : (
+                part
+              ),
+            )}
           </p>
         </div>
       </div>
