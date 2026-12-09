@@ -1,4 +1,7 @@
-// Contenido de trabajo, sujeto a validación jurídica y de proveedores antes de publicación.
+// Versión de revisión: aviso legal, privacidad y cookies en ocho idiomas.
+// Pendiente antes de aprobar privacidad: confirmar titular/NIF, ponderación del
+// interés legítimo, conservación efectiva y contratos/transferencias por proveedor.
+// La política de cookies conserva el borrador hasta completar su auditoría.
 export type LegalLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 export type LegalPageType = "notice" | "privacy" | "cookies";
 type LegalSection = { heading: string; paragraphs: string[] };
@@ -94,26 +97,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
               "Al utilizar los formularios podemos recibir nombre y apellidos, correo electrónico, teléfono opcional, fechas de estancia, número de huéspedes y el mensaje que envíes.",
               "También se procesan datos técnicos mínimos para la seguridad del formulario y la prevención de envíos automatizados. No solicitamos datos bancarios a través del formulario.",
               "El nombre y el correo electrónico son necesarios para tramitar la consulta; el teléfono es opcional. Para consultas de estancia se requieren también las fechas y el número de huéspedes. Sin los datos obligatorios no puede tramitarse la solicitud.",
+              "En una consulta general también es necesario incluir un mensaje. En una consulta de estancia, el mensaje adicional es opcional.",
             ],
           },
           {
             heading: "Finalidad y base jurídica",
             paragraphs: [
               "Los datos se utilizan para atender consultas y, si se solicita una estancia, valorar la disponibilidad y facilitar las gestiones previas a una eventual reserva.",
-              "Las consultas de estancia se tratarían para aplicar medidas precontractuales solicitadas por la persona interesada (artículo 6.1.b del RGPD). Para las demás consultas y la seguridad del formulario se propone el interés legítimo en responder y evitar abusos (artículo 6.1.f), pendiente de documentar su ponderación. No se utilizarán estos datos para publicidad ni comunicaciones comerciales.",
+              "Las consultas relacionadas con una posible estancia se tramitan para aplicar medidas precontractuales solicitadas por la persona interesada (artículo 6.1.b del RGPD). Para las demás consultas y la seguridad del formulario, la base prevista es el interés legítimo en responder y prevenir abusos (artículo 6.1.f). No se utilizan estos datos para publicidad ni comunicaciones comerciales.",
             ],
           },
           {
             heading: "Proveedores y destinatarios",
             paragraphs: [
-              "La web utiliza Vercel para el alojamiento, Resend para el envío de consultas, Cloudflare Turnstile para la protección antispam, Hostalia para el buzón corporativo y Gmail (Google) para recibir los mensajes reenviados y gestionar la correspondencia. El acceso a los datos, las condiciones contractuales y las garantías de estos servicios deben validarse antes de publicar la política.",
-              "No se prevé comunicar los datos a plataformas de alojamiento por el mero envío del formulario, salvo necesidad justificada y previamente informada. Es preciso revisar si existe alguna transferencia internacional y sus garantías.",
+              "Utilizamos Vercel para alojar la web, Resend para enviar las consultas, Cloudflare Turnstile para prevenir el spam, Hostalia para el buzón corporativo y Gmail (Google) para recibir los mensajes reenviados y gestionar la correspondencia. Google Maps facilita la localización del apartamento y puede recibir datos técnicos al cargar el mapa. También podrán acceder a los datos las autoridades cuando exista una obligación legal. El envío del formulario no comunica por sí mismo los datos del interesado a Booking o Airbnb.",
+              "Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo. Resend contempla cláusulas contractuales tipo en su acuerdo de tratamiento (https://resend.com/legal/dpa). Las transferencias concretas, las garantías aplicables a cada servicio y la forma de obtener copia de ellas deben confirmarse antes de aprobar esta política.",
             ],
           },
           {
             heading: "Conservación",
             paragraphs: [
-              "Se propone conservar las consultas hasta resolverlas y cerrar las gestiones relacionadas. Si se formaliza una reserva, los datos necesarios se conservarán durante la relación contractual y los plazos legales aplicables. Cuando sea necesario atender responsabilidades, se conservarán únicamente los datos necesarios durante el plazo correspondiente. Este criterio y su aplicación en los buzones y proveedores requieren aprobación del titular.",
+              "Las consultas se conservarán hasta que se resuelvan y concluyan las gestiones relacionadas. Si se formaliza una reserva, los datos necesarios se conservarán durante la relación contractual y los plazos legales aplicables. Cuando sea necesario atender responsabilidades o reclamaciones, se conservarán únicamente los datos necesarios durante el plazo correspondiente. Este criterio se aplicará también a los mensajes recibidos por correo y WhatsApp.",
             ],
           },
           {
@@ -121,6 +125,18 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Puedes solicitar el acceso, rectificación, supresión, portabilidad o limitación del tratamiento de tus datos, así como oponerte cuando proceda, escribiendo a {PRIVACY_EMAIL}.",
               "Si consideras que tus derechos no han sido atendidos, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).",
+            ],
+          },
+          {
+            heading: "Contacto por WhatsApp",
+            paragraphs: [
+              "Si eliges contactar por WhatsApp, se abre un servicio externo y no se envían automáticamente los datos del formulario. Si envías un mensaje, podremos recibir tu número de teléfono, nombre de perfil y contenido de la conversación para atender tu consulta. WhatsApp trata información conforme a su propia política de privacidad (https://www.whatsapp.com/legal/privacy-policy-eea). Puedes utilizar el correo electrónico como alternativa.",
+            ],
+          },
+          {
+            heading: "Decisiones automatizadas",
+            paragraphs: [
+              "No se confirman reservas mediante decisiones automatizadas ni se elaboran perfiles comerciales a partir de las consultas. La verificación antispam puede impedir un envío; si no puedes completarla, puedes escribir a {EMAIL}.",
             ],
           },
           {
@@ -253,26 +269,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
               "Our forms may collect your name, email address, optional phone number, proposed stay dates, number of guests and the message you send.",
               "Limited technical data may also be processed to protect the form against automated submissions. We do not request payment card details through the enquiry form.",
               "Name and email address are required to process an enquiry; the telephone number is optional. Stay enquiries also require dates and the number of guests. Without the required information, the request cannot be processed.",
+              "A message is also required for general enquiries. Additional messages are optional for stay enquiries.",
             ],
           },
           {
             heading: "Purposes and legal grounds",
             paragraphs: [
               "We use this information to answer enquiries and, where a stay is requested, to check availability and take steps before a potential booking.",
-              "Stay enquiries would be processed to take pre-contractual steps at your request (Article 6(1)(b) GDPR). For other enquiries and form security, the proposed basis is the legitimate interest in responding and preventing abuse (Article 6(1)(f)), subject to a documented balancing assessment. These data will not be used for advertising or marketing communications.",
+              "Enquiries relating to a potential stay are processed to take pre-contractual steps at your request (Article 6(1)(b) GDPR). For other enquiries and form security, the intended legal basis is our legitimate interest in responding and preventing abuse (Article 6(1)(f)). These data are not used for advertising or marketing.",
             ],
           },
           {
             heading: "Service providers and disclosures",
             paragraphs: [
-              "The website uses Vercel for hosting, Resend for sending enquiries, Cloudflare Turnstile for anti-spam protection, Hostalia for the corporate mailbox and Gmail (Google) for receiving forwarded messages and handling correspondence. Data access, contractual terms and safeguards must be verified before publication.",
-              "Submitting the form does not, by itself, mean your data are shared with booking platforms. Any relevant international transfers and safeguards must be assessed.",
+              "We use Vercel to host the website, Resend to send enquiries, Cloudflare Turnstile to prevent spam, Hostalia for the corporate mailbox and Gmail (Google) to receive forwarded messages and handle correspondence. Google Maps helps locate the apartment and may receive technical data when the map loads. Authorities may also receive data where legally required. Submitting the form does not in itself disclose your personal data to Booking or Airbnb.",
+              "Some providers may process data outside the European Economic Area. Resend includes standard contractual clauses in its data processing addendum (https://resend.com/legal/dpa). The specific transfers, safeguards applicable to each service and means of obtaining a copy must be confirmed before this policy is approved.",
             ],
           },
           {
             heading: "Retention",
             paragraphs: [
-              "The proposed criterion is to retain enquiries until they and related matters are resolved. If a booking is made, necessary data will be retained throughout the contractual relationship and applicable statutory periods. Where necessary to address liabilities, only relevant data will be retained for the applicable period. The operator must approve this criterion and its implementation across mailboxes and providers.",
+              "Enquiries will be retained until they and related matters are resolved. If a booking is made, necessary data will be retained for the contractual relationship and applicable statutory periods. Where needed to address liabilities or claims, only relevant data will be retained for the applicable period. This criterion also applies to email and WhatsApp messages.",
             ],
           },
           {
@@ -280,6 +297,18 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "You may request access, correction, deletion, portability, restriction or, where applicable, object to processing by writing to {PRIVACY_EMAIL}.",
               "You may lodge a complaint with the Spanish Data Protection Authority (www.aepd.es).",
+            ],
+          },
+          {
+            heading: "Contact via WhatsApp",
+            paragraphs: [
+              "If you choose to contact us via WhatsApp, an external service opens and form data are not sent automatically. If you send a message, we may receive your phone number, profile name and conversation content to respond to you. WhatsApp processes information under its own privacy policy (https://www.whatsapp.com/legal/privacy-policy-eea). Email is an alternative contact channel.",
+            ],
+          },
+          {
+            heading: "Automated decisions",
+            paragraphs: [
+              "Bookings are not confirmed by automated decisions and enquiries are not used for commercial profiling. The anti-spam check may prevent submission; if you cannot complete it, email {EMAIL}.",
             ],
           },
           {
@@ -412,26 +441,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
               "Les formulaires peuvent recueillir vos nom et prénom, votre adresse électronique, votre téléphone facultatif, les dates souhaitées, le nombre de voyageurs et votre message.",
               "Des données techniques limitées peuvent servir à sécuriser le formulaire. Aucune donnée bancaire n’est demandée dans ce formulaire.",
               "Le nom et l’adresse électronique sont nécessaires au traitement de la demande ; le téléphone est facultatif. Pour un séjour, les dates et le nombre de voyageurs sont également requis. Sans les informations obligatoires, la demande ne peut pas être traitée.",
+              "Un message est également obligatoire pour les demandes générales. Pour les demandes de séjour, le message complémentaire est facultatif.",
             ],
           },
           {
             heading: "Finalités et bases légales",
             paragraphs: [
               "Ces données permettent de répondre aux demandes et, pour un séjour, de vérifier la disponibilité et de préparer une éventuelle réservation.",
-              "Les demandes de séjour seraient traitées au titre des mesures précontractuelles sollicitées par la personne concernée (article 6, paragraphe 1, point b du RGPD). Pour les autres demandes et la sécurité du formulaire, la base proposée est l’intérêt légitime de répondre et de prévenir les abus (point f), sous réserve d’une mise en balance documentée. Ces données ne serviront pas à envoyer de publicité ni de communications commerciales.",
+              "Les demandes relatives à un séjour éventuel sont traitées pour prendre des mesures précontractuelles à votre demande (article 6, paragraphe 1, point b du RGPD). Pour les autres demandes et la sécurité du formulaire, la base envisagée est notre intérêt légitime à répondre et à prévenir les abus (point f). Ces données ne sont pas utilisées à des fins publicitaires ou commerciales.",
             ],
           },
           {
             heading: "Prestataires et destinataires",
             paragraphs: [
-              "Le site utilise Vercel pour l’hébergement, Resend pour l’envoi des demandes, Cloudflare Turnstile pour la protection antispam, Hostalia pour la messagerie professionnelle et Gmail (Google) pour recevoir les messages transférés et gérer la correspondance. Les accès aux données, les conditions contractuelles et les garanties doivent être vérifiés avant publication.",
-              "Le simple envoi du formulaire n’entraîne pas de transmission aux plateformes de réservation. Les éventuels transferts internationaux doivent être évalués.",
+              "Nous utilisons Vercel pour l’hébergement, Resend pour l’envoi des demandes, Cloudflare Turnstile pour la protection antispam, Hostalia pour la messagerie professionnelle et Gmail (Google) pour les messages transférés et la correspondance. Google Maps facilite la localisation du logement et peut recevoir des données techniques lors du chargement de la carte. Les autorités peuvent recevoir des données en cas d’obligation légale. L’envoi du formulaire ne transmet pas en lui-même vos données à Booking ou Airbnb.",
+              "Certains prestataires peuvent traiter des données hors de l’Espace économique européen. L’accord de traitement de Resend prévoit des clauses contractuelles types (https://resend.com/legal/dpa). Les transferts précis, les garanties applicables à chaque service et les modalités d’obtention d’une copie doivent être confirmés avant l’approbation de cette politique.",
             ],
           },
           {
             heading: "Durée de conservation",
             paragraphs: [
-              "Il est proposé de conserver les demandes jusqu’à leur résolution et à la clôture des démarches associées. En cas de réservation, les données nécessaires seront conservées pendant la relation contractuelle et les délais légaux applicables. Si nécessaire pour répondre à des responsabilités, seules les données utiles seront conservées pendant le délai correspondant. Ce critère et son application aux messageries et prestataires doivent être approuvés par le responsable.",
+              "Les demandes seront conservées jusqu’à leur résolution et à la clôture des démarches associées. En cas de réservation, les données nécessaires seront conservées pendant la relation contractuelle et les délais légaux applicables. Pour répondre à des responsabilités ou réclamations, seules les données nécessaires seront conservées pendant le délai correspondant. Ce critère s’applique aussi aux messages électroniques et WhatsApp.",
             ],
           },
           {
@@ -439,6 +469,18 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Vous pouvez demander l’accès, la rectification, l’effacement, la portabilité ou la limitation de vos données, ainsi que vous opposer au traitement lorsque cela s’applique, à {PRIVACY_EMAIL}.",
               "Vous pouvez déposer une réclamation auprès de l’autorité espagnole de protection des données (www.aepd.es).",
+            ],
+          },
+          {
+            heading: "Contact par WhatsApp",
+            paragraphs: [
+              "Si vous choisissez WhatsApp, un service externe s’ouvre sans transmission automatique des données du formulaire. Si vous envoyez un message, nous pouvons recevoir votre numéro de téléphone, votre nom de profil et le contenu de la conversation pour vous répondre. WhatsApp traite les informations selon sa propre politique (https://www.whatsapp.com/legal/privacy-policy-eea). Vous pouvez aussi nous contacter par courriel.",
+            ],
+          },
+          {
+            heading: "Décisions automatisées",
+            paragraphs: [
+              "Les réservations ne sont pas confirmées par des décisions automatisées et les demandes ne servent pas au profilage commercial. Le contrôle antispam peut empêcher l’envoi ; en cas de difficulté, écrivez à {EMAIL}.",
             ],
           },
           {
@@ -571,26 +613,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
               "Die Formulare können Name, E-Mail-Adresse, freiwillige Telefonnummer, gewünschte Reisedaten, Gästezahl und Nachricht erfassen.",
               "Zur Abwehr automatisierter Anfragen können zudem begrenzte technische Daten verarbeitet werden. Zahlungsdaten werden im Anfrageformular nicht abgefragt.",
               "Name und E-Mail-Adresse sind für die Bearbeitung erforderlich; die Telefonnummer ist freiwillig. Für Aufenthaltsanfragen sind auch Reisedaten und Gästezahl erforderlich. Ohne Pflichtangaben kann die Anfrage nicht bearbeitet werden.",
+              "Bei allgemeinen Anfragen ist auch eine Nachricht erforderlich. Bei Aufenthaltsanfragen ist eine zusätzliche Nachricht freiwillig.",
             ],
           },
           {
             heading: "Zwecke und Rechtsgrundlagen",
             paragraphs: [
               "Die Daten dienen zur Beantwortung von Anfragen sowie zur Prüfung der Verfügbarkeit und Vorbereitung eines möglichen Aufenthalts.",
-              "Aufenthaltsanfragen würden zur Durchführung vorvertraglicher Maßnahmen auf Anfrage der betroffenen Person verarbeitet (Art. 6 Abs. 1 lit. b DSGVO). Für andere Anfragen und die Formularsicherheit wird das berechtigte Interesse an der Beantwortung und Missbrauchsvermeidung als Grundlage vorgeschlagen (lit. f), vorbehaltlich einer dokumentierten Interessenabwägung. Diese Daten werden nicht für Werbung oder kommerzielle Mitteilungen verwendet.",
+              "Anfragen zu einem möglichen Aufenthalt werden zur Durchführung vorvertraglicher Maßnahmen auf deinen Wunsch verarbeitet (Art. 6 Abs. 1 lit. b DSGVO). Für andere Anfragen und die Formularsicherheit ist als Rechtsgrundlage unser berechtigtes Interesse an der Beantwortung und Missbrauchsvermeidung vorgesehen (lit. f). Die Daten werden nicht für Werbung oder Marketing genutzt.",
             ],
           },
           {
             heading: "Dienstleister und Empfänger",
             paragraphs: [
-              "Die Website nutzt Vercel für das Hosting, Resend für den Versand von Anfragen, Cloudflare Turnstile als Spamschutz, Hostalia für das geschäftliche Postfach und Gmail (Google) für weitergeleitete Nachrichten und Korrespondenz. Datenzugriffe, Vertragsbedingungen und Schutzmaßnahmen sind vor Veröffentlichung zu prüfen.",
-              "Durch das Absenden wird nicht automatisch eine Buchungsplattform informiert. Mögliche internationale Datenübermittlungen und Schutzmaßnahmen müssen geprüft werden.",
+              "Wir nutzen Vercel für das Hosting, Resend für den Versand von Anfragen, Cloudflare Turnstile zur Spamabwehr, Hostalia für das geschäftliche Postfach und Gmail (Google) für weitergeleitete Nachrichten und Korrespondenz. Google Maps dient der Standortanzeige und kann beim Laden der Karte technische Daten erhalten. Behörden können Daten erhalten, soweit eine gesetzliche Pflicht besteht. Beim Absenden des Formulars werden deine personenbezogenen Daten nicht automatisch an Booking oder Airbnb übermittelt.",
+              "Einige Anbieter können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten. Resend sieht Standardvertragsklauseln in seiner Auftragsverarbeitungsvereinbarung vor (https://resend.com/legal/dpa). Die konkreten Übermittlungen, die jeweiligen Garantien und die Möglichkeit, eine Kopie zu erhalten, müssen vor der Genehmigung dieser Erklärung bestätigt werden.",
             ],
           },
           {
             heading: "Speicherdauer",
             paragraphs: [
-              "Vorgeschlagen wird, Anfragen bis zur Erledigung und zum Abschluss der damit verbundenen Vorgänge aufzubewahren. Bei einer Buchung werden erforderliche Daten während des Vertragsverhältnisses und der gesetzlichen Fristen gespeichert. Zur Klärung von Haftungsfragen werden nur notwendige Daten für den jeweiligen Zeitraum aufbewahrt. Der Betreiber muss dieses Kriterium und dessen Umsetzung bei Postfächern und Anbietern genehmigen.",
+              "Anfragen werden bis zu ihrer Erledigung und dem Abschluss der damit verbundenen Vorgänge aufbewahrt. Bei einer Buchung werden erforderliche Daten während des Vertragsverhältnisses und der gesetzlichen Fristen gespeichert. Für Haftungsfragen oder Ansprüche werden nur erforderliche Daten für den jeweiligen Zeitraum aufbewahrt. Dies gilt auch für E-Mail- und WhatsApp-Nachrichten.",
             ],
           },
           {
@@ -598,6 +641,18 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Du kannst unter {PRIVACY_EMAIL} Auskunft, Berichtigung, Löschung, Datenübertragbarkeit oder Einschränkung verlangen sowie gegebenenfalls Widerspruch einlegen.",
               "Beschwerden können bei der spanischen Datenschutzbehörde (www.aepd.es) eingereicht werden.",
+            ],
+          },
+          {
+            heading: "Kontakt über WhatsApp",
+            paragraphs: [
+              "Wenn du WhatsApp wählst, öffnet sich ein externer Dienst; Formulardaten werden nicht automatisch gesendet. Wenn du eine Nachricht sendest, können wir deine Telefonnummer, deinen Profilnamen und den Gesprächsinhalt zur Beantwortung erhalten. WhatsApp verarbeitet Informationen nach seiner eigenen Datenschutzerklärung (https://www.whatsapp.com/legal/privacy-policy-eea). Alternativ kannst du uns per E-Mail kontaktieren.",
+            ],
+          },
+          {
+            heading: "Automatisierte Entscheidungen",
+            paragraphs: [
+              "Buchungen werden nicht durch automatisierte Entscheidungen bestätigt; Anfragen dienen nicht dem kommerziellen Profiling. Die Spamprüfung kann den Versand verhindern. Falls sie nicht abgeschlossen werden kann, schreibe an {EMAIL}.",
             ],
           },
           {
@@ -730,26 +785,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
               "I moduli possono raccogliere nome e cognome, e-mail, telefono facoltativo, date del soggiorno, numero di ospiti e messaggio.",
               "Possono essere trattati dati tecnici minimi per proteggere il modulo dagli invii automatici. Non chiediamo dati di pagamento nel modulo.",
               "Nome ed e-mail sono necessari per trattare la richiesta; il telefono è facoltativo. Per le richieste di soggiorno sono necessari anche le date e il numero di ospiti. Senza i dati obbligatori la richiesta non può essere trattata.",
+              "Per le richieste generali è necessario anche un messaggio. Per le richieste di soggiorno il messaggio aggiuntivo è facoltativo.",
             ],
           },
           {
             heading: "Finalità e basi giuridiche",
             paragraphs: [
               "I dati servono a rispondere alle richieste e, per i soggiorni, a verificare la disponibilità e svolgere attività preliminari a un’eventuale prenotazione.",
-              "Le richieste di soggiorno sarebbero trattate per adottare misure precontrattuali richieste dall’interessato (art. 6, par. 1, lett. b RGPD). Per le altre richieste e la sicurezza del modulo si propone il legittimo interesse a rispondere e prevenire abusi (lett. f), previa valutazione comparativa documentata. I dati non saranno utilizzati per pubblicità o comunicazioni commerciali.",
+              "Le richieste relative a un possibile soggiorno sono trattate per adottare misure precontrattuali su richiesta dell’interessato (art. 6, par. 1, lett. b RGPD). Per le altre richieste e la sicurezza del modulo, la base prevista è il legittimo interesse a rispondere e prevenire abusi (lett. f). I dati non sono utilizzati per pubblicità o marketing.",
             ],
           },
           {
             heading: "Fornitori e destinatari",
             paragraphs: [
-              "Il sito utilizza Vercel per l’hosting, Resend per l’invio delle richieste, Cloudflare Turnstile per la protezione antispam, Hostalia per la casella aziendale e Gmail (Google) per ricevere i messaggi inoltrati e gestire la corrispondenza. Accessi, condizioni contrattuali e garanzie devono essere verificati prima della pubblicazione.",
-              "L’invio del modulo non comporta di per sé la comunicazione alle piattaforme di prenotazione. Vanno esaminati eventuali trasferimenti internazionali.",
+              "Utilizziamo Vercel per l’hosting, Resend per inviare le richieste, Cloudflare Turnstile per la protezione antispam, Hostalia per la casella aziendale e Gmail (Google) per i messaggi inoltrati e la corrispondenza. Google Maps facilita la localizzazione dell’alloggio e può ricevere dati tecnici al caricamento della mappa. Le autorità possono ricevere dati in caso di obbligo di legge. L’invio del modulo non trasmette di per sé i dati personali a Booking o Airbnb.",
+              "Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo. L’accordo di trattamento di Resend prevede clausole contrattuali tipo (https://resend.com/legal/dpa). I trasferimenti specifici, le garanzie di ciascun servizio e le modalità per ottenerne una copia devono essere confermati prima dell’approvazione dell’informativa.",
             ],
           },
           {
             heading: "Conservazione",
             paragraphs: [
-              "Si propone di conservare le richieste fino alla loro risoluzione e alla conclusione delle attività connesse. In caso di prenotazione, i dati necessari saranno conservati per la durata del rapporto contrattuale e dei termini di legge applicabili. Per eventuali responsabilità saranno conservati soltanto i dati necessari per il periodo pertinente. Il titolare deve approvare tale criterio e la sua applicazione presso caselle e fornitori.",
+              "Le richieste saranno conservate fino alla loro risoluzione e alla conclusione delle attività connesse. In caso di prenotazione, i dati necessari saranno conservati per la durata del rapporto contrattuale e dei termini di legge applicabili. Per responsabilità o reclami saranno conservati solo i dati necessari per il periodo pertinente. Il criterio si applica anche ai messaggi via e-mail e WhatsApp.",
             ],
           },
           {
@@ -757,6 +813,18 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Puoi chiedere accesso, rettifica, cancellazione, portabilità, limitazione e, ove previsto, opposizione scrivendo a {PRIVACY_EMAIL}.",
               "Puoi proporre reclamo all’autorità spagnola per la protezione dei dati (www.aepd.es).",
+            ],
+          },
+          {
+            heading: "Contatto tramite WhatsApp",
+            paragraphs: [
+              "Se scegli WhatsApp, si apre un servizio esterno e i dati del modulo non vengono inviati automaticamente. Se invii un messaggio, possiamo ricevere il tuo numero, il nome del profilo e il contenuto della conversazione per risponderti. WhatsApp tratta le informazioni secondo la propria informativa (https://www.whatsapp.com/legal/privacy-policy-eea). Puoi contattarci anche via e-mail.",
+            ],
+          },
+          {
+            heading: "Decisioni automatizzate",
+            paragraphs: [
+              "Le prenotazioni non sono confermate da decisioni automatizzate e le richieste non sono usate per profilazione commerciale. Il controllo antispam può impedire l’invio; se non riesci a completarlo, scrivi a {EMAIL}.",
             ],
           },
           {
@@ -889,26 +957,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
               "Os formulários podem recolher nome, e-mail, telefone opcional, datas pretendidas, número de hóspedes e mensagem.",
               "Podem também ser tratados dados técnicos limitados para proteger o formulário contra envios automáticos. Não solicitamos dados bancários neste formulário.",
               "O nome e o e-mail são necessários para tratar a consulta; o telefone é opcional. Os pedidos de estadia exigem também as datas e o número de hóspedes. Sem os dados obrigatórios, o pedido não pode ser tratado.",
+              "Nas consultas gerais também é obrigatória uma mensagem. Nos pedidos de estadia, a mensagem adicional é facultativa.",
             ],
           },
           {
             heading: "Finalidades e fundamentos jurídicos",
             paragraphs: [
               "Os dados permitem responder a consultas e, para estadias, verificar a disponibilidade e preparar uma eventual reserva.",
-              "Os pedidos de estadia seriam tratados para diligências pré-contratuais solicitadas pelo titular dos dados (artigo 6.º, n.º 1, alínea b), do RGPD). Para outras consultas e a segurança do formulário propõe-se o interesse legítimo em responder e prevenir abusos (alínea f)), sujeito a uma ponderação documentada. Os dados não serão utilizados para publicidade ou comunicações comerciais.",
+              "Os pedidos relativos a uma possível estadia são tratados para realizar diligências pré-contratuais solicitadas pelo titular dos dados (artigo 6.º, n.º 1, alínea b), do RGPD). Para outras consultas e a segurança do formulário, a base prevista é o interesse legítimo em responder e prevenir abusos (alínea f)). Os dados não são utilizados para publicidade ou marketing.",
             ],
           },
           {
             heading: "Prestadores e destinatários",
             paragraphs: [
-              "O site utiliza Vercel para alojamento, Resend para envio de consultas, Cloudflare Turnstile para proteção antispam, Hostalia para a caixa de correio empresarial e Gmail (Google) para receber mensagens reencaminhadas e gerir a correspondência. Os acessos, as condições contratuais e as garantias devem ser verificados antes da publicação.",
-              "O envio do formulário não implica, por si só, comunicar dados a plataformas de reservas. Eventuais transferências internacionais devem ser avaliadas.",
+              "Utilizamos Vercel para alojamento, Resend para envio de consultas, Cloudflare Turnstile para proteção antispam, Hostalia para a caixa de correio empresarial e Gmail (Google) para mensagens reencaminhadas e correspondência. Google Maps facilita a localização do alojamento e pode receber dados técnicos quando o mapa é carregado. As autoridades podem receber dados quando exista obrigação legal. O envio do formulário não comunica, por si só, dados pessoais à Booking ou à Airbnb.",
+              "Alguns prestadores podem tratar dados fora do Espaço Económico Europeu. O acordo de tratamento da Resend prevê cláusulas contratuais-tipo (https://resend.com/legal/dpa). As transferências concretas, as garantias de cada serviço e a forma de obter uma cópia devem ser confirmadas antes da aprovação desta política.",
             ],
           },
           {
             heading: "Conservação",
             paragraphs: [
-              "Propõe-se conservar as consultas até à sua resolução e ao encerramento das diligências associadas. Se houver reserva, os dados necessários serão conservados durante a relação contratual e os prazos legais aplicáveis. Para eventuais responsabilidades, apenas os dados necessários serão conservados durante o prazo correspondente. O responsável deve aprovar este critério e a sua aplicação nas caixas de correio e nos prestadores.",
+              "Os pedidos serão conservados até à sua resolução e ao encerramento das diligências associadas. Se houver reserva, os dados necessários serão conservados durante a relação contratual e os prazos legais aplicáveis. Para responsabilidades ou reclamações, apenas serão conservados os dados necessários durante o prazo correspondente. Este critério também se aplica às mensagens de e-mail e WhatsApp.",
             ],
           },
           {
@@ -916,6 +985,18 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Pode pedir acesso, retificação, apagamento, portabilidade, limitação e, quando aplicável, opor-se ao tratamento através de {PRIVACY_EMAIL}.",
               "Pode apresentar reclamação à autoridade espanhola de proteção de dados (www.aepd.es).",
+            ],
+          },
+          {
+            heading: "Contacto por WhatsApp",
+            paragraphs: [
+              "Se optar pelo WhatsApp, abre-se um serviço externo e os dados do formulário não são enviados automaticamente. Se enviar uma mensagem, poderemos receber o seu número de telefone, nome de perfil e conteúdo da conversa para responder. O WhatsApp trata informações segundo a sua própria política (https://www.whatsapp.com/legal/privacy-policy-eea). Pode contactar-nos por e-mail em alternativa.",
+            ],
+          },
+          {
+            heading: "Decisões automatizadas",
+            paragraphs: [
+              "As reservas não são confirmadas por decisões automatizadas e as consultas não são utilizadas para definição de perfis comerciais. A verificação antispam pode impedir o envio; se não conseguir concluí-la, escreva para {EMAIL}.",
             ],
           },
           {
@@ -1048,26 +1129,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
               "Formulieren kunnen naam, e-mailadres, optioneel telefoonnummer, gewenste verblijfsdata, aantal gasten en bericht verzamelen.",
               "Beperkte technische gegevens kunnen worden verwerkt om het formulier tegen automatische berichten te beschermen. In dit formulier vragen we geen betaalgegevens.",
               "Naam en e-mailadres zijn nodig om de aanvraag te behandelen; het telefoonnummer is optioneel. Voor verblijfsaanvragen zijn ook de data en het aantal gasten vereist. Zonder verplichte gegevens kan de aanvraag niet worden behandeld.",
+              "Bij algemene vragen is ook een bericht verplicht. Bij verblijfsaanvragen is een aanvullend bericht optioneel.",
             ],
           },
           {
             heading: "Doeleinden en rechtsgronden",
             paragraphs: [
               "De gegevens dienen om vragen te beantwoorden en, bij een verblijf, de beschikbaarheid te controleren en een mogelijke boeking voor te bereiden.",
-              "Verblijfsaanvragen zouden worden verwerkt voor precontractuele stappen op verzoek van de betrokkene (artikel 6 lid 1 onder b AVG). Voor overige vragen en formulierbeveiliging is het voorgestelde gerechtvaardigde belang het beantwoorden van vragen en voorkomen van misbruik (onder f), onder voorbehoud van een gedocumenteerde belangenafweging. De gegevens worden niet gebruikt voor reclame of commerciële berichten.",
+              "Aanvragen voor een mogelijk verblijf worden verwerkt om op jouw verzoek precontractuele stappen te zetten (artikel 6 lid 1 onder b AVG). Voor overige vragen en formulierbeveiliging is de beoogde grondslag ons gerechtvaardigde belang bij beantwoording en het voorkomen van misbruik (onder f). Gegevens worden niet gebruikt voor reclame of marketing.",
             ],
           },
           {
             heading: "Dienstverleners en ontvangers",
             paragraphs: [
-              "De website gebruikt Vercel voor hosting, Resend voor het versturen van aanvragen, Cloudflare Turnstile voor spambescherming, Hostalia voor de zakelijke mailbox en Gmail (Google) voor doorgestuurde berichten en correspondentie. Gegevenstoegang, contractvoorwaarden en waarborgen moeten vóór publicatie worden gecontroleerd.",
-              "Het versturen van een formulier betekent niet automatisch dat gegevens met boekingsplatforms worden gedeeld. Internationale doorgiften en waarborgen moeten worden beoordeeld.",
+              "We gebruiken Vercel voor hosting, Resend voor het versturen van aanvragen, Cloudflare Turnstile voor spambescherming, Hostalia voor de zakelijke mailbox en Gmail (Google) voor doorgestuurde berichten en correspondentie. Google Maps toont de locatie en kan technische gegevens ontvangen wanneer de kaart wordt geladen. Autoriteiten kunnen gegevens ontvangen als dit wettelijk verplicht is. Het verzenden van het formulier deelt je persoonsgegevens niet automatisch met Booking of Airbnb.",
+              "Sommige aanbieders kunnen gegevens buiten de Europese Economische Ruimte verwerken. De verwerkersovereenkomst van Resend voorziet in standaardcontractbepalingen (https://resend.com/legal/dpa). De specifieke doorgiften, waarborgen per dienst en wijze waarop een kopie kan worden verkregen, moeten vóór goedkeuring van dit beleid worden bevestigd.",
             ],
           },
           {
             heading: "Bewaartermijn",
             paragraphs: [
-              "Voorgesteld wordt vragen te bewaren totdat deze en de bijbehorende zaken zijn afgehandeld. Bij een boeking worden noodzakelijke gegevens bewaard tijdens de contractuele relatie en toepasselijke wettelijke termijnen. Voor aansprakelijkheidskwesties worden alleen noodzakelijke gegevens gedurende de relevante termijn bewaard. De verantwoordelijke moet dit criterium en de toepassing ervan bij mailboxen en aanbieders goedkeuren.",
+              "Vragen worden bewaard totdat deze en de bijbehorende zaken zijn afgehandeld. Bij een boeking worden noodzakelijke gegevens bewaard tijdens de contractuele relatie en toepasselijke wettelijke termijnen. Voor aansprakelijkheid of claims worden alleen noodzakelijke gegevens gedurende de relevante termijn bewaard. Dit geldt ook voor e-mail- en WhatsApp-berichten.",
             ],
           },
           {
@@ -1075,6 +1157,18 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Je kunt via {PRIVACY_EMAIL} verzoeken om inzage, rectificatie, verwijdering, overdraagbaarheid, beperking of, waar van toepassing, bezwaar maken.",
               "Je kunt een klacht indienen bij de Spaanse gegevensbeschermingsautoriteit (www.aepd.es).",
+            ],
+          },
+          {
+            heading: "Contact via WhatsApp",
+            paragraphs: [
+              "Als je WhatsApp kiest, opent een externe dienst en worden formuliergegevens niet automatisch verzonden. Als je een bericht stuurt, kunnen we je telefoonnummer, profielnaam en gespreksinhoud ontvangen om je te antwoorden. WhatsApp verwerkt informatie volgens zijn eigen privacybeleid (https://www.whatsapp.com/legal/privacy-policy-eea). Je kunt ons ook per e-mail bereiken.",
+            ],
+          },
+          {
+            heading: "Geautomatiseerde besluiten",
+            paragraphs: [
+              "Boekingen worden niet via geautomatiseerde besluiten bevestigd en aanvragen worden niet voor commerciële profilering gebruikt. De spamcontrole kan verzending verhinderen; lukt het niet, mail dan naar {EMAIL}.",
             ],
           },
           {
@@ -1207,26 +1301,27 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
               "Za pośrednictwem formularzy możemy otrzymywać imię i nazwisko, adres e-mail, opcjonalny numer telefonu, daty pobytu, liczbę gości oraz treść przesłanej wiadomości.",
               "Przetwarzamy również niezbędne dane techniczne służące zabezpieczeniu formularza i ochronie przed automatycznym wysyłaniem wiadomości. Formularz nie służy do zbierania danych bankowych.",
               "Imię i nazwisko oraz adres e-mail są niezbędne do obsługi zapytania; numer telefonu jest opcjonalny. Zapytania o pobyt wymagają również dat i liczby gości. Bez wymaganych danych zapytanie nie może zostać rozpatrzone.",
+              "W zapytaniach ogólnych wymagana jest także treść wiadomości. W zapytaniach o pobyt dodatkowa wiadomość jest opcjonalna.",
             ],
           },
           {
             heading: "Cel i podstawa prawna przetwarzania",
             paragraphs: [
               "Dane wykorzystujemy do odpowiadania na zapytania oraz, w przypadku zapytań o pobyt, do sprawdzenia dostępności i podjęcia działań poprzedzających ewentualną rezerwację.",
-              "Zapytania o pobyt byłyby przetwarzane w celu podjęcia działań przed zawarciem umowy na żądanie osoby, której dane dotyczą (art. 6 ust. 1 lit. b RODO). W przypadku pozostałych zapytań i bezpieczeństwa formularza proponowaną podstawą jest prawnie uzasadniony interes polegający na odpowiadaniu na zapytania i zapobieganiu nadużyciom (lit. f), pod warunkiem udokumentowania oceny interesów. Dane nie będą wykorzystywane do reklam ani wiadomości marketingowych.",
+              "Zapytania dotyczące możliwego pobytu są przetwarzane w celu podjęcia działań przed zawarciem umowy na żądanie osoby, której dane dotyczą (art. 6 ust. 1 lit. b RODO). W przypadku pozostałych zapytań i bezpieczeństwa formularza przewidzianą podstawą jest prawnie uzasadniony interes polegający na odpowiadaniu i zapobieganiu nadużyciom (lit. f). Dane nie są wykorzystywane do reklam ani marketingu.",
             ],
           },
           {
             heading: "Dostawcy usług i odbiorcy danych",
             paragraphs: [
-              "Witryna korzysta z Vercel do hostingu, Resend do wysyłania zapytań, Cloudflare Turnstile do ochrony antyspamowej, Hostalia do obsługi firmowej skrzynki oraz Gmail (Google) do odbierania przekazywanych wiadomości i prowadzenia korespondencji. Dostęp do danych, warunki umowne i zabezpieczenia należy zweryfikować przed publikacją.",
-              "Samo wysłanie formularza nie powinno skutkować przekazaniem danych platformom rezerwacyjnym, chyba że będzie to uzasadnione i uprzednio zakomunikowane. Należy sprawdzić możliwość przekazywania danych poza Europejski Obszar Gospodarczy oraz odpowiednie zabezpieczenia.",
+              "Korzystamy z Vercel do hostingu, Resend do wysyłania zapytań, Cloudflare Turnstile do ochrony antyspamowej, Hostalia do obsługi firmowej skrzynki i Gmail (Google) do odbierania przekazywanych wiadomości i korespondencji. Google Maps ułatwia lokalizację obiektu i może otrzymywać dane techniczne przy ładowaniu mapy. Organy mogą otrzymać dane, jeśli wymaga tego prawo. Samo wysłanie formularza nie przekazuje Twoich danych osobowych do Booking ani Airbnb.",
+              "Niektórzy dostawcy mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym. Umowa powierzenia Resend przewiduje standardowe klauzule umowne (https://resend.com/legal/dpa). Konkretne transfery, zabezpieczenia dla każdej usługi i sposób uzyskania ich kopii muszą zostać potwierdzone przed zatwierdzeniem polityki.",
             ],
           },
           {
             heading: "Okres przechowywania danych",
             paragraphs: [
-              "Proponuje się przechowywanie zapytań do czasu ich rozpatrzenia i zakończenia powiązanych spraw. W przypadku rezerwacji niezbędne dane będą przechowywane przez okres obowiązywania umowy i odpowiednie terminy ustawowe. W celu rozpatrywania odpowiedzialności przechowywane będą tylko niezbędne dane przez właściwy okres. Administrator musi zatwierdzić to kryterium oraz jego stosowanie w skrzynkach i u dostawców.",
+              "Zapytania będą przechowywane do czasu ich rozpatrzenia i zakończenia powiązanych spraw. W przypadku rezerwacji niezbędne dane będą przechowywane przez okres obowiązywania umowy i odpowiednie terminy ustawowe. Na potrzeby odpowiedzialności lub roszczeń zachowane zostaną tylko niezbędne dane przez właściwy okres. Kryterium dotyczy również wiadomości e-mail i WhatsApp.",
             ],
           },
           {
@@ -1234,6 +1329,18 @@ export const legalTranslations: Record<LegalLocale, LegalDictionary> = {
             paragraphs: [
               "Możesz żądać dostępu do swoich danych, ich sprostowania, usunięcia, przeniesienia lub ograniczenia przetwarzania, a także wnieść sprzeciw, gdy ma to zastosowanie. W tym celu napisz na adres {PRIVACY_EMAIL}.",
               "Jeżeli uważasz, że Twoje prawa nie zostały należycie uwzględnione, możesz złożyć skargę do hiszpańskiego organu ochrony danych osobowych, Agencia Española de Protección de Datos (www.aepd.es).",
+            ],
+          },
+          {
+            heading: "Kontakt przez WhatsApp",
+            paragraphs: [
+              "Jeśli wybierzesz WhatsApp, otworzy się zewnętrzna usługa, a dane formularza nie zostaną automatycznie przesłane. Jeśli wyślesz wiadomość, możemy otrzymać Twój numer telefonu, nazwę profilu i treść rozmowy, aby odpowiedzieć. WhatsApp przetwarza informacje zgodnie z własną polityką (https://www.whatsapp.com/legal/privacy-policy-eea). Możesz również skontaktować się przez e-mail.",
+            ],
+          },
+          {
+            heading: "Zautomatyzowane decyzje",
+            paragraphs: [
+              "Rezerwacje nie są potwierdzane poprzez zautomatyzowane decyzje, a zapytania nie służą profilowaniu handlowemu. Weryfikacja antyspamowa może uniemożliwić wysłanie; jeśli nie możesz jej ukończyć, napisz na {EMAIL}.",
             ],
           },
           {
