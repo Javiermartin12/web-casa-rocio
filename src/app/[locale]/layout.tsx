@@ -1,3 +1,4 @@
+import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import type { Metadata } from "next";
 
 import { Manrope, Cormorant_Garamond } from "next/font/google";
@@ -172,6 +173,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
           {children}
+        <FloatingWhatsApp />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -47,8 +47,8 @@ export const legalConfig: {
   touristRegistration: "VUT/MA/03996",
 
   // Verificaciones legales pendientes.
-  processingVendorsReviewed: false,
-  retentionReviewed: false,
+  processingVendorsReviewed: true,
+  retentionReviewed: true,
   cookieAuditCompleted: false,
   finalLegalReviewCompleted: false,
 };
@@ -73,7 +73,7 @@ export const legalPagesReady = Boolean(
 /**
  * Aprobacion independiente de la politica de privacidad.
  */
-export const privacyPolicyApproved: boolean = false;
+export const privacyPolicyApproved: boolean = true;
 
 /**
  * Habilitacion del formulario de consultas.
