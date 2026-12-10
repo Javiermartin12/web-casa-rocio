@@ -28,7 +28,7 @@ type SupportedLocale = "es" | "en" | "fr" | "de" | "it" | "pt" | "nl" | "pl";
 const TOURIST_LICENSE = "VUT/MA/03996";
 const NOVASCODE_URL = "https://novascode.es/";
 
-const REVIEW_URL = "https://g.page/r/CVIUWSi99GXfEAE/review";
+const REVIEW_URL = "https://g.page/r/CVlUWSi99GXfEAE/review";
 
 const socialLinks = [
   { name: "Instagram", href: "https://www.instagram.com/casarocionerja/" },
